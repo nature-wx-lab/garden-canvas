@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1220';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1221';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1220';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1220';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1221';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1221';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -820,7 +820,7 @@ export function lateHerbLeafPoint(type,t,u){
  if(type==='snowDragon')return [u*.5*(1-t**5),1.75*t-1.18*t*t,.85*t*t];
  const ver=type==='veronicaBlue'||type==='veronicaPink',vio=type==='sweetViolet',tal=type==='talinum',edge=ver?1-.055*(.5+.5*Math.sin(t*TAU*19)):1;
  if(vio){const ph=(u+1)*Math.PI,rr=t,c=Math.cos(ph),x=Math.sin(ph)*.5, y=.43+.52*c+.48*Math.exp(-(((ph-Math.PI)/.22)**2));return [x*rr*(1-.024*Math.cos(ph*24)),.43+(y-.43)*rr,.07*rr*rr+.015*Math.cos(ph*7)*rr];}
- return [u*.5*sn**(tal?.55:.8)*(tal?.48+.9*t:1)*edge,t,.06*sn*(u*u+.25)+.025*t*t];
+ return [u*.5*sn**(tal?.48:.8)*(tal?.57+.94*t:1)*edge,t,(tal?.10:.06)*sn*(u*u+.25)+.025*t*t];
 }
 export function lateGentianCorollaGeometry(){
  const p=[],uv=[],ix=[],N=36,C=90;
@@ -844,12 +844,13 @@ function drawLateGardenHerbs(b,{info,s,detail,rand},kit){
   for(let j=0;j<5;j++){const az=j*2.399,tip=[Math.sin(az)*w*.38,.005,Math.cos(az)*w*.38];b.branch([0,.005,0],tip,.00085,'#7e8058','stolon-late-violet');}
   if(s.bloom)for(const q of flowerSites){const at=[q.root[0],h*(.76+rand()*.15),q.root[2]],neck=[at[0],at[1]+.004,at[2]-.006];b.branch(q.root,neck,.0007,green,'scape-late-violet');b.branch(neck,at,.0006,green,'scape-late-violet');detailedFlower(flowerFrame(b,at,1.12,q.az),{x:0,y:0,z:0,r:.010,color:s.flowerColor,shape:'violet',petals:5,guides:true},{...kit,rand});}return;
  }
- const count=Math.max(4,Math.round((tal?9:alt?18:gen?9:14)*detail)),shootScale=Math.max(.22,s.leafScale);
+ const count=Math.max(4,Math.round((tal?6:alt?18:gen?9:14)*detail)),shootScale=Math.max(.22,s.leafScale);
  for(let j=0;j<count;j++){
   const az=j*2.399+.15*rand(),rr=w*.22*Math.sqrt((j+.5)/count),top=h*(.68+rand()*.22)*shootScale,root=[Math.sin(az)*rr*.40,0,Math.cos(az)*rr*.40],tip=[Math.sin(az)*rr,top,Math.cos(az)*rr],stemAt=t=>root.map((v,k)=>v+(tip[k]-v)*t),nodes=tal?8:alt?7:gen?6:7;
-  b.branch(root,tip,tal?.002:gen?.0022:.0012,a.stemColor,'stem-late-'+type);
+  const vegetativeEnd=tal?.64:1;
+  b.branch(root,stemAt(vegetativeEnd),tal?.002:gen?.0022:.0012,a.stemColor,'stem-late-'+type);
   for(let k=0;k<nodes;k++){
-   const t=.07+k*(tal?.49:gen?.72:.61)/nodes,at=stemAt(t),L=a.leafLength*(.95-.42*t+rand()*.09)*s.leafScale;
+   const t=.07+k*(tal?.62:gen?.72:.61)/nodes,at=stemAt(t),L=a.leafLength*(.95-.42*t+rand()*.09)*s.leafScale;
    if(rand()>s.leafDensity)continue;
    for(let side=0;side<(tal?1:2);side++){const angle=az+k*(tal?2.399:Math.PI/2)+side*Math.PI,pet=tal?.003:.002,pt=[at[0]+Math.sin(angle)*pet,at[1]+.001,at[2]+Math.cos(angle)*pet];b.branch(at,pt,.00045,green,'petiole-late');blade(pt,angle,L,.74+rand()*.44);}
   }
@@ -867,10 +868,26 @@ function drawLateGardenHerbs(b,{info,s,detail,rand},kit){
     for(let layer=0;layer<3;layer++){const q=L*(1-layer*.21);f.add('late-gentian-corolla','petal-late-gentian',new THREE.Color(s.flowerColor).lerp(new THREE.Color('#c9c7e3'),layer*.11).getStyle(),0,layer*.008,0,q,q,q,0,layer*.54,0);}
    }
   }else if(tal){
-   for(let k=0;k<20;k++){const t=.59+.4*k/20,an=az+k*2.399,base=stemAt(t),reach=.015*(1-(t-.59)*1.4),at=[base[0]+Math.sin(an)*reach,base[1]+.004,base[2]+Math.cos(an)*reach];b.branch(base,at,.0006,'#927568','pedicel-late-talinum');
-    if(k%6!==1){b.add(kit.bud,'bud-late-talinum','#a65f79',...at,.0025,.0031,.0025);continue;}
-    const f=flowerFrame(b,at,.70,an),r=.005;for(let pet=0;pet<5;pet++)f.add('petal','petal-late-talinum',s.flowerColor,0,0,0,r,r,r,0,pet*TAU/5,0);
-    for(let st=0;st<15;st++){const aa=st*2.399,q=[Math.sin(aa)*.0015,.0022,Math.cos(aa)*.0015];f.branch([0,0,0],q,.00012,'#dcb567','filament-late-talinum');f.add(kit.bud,'anther-late-talinum','#dfbb55',...q,.00035,.00045,.00035);}
+   const floralStem='#917469';
+   b.branch(stemAt(vegetativeEnd),tip,.0011,floralStem,'axis-late-talinum');
+   for(let branch=0;branch<3;branch++){
+    const yaw=az+branch*2.399,base=stemAt(.68+branch*.10),end=stemAt(.84+branch*.075),reach=w*(.135-branch*.021);
+    end[0]+=Math.sin(yaw)*reach;end[2]+=Math.cos(yaw)*reach;
+    b.branch(base,end,.00064,floralStem,'branch-late-talinum');
+    for(let k=0;k<5;k++){
+     const t=.29+.176*k,an=yaw+k*2.399,node=base.map((v,axis)=>v+(end[axis]-v)*t);
+     const spur=.010-.0012*k,at=[node[0]+Math.sin(an)*spur,node[1]+.004,node[2]+Math.cos(an)*spur];
+     b.branch(node,at,.00042,floralStem,'pedicel-late-talinum');
+     if(k!==1){b.add(kit.bud,'bud-late-talinum','#a65f79',...at,.0021,.0028,.0021);continue;}
+     const f=flowerFrame(b,at,.45,an),r=.005;
+     f.flower([0,0,0],r);
+     for(let pet=0;pet<5;pet++)f.add('woodlandPetal','petal-late-talinum',s.flowerColor,0,0,0,r*.83,r,r,1.37,pet*TAU/5,0);
+     for(let st=0;st<15;st++){
+      const aa=st*2.399,q=[Math.sin(aa)*.0015,.0022,Math.cos(aa)*.0015];
+      f.branch([0,0,0],q,.00012,'#dcb567','filament-late-talinum');
+      f.add(kit.bud,'anther-late-talinum','#dfbb55',...q,.00035,.00045,.00035);
+     }
+    }
    }
   }else if(alt){
    for(let k=0;k<7;k++){const t=.45+.5*k/7,an=az+k*2.399,base=stemAt(t),reach=w*.15*(1-t*.5),at=[base[0]+Math.sin(an)*reach,base[1]+h*.13,base[2]+Math.cos(an)*reach];b.branch(base,at,.00065,a.stemColor,'pedicel-late-sennichi');const f=flowerFrame(b,at,.4,an);f.add(kit.bud,'bract-late-sennichi-core',s.flowerColor,0,.0045,0,.0038,.006,.0038);

@@ -4890,6 +4890,11 @@ test('Late garden herbs distinguish protected winter, evergreen winter flowers, 
   if(i===7&&[12,1,2,3].includes(month))assert.equal(g.children.length,0);
   if(i===3&&month===1){assert.ok(has('stolon-late-violet'));assert.ok(has('petal'));}
   if([2,4].includes(i)&&month===1){assert.match(st.phase,/保護場所/);assert.equal(g.children.length,0);}
+  if(i===2){
+   assert.equal(has('axis-late-talinum'),st.bloom,'Talinum flower stalk is seasonal');
+   assert.equal(has('branch-late-talinum'),st.bloom,'Talinum flowers have branched stalks');
+   assert.equal(!!flowerInspectionView(g,1.65,40),st.bloom,'Talinum inspection points are on open flowers');
+  }
   if([5,6].includes(i)&&month===7){assert.ok(has('bud-veronica-'));assert.ok(has('filament-veronica'));}
   dispose(g);
  }
