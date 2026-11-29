@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1219';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1220';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1219';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1219';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1220';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1220';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -19716,7 +19716,11 @@ export function tanacetumPoint(type,t,u){
  if(type==='tanacetumBract')return [u*.18*sn**.60,.08*sn-.08*t*t,t];
  if(type==='tanacetumSmallRay')return [u*.25*sn**.43,.09*sn-.06*t**3+.015*u*u*sn,t];
  if(type==='tanacetumRedRay')return [u*.18*sn**.6,.08*sn-.35*t**3+.018*Math.sin(t*28+u*4)*Math.abs(u)**3*sn,t];
- if(type==='tanacetumJackLeaf')return [u*.32*sn**.65*(.14+.86*Math.abs(Math.sin(t*Math.PI*3.6+.2))**.8),.06*sn+.02*u*u*sn,t];
+ if(type==='tanacetumJackLeaf'){
+  const division=Math.abs(Math.sin(t*Math.PI*5.2+.2)),edge=.88+.12*Math.cos(t*Math.PI*30);
+  const halfWidth=.27*sn**.65*(.075+.925*division**1.4)*edge;
+  return [u*halfWidth,.065*sn+.045*u*u*sn*(.65+.35*division),t];
+ }
  const gold=type==='tanacetumGoldPinna',lobes=.13+.87*Math.abs(Math.sin(t*Math.PI*(gold?5.6:4.2)+.2))**.8;
  return [u*(gold?.26:.15)*sn**.6*lobes,(gold?.07:.025)*sn+(gold?.065:.012)*Math.sin(t*22+u*4)*Math.abs(u)**2*sn,t];
 }
@@ -19747,16 +19751,19 @@ function drawTanacetumReferences(b,{info,s,detail,rand},kit){
  const a=info.appearance,type=a.flowerPalette.type,golden=type==='golden',jack=type==='jackpot',h=s.height,w=s.spread,n=Math.max(3,Math.round((golden||jack?5:4)*detail)),scale=s.leafScale,stem=a.stemColor,leafLen=Math.min(s.leafHeight*.8,w*.43,h*.48)*scale,r=Math.min(a.flowerRadius||0,h*(jack?.028:.12),w*.10),stemR=Math.min(.0028,h*.006,w*.007);
  for(let i=0;i<n;i++){
   const az=i*2.399,R=w*(golden?.09:.10),root=[Math.sin(az)*R,Math.min(.0015,h*.03),Math.cos(az)*R],leafTop=[root[0],Math.min(s.leafHeight*(golden?.45:jack?.60:.48),h*.35)*scale,root[2]];b.branch(root,leafTop,stemR,stem,'leaf-stem-tanacetum');
-  const leaves=Math.max(1,Math.ceil((golden?8:jack?6:7)*s.leafDensity));
+  const leaves=Math.max(1,Math.ceil((golden||jack?8:7)*s.leafDensity));
   for(let j=0;j<leaves;j++){
-   const yaw=az+j*2.399,t=(j+1)/(leaves+1),node=root.map((v,k)=>v+(leafTop[k]-v)*t),L=leafLen*(.82+.18*Math.sin(t*Math.PI)),reach=L*.10,end=[node[0]+Math.sin(yaw)*reach,node[1]+L*.04,node[2]+Math.cos(yaw)*reach];b.branch(node,end,stemR*.5,stem,'petiole-tanacetum');drawTanacetumLeaf(b,end,L,yaw,-.30-j*.08,type,s.leafColor,kit);
+   const yaw=az+j*2.399,t=(j+1)/(leaves+1),node=root.map((v,k)=>v+(leafTop[k]-v)*t),L=leafLen*(jack?.80:1)*(.82+.18*Math.sin(t*Math.PI)),reach=L*.10,end=[node[0]+Math.sin(yaw)*reach,node[1]+L*.04,node[2]+Math.cos(yaw)*reach];b.branch(node,end,stemR*.5,stem,'petiole-tanacetum');drawTanacetumLeaf(b,end,L,yaw,-.30-j*.08,type,s.leafColor,kit);
   }
   if(golden||!s.bloom)continue;
   const top=[root[0],h*(jack?.57:.91)-r*.12,root[2]];b.branch(leafTop,top,stemR*.75,stem,'flower-stem-tanacetum');
-  for(let j=0;j<3;j++){const t=.15+j*.18,node=leafTop.map((v,k)=>v+(top[k]-v)*t);drawTanacetumLeaf(b,node,leafLen*(.56-j*.12),az+j*2.399,-.16,type,s.leafColor,kit);}
+  for(let j=0;j<(jack?4:3);j++){const t=.15+j*.18,node=leafTop.map((v,k)=>v+(top[k]-v)*t);drawTanacetumLeaf(b,node,leafLen*(.56-j*(jack?.10:.12)),az+j*2.399,-.16,type,s.leafColor,kit);}
   if(!jack){drawTanacetumHead(b,top,r,type,i,rand,kit);continue;}
+  const crownRadius=w*.31;
   for(let j=0;j<7;j++){
-   const yaw=az+j*2.399,reach=w*.20*Math.sqrt((j+.5)/7),at=[root[0]+Math.sin(yaw)*reach,h*(.96-.20*(reach/(w*.20))**2)-r*.2,root[2]+Math.cos(yaw)*reach];b.branch(top,at,stemR*.42,stem,'corymb-branch-tanacetum');
+   const yaw=az+j*2.399,fraction=Math.sqrt((j+.5)/7),reach=crownRadius*fraction;
+   const at=[root[0]+Math.sin(yaw)*reach,h*(.96-.20*fraction**2)-r*.2,root[2]+Math.cos(yaw)*reach];
+   b.branch(top,at,stemR*.42,stem,'corymb-branch-tanacetum');
    for(let k=0;k<5;k++){const angle=yaw+k*2.399,end=[at[0]+Math.sin(angle)*w*.047,at[1]-h*.025*(k%2),at[2]+Math.cos(angle)*w*.047];b.branch(at,end,stemR*.18,stem,'pedicel-tanacetum');drawTanacetumHead(b,end,r,type,i*35+j*5+k,rand,kit);}
   }
  }
