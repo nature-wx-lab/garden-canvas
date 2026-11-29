@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1227';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1228';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1227';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1227';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1228';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1228';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -5941,14 +5941,18 @@ export function vincaPoint(type,t,u){
   const angle=(u+1)*Math.PI,r=.09+.05*Math.pow(t,4);
   return [Math.sin(angle)*r,t,Math.cos(angle)*r];
  }
- if(type==='vincaCorolla'||type==='vincaJennyCorolla'){
-  const angle=(u+1)*Math.PI,lobe=Math.cos(angle*5),jenny=type==='vincaJennyCorolla';
-  const outer=jenny?.61+.39*(1-((1-lobe)/2)**2.25):.73+.27*lobe;
-  const r=.14+(outer-.14)*t,turn=angle+(jenny?.35:.53)*t**1.3;
+ if(type==='vincaCorolla'||type==='vincaJennyCorolla'||type==='vincaWojoCorolla'){
+  const angle=(u+1)*Math.PI,lobe=Math.cos(angle*5),jenny=type==='vincaJennyCorolla',wojo=type==='vincaWojoCorolla';
+  const outer=jenny?.61+.39*(1-((1-lobe)/2)**2.25):wojo?.44+.56*(1-((1-lobe)/2)**1.65):.73+.27*lobe;
+  const r=.14+(outer-.14)*t,turn=angle+(jenny?.35:wojo?.69:.53)*t**1.3;
   // A continuous salver has five swept lobes, instead of five round petals.
   return [Math.sin(turn)*r,.024*t*t+.015*Math.sin(angle*5)*Math.sin(Math.PI*t),Math.cos(turn)*r];
  }
  const sn=Math.max(0,Math.sin(Math.PI*t)),au=Math.abs(u);
+ if(type==='vincaWojoLeaf'){
+  const width=.52*Math.sin(Math.PI*(.15+.85*t))**.72*(1-.13*t);
+  return [u*width,t-.045*au*au*(1-t)**3,.075*t*t+.065*u*u*sn-.012*Math.exp(-u*u*55)*sn];
+ }
  if(type==='vincaJennyLeaf'||type==='vincaMinorLeaf'){
   const minor=type==='vincaMinorLeaf',width=.5*Math.pow(sn,minor?.70:.86)*(minor?1:1-.14*t),vein=t-au*(.28-.09*au);
   return [u*width,t,(minor?.07:.10)*t*t+(minor?.048:.031)*u*u*sn-.008*Math.exp(-u*u*70)*sn+.003*Math.cos(vein*TAU*6)*au*sn];
@@ -5960,12 +5964,13 @@ export function vincaPoint(type,t,u){
 function drawVinca(b,{info,s,detail,rand},kit){
  const a=info.appearance,h=s.height,w=s.spread,L=Math.min(a.leafLength,w*.30),P=Math.min(a.petioleLength,w*.07),stem=a.stemColor,plain=['jenny','minor'].includes(a.shootProfile);
  // Small minor leaves cover the ground through more shoots, not enlarged blades.
- const jenny=a.shootProfile==='jenny',smallMat=a.shootProfile==='minor',runners=Math.max(4,Math.min(16,Math.round((smallMat?13:7)*detail*Math.pow(w/.35,.8)))),nodes=Math.max(3,Math.min(smallMat?8:9,Math.round(w/(smallMat?.048:.065))));
+ const jenny=a.shootProfile==='jenny',wojo=a.shootProfile==='wojo',smallMat=a.shootProfile==='minor',runners=Math.max(4,Math.min(16,Math.round((smallMat?13:wojo?9:7)*detail*Math.pow(w/.35,.8)))),nodes=Math.max(3,Math.min(smallMat?8:9,Math.round(w/(smallMat?.048:.065))));
+ const leafColor=wojo&&s.leafDensity<.5?'#5f6946':s.leafColor;
  const leafPair=(at,yaw,len,pitch,key)=>{
   for(const side of [0,Math.PI]){
    const aa=yaw+side,tip=[at[0]+Math.sin(aa)*P,at[1]+P*.35,at[2]+Math.cos(aa)*P];
    b.branch(at,tip,.00048,stem,'petiole-vinca');
-   b.add(a.leafShape,plain?'leaf-vinca-plain-'+a.shootProfile:'leaf-vinca-'+a.shootProfile+'-'+key%3,kit.shade(rand,s.leafColor,.035),...tip,len*a.leafWidth/a.leafLength,len,len,pitch+.07*Math.sin(aa*3.3),aa,.045*Math.sin(aa*5.1));
+   b.add(a.leafShape,plain?'leaf-vinca-plain-'+a.shootProfile:'leaf-vinca-'+a.shootProfile+'-'+key%3,kit.shade(rand,leafColor,.035),...tip,len*a.leafWidth/a.leafLength,len,len,pitch+.07*Math.sin(aa*3.3),aa,.045*Math.sin(aa*5.1));
   }
  };
  for(let i=0;i<runners;i++){
@@ -5980,22 +5985,22 @@ function drawVinca(b,{info,s,detail,rand},kit){
   // Keep the same perennial skeleton in every month. Cold-region stem loss and
   // post-flowering shoot persistence are unknown, so neither pruning nor a
   // disappearance month is invented by the flower calendar.
-  const shootNode=smallMat?Math.floor(nodes*(.18+.68*shape(160))):jenny?Math.floor(nodes*(.25+.43*shape(160))):1+i%2;
+  const shootNode=smallMat?Math.floor(nodes*(.18+.68*shape(160))):jenny||wojo?Math.floor(nodes*(.25+.43*shape(160))):1+i%2;
   const base=sites[Math.min(nodes-1,shootNode)];
-  const top=h*(jenny?.44+.35*shape(60):.60+.16*shape(60));
-  const lean=jenny?Math.min(w*.11,L*.72):L*.22;
+  const top=h*(jenny?.44+.35*shape(60):wojo?.36+.39*shape(60):.60+.16*shape(60));
+  const lean=jenny||wojo?Math.min(w*.11,L*.72):L*.22;
   let previous=base;
   for(let q=1;q<=4;q++){
    const t=q/4,yaw=angle+q*Math.PI/2,at=[base[0]+Math.sin(angle)*lean*t*t,base[1]+(top-base[1])*t,base[2]+Math.cos(angle)*lean*t*t];
    b.branch(previous,at,.00095*(1-t*.35),stem,'shoot-vinca');previous=at;
    // Flowering axils keep their leaf pair; illustrative winter thinning must
    // not independently erase the documented late-winter flowers of Jenny Pym.
-   const flowering=s.bloom&&q>=(jenny?3:2)&&q<=3&&shape(q+100)<=s.flowerDensity,retained=shape(q+70)<s.leafDensity||(plain&&flowering);
+   const flowering=s.bloom&&q>=(jenny||wojo?3:2)&&q<=3&&shape(q+100)<=s.flowerDensity,retained=shape(q+70)<s.leafDensity||(plain&&flowering);
    if(retained)leafPair(at,yaw,L*(.80-.34*t),1.11+(shape(q+90)-.5)*.18,i+q);
    if(!flowering||(!plain&&!retained))continue;
    const aa=yaw+(q===2?0:Math.PI),pedicel=Math.min(.026,w*.10),tip=[at[0]+Math.sin(aa)*pedicel*.62,at[1]+pedicel,at[2]+Math.cos(aa)*pedicel*.62];
    b.branch(at,tip,.00048,stem,'pedicel-vinca');
-   detailedFlower(b,{x:tip[0],y:tip[1],z:tip[2],r:a.flowerRadius,color:s.flowerColor,shape:'vincaPinwheel',palette:{length:a.flowerLength,type:a.shootProfile},tilt:.34+.40*shape(q+110),yaw:aa,markInspection:!jenny},{...kit,rand});
+   detailedFlower(b,{x:tip[0],y:tip[1],z:tip[2],r:a.flowerRadius,color:s.flowerColor,shape:'vincaPinwheel',palette:{length:a.flowerLength,type:a.shootProfile},tilt:.34+.40*shape(q+110),yaw:aa,markInspection:!jenny&&!wojo},{...kit,rand});
   }
  }
 }
@@ -15590,9 +15595,9 @@ export function detailedFlower(b,{x,y,z,r=.025,color,shape='flat',petals=5,layer
  if(shape==='vincaPinwheel'){
   const f=flowerFrame(b,[x,y,z],tilt,yaw),L=palette.length;
   f.add('vincaTube','tube-vinca',color,0,0,0,r,L,r);
-  const jenny=palette.type==='jenny';
-  f.add(jenny?'vincaJennyCorolla':'vincaCorolla',jenny?'petal-vinca-jenny':'petal-vinca',color,0,L,0,r,r,r);
-  if(jenny)f.flower([0,L,0],r*1.45);
+  const jenny=palette.type==='jenny',wojo=palette.type==='wojo';
+  f.add(jenny?'vincaJennyCorolla':wojo?'vincaWojoCorolla':'vincaCorolla',jenny?'petal-vinca-jenny':'petal-vinca',color,0,L,0,r,r,r);
+  if(jenny||wojo)f.flower([0,L,0],r*1.45);
   // The adopted photos do not resolve reproductive organs or calyx details.
   return;
  }

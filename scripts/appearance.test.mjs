@@ -3919,12 +3919,12 @@ test('Vinca keeps rooted runners, opposite variegated leaves and axillary pinwhe
    assert.equal(g.userData.architecture,'vincaRunners');assert.equal(g.scale.x,1);assert.equal(g.scale.y,1);assert.equal(seasonAt(info,month).shootScale,1);
    assert.ok(count('stolon-vinca')>0);assert.ok(count('root-vinca')>0);assert.ok(count('shoot-vinca')>0);
    assert.equal(flowers>0,[5,6].includes(month));assert.equal(count('tube-vinca'),flowers);assert.equal(count('pedicel-vinca'),flowers);
-   for(const mesh of leaves){assert.equal(mesh.count%2,0);assert.ok(mesh.geometry.userData.vincaLeaf);}
+   for(const mesh of leaves){assert.equal(mesh.count%2,0);assert.ok(mesh.geometry.userData[i===1?'vincaWojoLeaf':'vincaLeaf']);}
    const leafCount=leaves.reduce((n,m)=>n+m.count,0);assert.ok(leafCount>0);if(month===1)winterLeaves=leafCount;if(month===6)summerLeaves=leafCount;
    const stems=g.children.filter(m=>['stolon-vinca','shoot-vinca'].includes(m.userData.component)).map(m=>[...m.instanceMatrix.array]);
    if(!skeleton)skeleton=stems;else assert.deepEqual(stems,skeleton,'the flower calendar must not prune or shrink perennial stems');
    if([12,1,2].includes(month)){assert.match(seasonAt(info,month).phase,/参考表示.*未確認/);assert.equal(p.management,null);}
-   if(flowers){assert.ok(g.children.find(m=>m.userData.component==='petal-vinca').geometry.userData.vincaCorolla);assert.ok(!g.children.some(m=>/^(anther|stigma|style)-vinca/.test(m.userData.component)));}
+   if(flowers){assert.ok(g.children.find(m=>m.userData.component==='petal-vinca').geometry.userData[i===1?'vincaWojoCorolla':'vincaCorolla']);assert.ok(!g.children.some(m=>/^(anther|stigma|style)-vinca/.test(m.userData.component)));}
    if(i===0&&month===5){
     const tube=g.children.find(m=>m.userData.component==='tube-vinca'),corolla=g.children.find(m=>m.userData.component==='petal-vinca'),pedicel=g.children.find(m=>m.userData.component==='pedicel-vinca');
     tube.geometry.computeBoundingBox();pedicel.geometry.computeBoundingBox();
@@ -3952,7 +3952,8 @@ test('Vinca keeps rooted runners, opposite variegated leaves and axillary pinwhe
  }
  const inner=vincaPoint('vincaCorolla',0,-1),tip=vincaPoint('vincaCorolla',1,-1);
  assert.ok(tip[0]*inner[2]-tip[2]*inner[0]>.05);assert.notEqual(vincaPoint('vincaLeaf',.5,0)[2],vincaPoint('vincaLeaf',.5,.8)[2]);
- assert.notEqual(CATALOG[ids[0]].appearance.leafPattern,CATALOG[ids[1]].appearance.leafPattern);assert.equal(CATALOG[ids[1]].height,null);
+ assert.notEqual(CATALOG[ids[0]].appearance.leafPattern,CATALOG[ids[1]].appearance.leafPattern);assert.deepEqual(CATALOG[ids[1]].height,[.05,.25]);
+ const wojo=makePlant(ids[1],17401,1,1);assert.equal(wojo.height,.25);assert.equal(wojo.spread,.45);
 });
 test('Panicle Phlox separates three flower colours and keeps dormant dead stems without automatic pruning',()=>{
  const ids=['p-289e28874872','p-5960a0205273','p-a80ce5615f08'];
