@@ -3854,6 +3854,8 @@ test('Bergenia retains uncut flowering stems after petals fall and keeps thick c
 });
 test('Vinca species distinguish plain Jenny and minor leaves and keep late-winter flowers independent of leaf thinning',()=>{
  const ids=['p-1d614a325b28','p-fced6a67f784'];
+ const jenny=makePlant(ids[0],17500,1,1);
+ assert.equal(jenny.height,.25);assert.equal(jenny.spread,.45);
  for(const [i,id] of ids.entries()){
   const info=CATALOG[id],a=info.appearance,p=makePlant(id,17500+i,1,1);p.height=i?.1:.25;p.spread=.40;p.leafHeight=p.height*.60;
   assert.equal(a.status,'partial');assert.equal(a.architecture,'vincaRunners');assert.equal(info.variegated,false);assert.equal(a.leafPattern,undefined);assert.equal(a.persistence,'semiEvergreen');assert.equal(a.inflorescence,'solitary');
@@ -3875,6 +3877,10 @@ test('Vinca species distinguish plain Jenny and minor leaves and keep late-winte
    assert.ok(leaf);assert.equal(leaf.count%2,0);assert.ok(leaf.geometry.userData[a.leafShape]);assert.equal(leaf.material.roughness,i?.52:.40);
    assert.ok(!g.children.some(m=>m.userData.component.startsWith('leaf-vinca-')&&!m.userData.component.startsWith('leaf-vinca-plain-')));
    assert.ok(!g.children.some(m=>/^(anther|stigma|style)-vinca/.test(m.userData.component)));
+   if(!i&&flowers){
+    assert.ok(g.children.find(m=>m.userData.component==='petal-vinca-jenny').geometry.userData.vincaJennyCorolla);
+    assert.ok(g.userData.flowerTargets.length>0);
+   }
    const stems=g.children.filter(m=>['stolon-vinca','shoot-vinca'].includes(m.userData.component)).map(m=>[...m.instanceMatrix.array]);if(!skeleton)skeleton=stems;else assert.deepEqual(stems,skeleton);
    if(month===1)winterLeaves=leaf.count;if(month===7)summerLeaves=leaf.count;if(month===2)febFlowers=flowers;if(month===5)mayFlowers=flowers;
    if(!i&&month===2)assert.match(seasonAt(info,month).phase,/晩冬.*参考換算.*未確認/);
