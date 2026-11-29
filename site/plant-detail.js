@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1224';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1225';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1224';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1224';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1225';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1225';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -26558,13 +26558,13 @@ function drawLowHerbs(b,{info,s,detail,rand},kit){
    const an=i*2.399,rr=w*.20*Math.sqrt((i+.5)/count),at=[Math.sin(an)*rr,.009+rand()*.015,Math.cos(an)*rr];leaf(at,len*(.60+rand()*.40)*s.leafScale,an,.55+rand()*.72);
   }
  }else{
-  const shoots=Math.max(4,Math.round((star?82:cup?138:dry?92:mert?18:11)*detail*s.leafDensity));
+  const shoots=Math.max(4,Math.round((star?82:cup?138:dry?92:mert?18:11)*detail*(dry?1:s.leafDensity)));
   for(let i=0;i<shoots;i++){
    const an=i*2.399,rr=w*.39*Math.sqrt((i+.5)/shoots),trailing=bug&&s.month>=8,root=[Math.sin(an)*rr*.08,.006,Math.cos(an)*rr*.08],steps=bug||mert?7:5;let from=root;
    for(let j=1;j<=steps;j++){
     const t=j/steps,angle=an+.25*Math.sin(t*5+i),rise=bug&&!trailing?h*.67*t:h*(star?.43:mert?.30:cup?.34:.23)*Math.sin(t*Math.PI*.74),at=[Math.sin(angle)*rr*t,root[1]+rise,Math.cos(angle)*rr*t];
     b.branch(from,at,dry?.0013:mert?.0014:bug?.0011:.00050,stem,dry?'woodyCreeper':bug&&trailing?'vegetativeShoot':'herbStem');
-    const size=len*(.68+rand()*.32)*s.leafScale,leafAngle=angle+(j%2?1.1:-1.1);leaf(at,size,leafAngle,bug?.95:mert?.95+rand()*.4:1.15+rand()*.28);if(star)leaf(at,size,leafAngle+Math.PI,1.18);
+    const size=len*(.68+rand()*.32)*s.leafScale,leafAngle=angle+(j%2?1.1:-1.1);if(!dry||s.leafDensity>0)leaf(at,size,leafAngle,bug?.95:mert?.95+rand()*.4:1.15+rand()*.28);if(star)leaf(at,size,leafAngle+Math.PI,1.18);
     if(bug)for(let k=0;k<6;k++){const pt=from.map((v,n)=>v+(at[n]-v)*(k+.5)/6);b.branch(pt,[pt[0]+.0007*Math.sin(k*2.399),pt[1]+.0002,pt[2]+.0007*Math.cos(k*2.399)],.00006,'#b4bb9e','stemHair');}
     from=at;
    }

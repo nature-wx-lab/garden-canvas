@@ -6522,11 +6522,18 @@ test('seven monocots separate fans, racemes, flower organs and leafless bulb pha
 
 test('seven low herbs distinguish hairy and succulent foliage, seasonal shoots and floral organs',()=>{
  const ids=['p-eb3e85895cf0','p-3ae4c4420803','p-1e2973ec88a8','p-6538675cf4cc','p-51ca617a418b','p-565b7daf5926','p-b4a7d7ba619b'];
- assert.equal(makePlant('p-51ca617a418b',4501,2,2).height,.10);
+ for(const id of [ids[4],ids[5]])assert.equal(makePlant(id,4501,2,2).height,.10);
  for(const id of ids)for(let month=1;month<=12;month++){
   const g=plantModel(makePlant(id,4501,2,2),view(month)),has=k=>g.children.some(m=>m.userData.component===k);
   for(const m of g.children){assert.ok([...m.instanceMatrix.array].every(Number.isFinite),id);assert.ok([...m.geometry.attributes.position.array].every(Number.isFinite),id);}
-  if(month===1){if([ids[1],ids[2],ids[4]].includes(id))assert.equal(g.children.length,0,id);else assert.ok(g.children.some(m=>m.userData.component.startsWith('leaf')),id);assert.ok(!has('flowerScape'));}
+  if(month===1){
+   if([ids[1],ids[2],ids[4]].includes(id))assert.equal(g.children.length,0,id);
+   else if(id===ids[5]){
+    assert.ok(has('woodyCreeper'),id);
+    assert.ok(!g.children.some(m=>m.userData.component.startsWith('leaf')),id);
+   }else assert.ok(g.children.some(m=>m.userData.component.startsWith('leaf')),id);
+   assert.ok(!has('flowerScape'));
+  }
   if(month===6){
    assert.ok(has('petal'),id);
    if(id===ids[0]){assert.ok(has('stemHair'));assert.ok(has('leafHair'));}
