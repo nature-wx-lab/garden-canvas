@@ -1,6 +1,6 @@
-import {treeProfile} from './tree-profiles.js?v=0.9.1223';
-import { CATALOG, LEGACY, CATALOG_VERSION, plantInfo } from './catalog.js?v=0.9.1223';
-import { seasonAt } from './catalog-search.js?v=0.9.1223';
+import {treeProfile} from './tree-profiles.js?v=0.9.1224';
+import { CATALOG, LEGACY, CATALOG_VERSION, plantInfo } from './catalog.js?v=0.9.1224';
+import { seasonAt } from './catalog-search.js?v=0.9.1224';
 export { CATALOG, plantInfo };
 export const MODEL_VERSION='scenario-1';
 export const TASKS={prune:'剪定',cutback:'切り戻し',water:'水やり',feed:'施肥',divide:'株分け',weed:'草取り',other:'その他の手入れ'};
@@ -185,6 +185,7 @@ const initialPlantingSizes = new Map([
   ['p-05d0d5b209af', {height: .20, spread: .25}],
   ['p-a1c9c8213529', {height: .10, spread: .30}],
   ['p-05fc8913100a', {height: .10, spread: .30}],
+  ['p-87ad92c5a84e', {height: .10, spread: .30}],
 ]);
 export function makePlant(kind,id,x,z){
   const initialSize=initialPlantingSizes.get(kind);

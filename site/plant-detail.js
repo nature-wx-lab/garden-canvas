@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1223';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1224';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1223';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1223';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1224';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1224';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -16006,7 +16006,7 @@ export function detailedFlower(b,{x,y,z,r=.025,color,shape='flat',petals=5,layer
  if(shape==='primroseFlower'){
   const f=flowerFrame(b,[x,y,z],tilt,yaw),double=layers>1,pk=palette.classic?'petal-primula-classic':palette.lilac?'petal-primrose-lilac':palette.stripe?'petal-primrose-stripe':palette.edge?patternKind('petal','primroseEdge',palette.edge):'petal';
   f.add('tube','calyx','#85915b',0,-r*.37,0,r*.20,r*.56,r*.20);
-  const foldedCenter=double&&['cameo','guernsey'].includes(palette.profile);
+  const foldedCenter=double&&['cameo','guernsey','quaker'].includes(palette.profile);
   for(let l=0;l<layers;l++)for(let j=0;j<5;j++){
    const an=j*TAU/5+l*.58,len=r*(1-l*.13),col=l>1&&palette.center?(palette.classic?new THREE.Color(color).lerp(new THREE.Color(palette.center),foldedCenter?.17*l:.32).getStyle():palette.center):color;
    const classicDouble=palette.classic&&double,offset=classicDouble?r*(foldedCenter?.10:.045):0;
