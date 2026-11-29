@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1221';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1222';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1221';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1221';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1222';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1222';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -16006,10 +16006,17 @@ export function detailedFlower(b,{x,y,z,r=.025,color,shape='flat',petals=5,layer
  if(shape==='primroseFlower'){
   const f=flowerFrame(b,[x,y,z],tilt,yaw),double=layers>1,pk=palette.classic?'petal-primula-classic':palette.lilac?'petal-primrose-lilac':palette.stripe?'petal-primrose-stripe':palette.edge?patternKind('petal','primroseEdge',palette.edge):'petal';
   f.add('tube','calyx','#85915b',0,-r*.37,0,r*.20,r*.56,r*.20);
+  const cameo=palette.profile==='cameo'&&double;
   for(let l=0;l<layers;l++)for(let j=0;j<5;j++){
-   const an=j*TAU/5+l*.58,len=r*(1-l*.13),col=l>1&&palette.center?(palette.classic?new THREE.Color(color).lerp(new THREE.Color(palette.center),.32).getStyle():palette.center):color;
-   const classicDouble=palette.classic&&double,offset=classicDouble?r*.045:0;
-   f.add(palette.classic?(double?'primulaDoublePetal':'candelabraPetal'):'primrosePetal',pk,kit.shade(rand,col,.025),Math.sin(an)*offset,l*r*(classicDouble?.08:.035),Math.cos(an)*offset,len,len,len,(double?1.24:1.40)-l*.16,an,0);
+   const an=j*TAU/5+l*.58,len=r*(1-l*.13),col=l>1&&palette.center?(palette.classic?new THREE.Color(color).lerp(new THREE.Color(palette.center),cameo?.17*l:.32).getStyle():palette.center):color;
+   const classicDouble=palette.classic&&double,offset=classicDouble?r*(cameo?.10:.045):0;
+   const pitch=cameo?1.28-l*.23:(double?1.24:1.40)-l*.16;
+   f.add(palette.classic?(double?'primulaDoublePetal':'candelabraPetal'):'primrosePetal',pk,kit.shade(rand,col,.025),Math.sin(an)*offset,l*r*(classicDouble?.08:.035),Math.cos(an)*offset,len,len,len,pitch,an,0);
+  }
+  if(cameo)for(let j=0;j<3;j++){
+   const an=j*TAU/3+.39,offset=r*.038;
+   const innerColor=new THREE.Color(color).lerp(new THREE.Color(palette.center),.72).getStyle();
+   f.add('primulaDoublePetal',pk,innerColor,Math.sin(an)*offset,r*.30,Math.cos(an)*offset,r*.29,r*.38,r*.38,.27,an,0);
   }
   if(layers<=2){
    if(palette.paleRing)for(let j=0;j<5;j++)f.add('candelabraPetal',pk,palette.paleRing,0,r*.014,0,r*.45,r*.45,r*.45,1.4,j*TAU/5,0);
@@ -24221,9 +24228,11 @@ function drawGardenPrimula(b,{info,s,detail,rand},kit){
   }else{
    const heads=6;
    for(let j=0;j<heads;j++){
-    const an=j*2.399+c,rad=w*(.16+rand()*.14),tip=[base[0]+Math.sin(an)*rad,h*(.64+rand()*.19),base[2]+Math.cos(an)*rad],color=pal.stages?.[j%3]||s.flowerColor;
+    const an=j*2.399+c,rad=w*(.16+rand()*.14),tip=[base[0]+Math.sin(an)*rad,h*(.64+rand()*.19),base[2]+Math.cos(an)*rad],stage=j%3;
+    const color=pal.stages?.[stage]||s.flowerColor;
+    const palette=pal.profile==='cameo'?{...pal,center:['#f0da9a','#e9b69a','#e4bdd3'][stage]}:pal;
     b.branch(base,tip,.001,a.stemColor,'scape-primula');
-    detailedFlower(b,{x:tip[0],y:tip[1],z:tip[2],r:a.flowerRadius,color,shape:a.flowerShape,layers:a.flowerLayers,palette:pal,tilt:.20+rand()*.5,yaw:an},{...kit,rand});
+    detailedFlower(b,{x:tip[0],y:tip[1],z:tip[2],r:a.flowerRadius,color,shape:a.flowerShape,layers:a.flowerLayers,palette,tilt:.20+rand()*.5,yaw:an},{...kit,rand});
    }
   }
  }
