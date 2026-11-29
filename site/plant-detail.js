@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1231';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1232';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1231';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1231';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1232';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1232';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -10516,31 +10516,48 @@ export function artemisiaLeafGeometry(){
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g;
 }
-export function dichondraBladeGeometry(silver=false,falls=false){
+export function dichondraBladeGeometry(silver=false,falls=false,emerald=false){
  const pos=[],uv=[],ix=[],N=18,C=52;
  for(let i=0;i<=N;i++)for(let j=0;j<=C;j++){
-  const t=i/N,ph=(j/C-.5)*5.12,r=.52+.45*Math.cos(ph),x=t*Math.sin(ph)*r,y=t*Math.cos(ph)*r,z=(falls?.07:silver?.026:.060)*Math.sin(ph*(falls?7:5))*t*t+.05*t*t*Math.sin(ph)**2;
+  const t=i/N,ph=(j/C-.5)*(emerald?5.34:5.12);
+  const r=emerald?.60+.37*Math.cos(ph):.52+.45*Math.cos(ph);
+  const x=t*Math.sin(ph)*r,y=t*Math.cos(ph)*r;
+  const z=emerald?.055*Math.cos(ph*6)*t*Math.sin(t*Math.PI)+.11*t*t:(falls?.07:silver?.026:.060)*Math.sin(ph*(falls?7:5))*t*t+.05*t*t*Math.sin(ph)**2;
   pos.push(x,y,z);uv.push(j/C,t);if(i<N&&j<C){const k=i*(C+1)+j;ix.push(k,k+C+1,k+1,k+1,k+C+1,k+C+2);}
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();g.userData.dichondraLeaf=true;return g;
 }
 function drawDichondraMat(b,{info,s,p,detail,rand,month},kit){
  const a=info.appearance,h=s.height,w=s.spread,falls=a.shootProfile==='silverFalls',silver=falls||a.shootProfile==='sericea',emerald=a.shootProfile==='emerald',L=Math.min(a.leafLength,h*.5,w*.11),n=Math.max(25,Math.min(110,Math.round((falls?60:silver?80:70)*detail*w/.45))),noise=(i,j)=>.5+.5*Math.sin(i*17.61+j*8.1+p.id*.19),winter=[12,1,2,3].includes(month),stem=a.stemColor;
+ const reachFor=i=>w*(.09+.32*Math.sqrt((i+.5)/n));
+ let inspectionRunner=-1,frontmost=-Infinity;
+ if(emerald&&s.bloom)for(let i=0;i<n;i++){
+  const az=i*2.399963+.14*Math.sin(22/24*5+i),front=reachFor(i)*(.8*Math.sin(az)+Math.cos(az));
+  if(front>frontmost){inspectionRunner=i;frontmost=front;}
+ }
  for(let i=0;i<n;i++){
-  const az=i*2.399963,reach=w*(.09+.32*Math.sqrt((i+.5)/n));let prev=[0,.003,0];
+  const az=i*2.399963,reach=reachFor(i);let prev=[0,.003,0];
   for(let j=1;j<=24;j++){
    const t=j/24,turn=az+.14*Math.sin(t*5+i),at=[Math.sin(turn)*reach*t,h*(.035+.07*Math.sin(t*Math.PI*.8)),Math.cos(turn)*reach*t];b.branch(prev,at,Math.min(.00055,h*.007),stem,'runner-dichondra');prev=at;
    if(j%4===0)b.branch(at,[at[0],.001,at[2]],Math.min(.0003,h*.004),'#a19983','root');
+   const yaw=turn+j*2.399963,inspecting=i===inspectionRunner&&j===22;
+   if(emerald&&s.bloom&&(inspecting||j===16&&i%8===0)){
+    const offset=Math.min(.011,w*.04),pedicel=Math.min(.028,h*.54),r=Math.min(a.flowerRadius,h*.04);
+    const flower=[at[0]+Math.sin(turn)*offset,at[1]+pedicel,at[2]+Math.cos(turn)*offset];
+    b.branch(at,flower,r*.10,stem,'pedicel-dichondra');
+    const f=flowerFrame(b,flower,.25,yaw);
+    for(let k=0;k<5;k++){
+     const aa=k*TAU/5;
+     f.add(kit.bud,'sepal-dichondra','#a5ad7d',Math.sin(aa)*r*.45,0,Math.cos(aa)*r*.45,r*.35,r*.2,r*.65,0,aa,0);
+     f.add(kit.bud,'floret-dichondra','#d9ddad',Math.sin(aa)*r*.52,r*.20,Math.cos(aa)*r*.52,r*.35,r*.15,r*.56,0,aa,0);
+    }
+    if(inspecting)f.flower([0,r*.20,0],r*1.65);
+   }
    if(j%2||noise(i,j)>s.leafDensity)continue;
-   const yaw=turn+j*2.399963,length=L*(.64+.36*noise(j,i)),rise=h*(.12+.60*noise(i,j+13))*(1-.38*t),end=[at[0]+Math.sin(yaw)*L*.55,at[1]+rise,at[2]+Math.cos(yaw)*L*.55];
+   const length=L*(.64+.36*noise(j,i)),rise=h*(emerald?.14+.43*noise(i,j+13):.12+.60*noise(i,j+13))*(1-.38*t),end=[at[0]+Math.sin(yaw)*L*.55,at[1]+rise,at[2]+Math.cos(yaw)*L*.55];
    b.branch(at,end,Math.min(.0003,h*.004),stem,'petiole-dichondra');
    const bronze=!falls&&silver&&winter&&noise(i,j+21)>.76,color=bronze?'#a4a393':s.leafColor;
-   b.add(falls?'dichondraFallsBlade':silver?'dichondraSilverBlade':'dichondraGreenBlade',silver?'leaf-dichondra-silver':'leaf-dichondra-green',kit.shade(rand,color,.045),...end,falls?length*a.leafWidth/a.leafLength/1.30:length,length,length,1.25+noise(i,j+9)*.28,yaw,0);
-   // Only the repens-linked cultivar receives the species-reference flower; sericea flower anatomy remains unverified.
-   if(emerald&&s.bloom&&j===12&&i%8===0){
-    const flower=[at[0],at[1]+h*.21,at[2]],r=Math.min(.0025,h*.04);b.branch(at,flower,r*.10,stem,'pedicel-dichondra');const f=flowerFrame(b,flower,.25,yaw);
-    for(let k=0;k<5;k++){const aa=k*TAU/5;f.add(kit.bud,'sepal-dichondra','#a5ad7d',Math.sin(aa)*r*.45,0,Math.cos(aa)*r*.45,r*.35,r*.2,r*.65,0,aa,0);f.add(kit.bud,'floret-dichondra','#d9ddad',Math.sin(aa)*r*.52,r*.20,Math.cos(aa)*r*.52,r*.35,r*.15,r*.56,0,aa,0);}
-   }
+   b.add(falls?'dichondraFallsBlade':silver?'dichondraSilverBlade':emerald?'dichondraEmeraldBlade':'dichondraGreenBlade',silver?'leaf-dichondra-silver':'leaf-dichondra-green',kit.shade(rand,color,.045),...end,falls?length*a.leafWidth/a.leafLength/1.30:length,length,length,1.25+noise(i,j+9)*.28,yaw,0);
   }
  }
 }
