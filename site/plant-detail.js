@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1229';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1230';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1229';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1229';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1230';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1230';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -2444,9 +2444,21 @@ function drawBetonyGermander(b,{info,s,p,detail,rand},kit){
   const f=flowerFrame(b,at,1.15,az),L=a.flowerLength*scale,calyx=lamb?'#bfc8b7':pol?'#c3ccbe':hir?'#817981':'#879575';
   f.add('betony-calyx',lamb||pol?'calyx-betony-wool':'calyx-betony',kit.shade(rand,calyx,.025),0,0,0,lamb?.018*scale:L*(dis?.41:.60),lamb?.009*scale:L*(dis?.24:.35),lamb?.018*scale:L*(dis?.41:.60));
   if(!open){f.add(kit.bud,'bud-betony',lamb||pol?calyx:s.flowerColor,0,L*.37,0,lamb?.004*scale:L*.13,lamb?.005*scale:L*.19,lamb?.004*scale:L*.13);return;}
-  if(inspect)f.flower([0,L*.90,0],L*.66);
+  if(inspect){
+   if(orient)f.flower([0,L*.64,L*.24],L*1.15);
+   else f.flower([0,L*.90,0],L*.66);
+  }
   f.add('betony-'+(teu?'teucrium':chin?'scarlet':dis?'whiteBetony':'flower'),'petal-betony-'+(teu?'teucrium':chin?'scarlet':dis?'white-betony':'bilabiate'),kit.shade(rand,s.flowerColor,.035),0,L*(dis?.10:.16),0,L,L,L);
-  for(let k=0;k<4;k++){const xx=(k-1.5)*L*.045,yy=L*(teu?(k%2?1.02:.89):(k%2?1.02:1.07)),zz=teu?-L*.04:-L*.08;f.branch([xx,L*.38,-L*.08],[xx,yy,zz],.00010,'#d4c8bb','filament-betony');f.add(kit.bud,'anther-betony',teu?'#61585e':'#b7a7a2',xx,yy,zz,.00030,.00042,.00030);}
+  for(let k=0;k<4;k++){
+   const xx=(k-1.5)*L*(orient?.071:.045),yy=L*(teu?(k%2?1.02:.89):(k%2?1.02:1.07)),zz=L*(orient?-.26:teu?-.04:-.08);
+   const base=[xx,L*.38,-L*.08],tip=[xx,yy,zz];
+   if(orient){
+    const bend=[xx*1.15,yy*.80,zz*.60];
+    f.branch(base,bend,.00012,'#9c84bf','filament-betony');
+    f.branch(bend,tip,.00010,'#ae91d1','filament-betony');
+   }else f.branch(base,tip,.00010,'#d4c8bb','filament-betony');
+   f.add(kit.bud,'anther-betony',teu?'#61585e':'#b7a7a2',...tip,.00030,.00042,.00030);
+  }
  };
  if(lamb){
   const noise=(i,k)=>{const v=Math.sin((p.id+17)*12.9898+i*78.233+k*37.719)*43758.5453;return v-Math.floor(v);},scale=Math.min(1,h/.28,w/.30),L=Math.min(a.leafLength*scale,w*.26),crowns=Math.max(1,Math.round(w/.12*detail)),first=Math.min(...a.flowerMonths),last=Math.max(...a.flowerMonths),dry=s.month>last||winter;
@@ -2493,18 +2505,26 @@ function drawBetonyGermander(b,{info,s,p,detail,rand},kit){
   for(let j=0;j<basalPer;j++){const roll=rand();if(roll>s.leafDensity)continue;const aa=j*2.399963+az,L=a.leafLength*(.80+rand()*.35)*(winter?.80:s.leafScale),end=[root[0]+Math.sin(aa)*L*.26,root[1]+L*.1,root[2]+Math.cos(aa)*L*.26];b.branch(root,end,.0007,a.stemColor,'petiole-betony');leaf(end,L,aa,1.05+(j%3)*.13);}
  }
  if(winter)return;
- const grown=s.bloom?1:s.month===3?.16:s.month===4?.32:s.month===5?.62:.35,n=Math.round((orient?26:chin?11:dis?8:hir?17:lamb?10:14)*detail);
+ const grown=s.bloom?1:s.month===3?.16:s.month===4?.32:s.month===5?.62:.35,n=Math.round((orient?11:chin?11:dis?8:hir?17:lamb?10:14)*detail);
  for(let k=0;k<n;k++){
-  const az=k*2.399963,rr=w*((chin||dis)?.32:.23)*Math.sqrt((k+.5)/n),height=h*(.59+rand()*.39)*grown,bend=(rand()-.25)*w*(orient?.20:.09),path=t=>[Math.sin(az)*(rr+bend*t*t),height*t,Math.cos(az)*(rr+bend*t*t)],N=8;
+  const az=k*2.399963,rr=w*((chin||dis||orient)?.32:.23)*Math.sqrt((k+.5)/n),height=h*(.59+rand()*.39)*grown,bend=(rand()-.25)*w*(orient?.20:.09),path=t=>[Math.sin(az)*(rr+bend*t*t),height*t,Math.cos(az)*(rr+bend*t*t)],N=8;
   for(let j=1;j<=N;j++){
    const at=path(j/N);b.branch(path((j-1)/N),at,(lamb?.0021:.0012)*(1-j/13),a.stemColor,'stem-betony-square');
    if(j<=(lamb?7:bet||dis?4:chin?5:6)&&rand()<s.leafDensity)for(let q=0;q<2;q++)leaf(at,a.leafLength*(orient?.96-j*.045:chin?.92-j*.10:.63-j*.055)*s.leafScale,az+j*Math.PI/2+q*Math.PI,.8+j*.07);
   }
   if(!s.bloom)continue;
   if(orient){
-   for(let j=4;j<=8;j++)for(let side=0;side<2;side++){
-    const root=path(j/8),aa=az+j*Math.PI/2+side*Math.PI,len=w*(.11-.007*j),end=[root[0]+Math.sin(aa)*len,root[1]+h*.09,root[2]+Math.cos(aa)*len];b.branch(root,end,.00055,a.stemColor,'peduncle-teucrium');
-    for(let q=0;q<7;q++){const a2=aa+q*2.399963,pt=[end[0]+Math.sin(a2)*.022,end[1]+(q%3)*.011,end[2]+Math.cos(a2)*.022];b.branch(end,pt,.00025,a.stemColor,'pedicel-teucrium');floret(pt,a2,q%5!==4);}
+   for(let ring=0;ring<6;ring++)for(let side=0;side<2;side++){
+    const t=ring/5,root=path(.67+.30*t),aa=az+ring*Math.PI/2+side*Math.PI;
+    const reach=Math.min(.018,w*.052)*(1-.58*t),end=[root[0]+Math.sin(aa)*reach,root[1]+h*.017,root[2]+Math.cos(aa)*reach];
+    b.branch(root,end,.00043,a.stemColor,'peduncle-teucrium');
+    for(let q=0;q<3;q++){
+     const a2=aa+(q-1)*.86,radial=.005+.002*q;
+     const pt=[end[0]+Math.sin(a2)*radial,end[1]+q*.0035,end[2]+Math.cos(a2)*radial];
+     const open=ring<5&&(q<2||(k+ring+side)%3===0);
+     b.branch(end,pt,.00025,a.stemColor,'pedicel-teucrium');
+     floret(pt,a2,open,1.10-.21*t,open&&ring===3&&side===0&&q===0);
+    }
    }
   }else{
    const rings=hir?22:lamb?11:chin?7:dis?4:12;
