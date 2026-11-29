@@ -6552,6 +6552,8 @@ test('six apiaceae entries retain compound leaves, taxon-specific umbels and sea
  assert.equal(winterMoonCarrot.groundDormant,false);
  assert.ok(winterMoonCarrot.leafDensity>0);
  assert.equal(winterMoonCarrot.leafScale,1);
+ const flamingo=makePlant(ids[2],4401,2,2);
+ assert.deepEqual([flamingo.height,flamingo.spread],[.15,.30]);
  for(const id of ids)for(let month=1;month<=12;month++){
   const g=plantModel(makePlant(id,4401,2,2),view(month));
   for(const m of g.children){assert.ok([...m.instanceMatrix.array].every(Number.isFinite),id);assert.ok([...m.geometry.attributes.position.array].every(Number.isFinite),id);}

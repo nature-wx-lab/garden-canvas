@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1217';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1218';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1217';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1217';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1218';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1218';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -26592,11 +26592,37 @@ function drawApiaceae(b,{info,s,detail,rand},kit){
   }
   blade(f,[0,length*.84,0],length*(silver?.15:.29),0,pimp?'chervilLeaflet':a.leafShape);
  };
- const leaves=Math.max(7,Math.round((silver?32:flam?46:moon?38:hog?13:25)*detail*s.leafDensity));
- for(let i=0;i<leaves;i++){
-  const an=i*2.399,rr=w*(flam?.32:.12)*Math.sqrt((i+.5)/leaves),at=[Math.sin(an)*rr,.01,Math.cos(an)*rr],ll=len*(.67+rand()*.33)*s.leafScale,tilt=silver?1.01+rand()*.35:.65+rand()*.63,f=flowerFrame(b,at,tilt,an);
-  compound(f,ll,moon||cherv||flam&&i%4===0?1:0);
-  if(flam&&i>0){const root=[at[0]*.53,.006,at[2]*.53];b.branch(root,at,.0008,stem,'stolon');}
+ if(flam){
+  // Each rooted runner node carries a small spray of leaves.
+  const crowns=Math.max(4,Math.round(8*detail));
+  const leavesPerCrown=Math.max(1,Math.round(12*detail*s.leafDensity));
+  const leafLength=Math.min(a.leafLength,w*.34,h*.76)*Math.max(.70,s.leafScale);
+  const groundLevel=Math.min(.009,h*.06);
+  const rootedNodes=[[0,groundLevel,0]];
+  for(let i=0;i<crowns;i++){
+   const angle=i*2.399963,radius=w*.32*Math.sqrt(i/(crowns-1));
+   const node=[Math.sin(angle)*radius,groundLevel,Math.cos(angle)*radius];
+   if(i>0){
+    const parent=rootedNodes[Math.floor((i-1)/2)];
+    const midpoint=[(node[0]+parent[0])*.5,groundLevel*.70,(node[2]+parent[2])*.5];
+    b.branch(parent,midpoint,.0008,stem,'stolon');
+    b.branch(midpoint,node,.0008,stem,'stolon');
+    rootedNodes.push(node);
+   }
+   for(let j=0;j<leavesPerCrown;j++){
+    const azimuth=angle+j*2.399963;
+    const length=leafLength*(.74+rand()*.26);
+    const frame=flowerFrame(b,node,.48+rand()*.89,azimuth);
+    compound(frame,length,j%4===0?1:0);
+   }
+  }
+ }else{
+  const leaves=Math.max(7,Math.round((silver?32:moon?38:hog?13:25)*detail*s.leafDensity));
+  for(let i=0;i<leaves;i++){
+   const an=i*2.399,rr=w*.12*Math.sqrt((i+.5)/leaves),at=[Math.sin(an)*rr,.01,Math.cos(an)*rr];
+   const ll=len*(.67+rand()*.33)*s.leafScale,tilt=silver?1.01+rand()*.35:.65+rand()*.63;
+   compound(flowerFrame(b,at,tilt,an),ll,moon||cherv?1:0);
+  }
  }
  if(winter||!s.bloom)return;
  const shoots=Math.max(2,Math.round((silver?13:moon?3:flam?5:hog?3:5)*detail));
