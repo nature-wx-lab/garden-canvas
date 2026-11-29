@@ -1,4 +1,4 @@
-import {APPEARANCE_DATA} from './appearance-data.js?v=0.9.1232';
+import {APPEARANCE_DATA} from './appearance-data.js?v=0.9.1233';
 
 export const TRAIT_LABELS={leafShape:'葉の形',leafPattern:'葉の模様',persistence:'葉・地上部の季節変化',flowerShape:'花の形',habit:'枝ぶり・草姿',barkColor:'幹の色',barkPattern:'樹皮',emergenceMonths:'芽出し',flowerMonths:'開花月'};
 const CONIFER_LABELS={flatScale:'平たい小枝に十字対生する鱗片葉',appressedScale:'細い枝を覆う小さな鱗片葉',softAwl:'柔らかい針状の幼形葉',threadScale:'糸状に垂れる枝を覆う鱗片葉',spiralYew:'らせん状に並ぶ平たい針葉',flatYew:'左右に開く平たい針葉',whorledAwl:'3輪生し白い帯を持つ針葉',bluntScale:'先の丸い鱗片葉と葉裏の白い気孔帯',pointedScale:'先の尖る鱗片葉と葉裏の白い気孔帯'};
@@ -76,6 +76,7 @@ Object.assign(TRAIT_VALUES,CONIFER_LABELS);
  }
  return catalog;
 }
+Object.assign(TRAIT_VALUES,{dichondraSericeaBell:'浅い鐘形で先の細い5裂の小花冠'});
 Object.assign(TRAIT_VALUES,{vincaJennyLeaf:'光沢のある無斑の披針形〜長楕円葉',vincaMinorLeaf:'中央付近が広く、基部が円形〜くさび形の小さな厚めの楕円葉',vincaWhiteEye:'淡紫桃の花冠に大きな白い中心と薄い白縁'});
 Object.assign(TRAIT_VALUES,{vincaLeaf:'丸みのある基部と尖る先端を持つ卵形の対生葉',vincaWojoLeaf:'幅広い卵形で基部が切形に近い対生葉',vincaMargin:'緑の中心と不規則な白クリームの覆輪',vincaCenter:'淡黄クリームの中斑と不規則な暗緑の外縁・緑の島',vincaPinwheel:'細い花筒から片側へ流れる風車形の5裂花冠'});
 Object.assign(TRAIT_VALUES,{openingActPinkadot:'ピンクアドットの分枝する株姿の参考',openingActRomance:'ロマンスの分枝する株姿の参考',openingActStar:'淡色の花冠中央に濃桃色の星模様の参考'});
