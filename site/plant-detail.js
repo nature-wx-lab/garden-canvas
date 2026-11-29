@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1218';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1219';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1218';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1218';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1219';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1219';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -15922,12 +15922,17 @@ export function detailedFlower(b,{x,y,z,r=.025,color,shape='flat',petals=5,layer
  }
  if(['diphylleiaFlower','jeffersoniaFlower','ranzaniaBell','deinantheCup','kirengeshomaBell','pteridophyllumCross','woodlandPoppy','parnassiaFlower','cornusHerbHead','araliaUmbel'].includes(shape)){
   const hanging=['ranzaniaBell','deinantheCup','kirengeshomaBell','pteridophyllumCross'].includes(shape),f=flowerFrame(b,[x,y,z],(hanging?Math.PI-.35:0)+tilt,yaw),parn=shape==='parnassiaFlower',kir=shape==='kirengeshomaBell',ran=shape==='ranzaniaBell',dein=shape==='deinantheCup',corn=shape==='cornusHerbHead',fern=shape==='pteridophyllumCross',poppy=shape==='woodlandPoppy';
-  const count=corn||fern||poppy?4:ran||shape==='diphylleiaFlower'?6:shape==='jeffersoniaFlower'?8:dein?7:5;
+  const jeffersonia=shape==='jeffersoniaFlower';
+  const count=corn||fern||poppy?4:ran||shape==='diphylleiaFlower'?6:jeffersonia?8:dein?7:5;
   for(let j=0;j<count;j++){
    const an=j*TAU/count,petalColor=shade(rand,color,.035);
    if(kir){
     const length=r*2.4;
     f.add('kirengeshomaPetal','petal',petalColor,0,0,0,length,length,length,0,an,0);
+   }else if(jeffersonia){
+    // Narrow the lobes so their outer edges separate in the face-on view.
+    const pitch=1.19+.09*Math.sin(an*3);
+    f.add('woodlandPetal','petal',petalColor,0,0,0,r*.43,r,r,pitch,an,0);
    }else{
     const pitch=ran?.72:dein?.87:fern?.85:1.31;
     f.add('woodlandPetal',corn?'bract':ran?'petaloidSepal':'petal',petalColor,0,0,0,r*(corn?.83:fern?.64:.95),r,r,pitch,an,0);

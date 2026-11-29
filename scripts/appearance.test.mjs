@@ -8141,6 +8141,9 @@ test('color foliage preserves runners, cladodes, curled blades and distinct cold
 test('woodland species keep distinct leaves, floral organs and deciduous versus evergreen winters',()=>{
  const waxBells=makePlant('p-42c921ac7405',3599,2,2);
  assert.deepEqual([waxBells.height,waxBells.spread],[.90,.70]);
+ const tatsutaso=makePlant('p-05d0d5b209af',3599,2,2),tatsutasoInfo=CATALOG[tatsutaso.kind];
+ assert.deepEqual([tatsutaso.height,tatsutaso.spread],[.20,.25]);
+ assert.deepEqual([tatsutasoInfo.height,tatsutasoInfo.spread],[[.10,.20],[.15,.25]]);
  const ids=['p-a2c1bedeba15','p-05d0d5b209af','p-e40d2e90ed99','p-ef9d51f9251b','p-42c921ac7405','p-077197bd2d12','p-131798d06a5a','p-c178a12b9952','p-c6993b2b58d9','p-b19b52046099','p-a926241debf9','p-152c7f8ab71a'];
  for(const id of ids)for(let month=1;month<=12;month++){
   const p=makePlant(id,3600,2,2),g=plantModel(p,view(month));
@@ -8149,7 +8152,7 @@ test('woodland species keep distinct leaves, floral organs and deciduous versus 
   dispose(g);
  }
  const collect=shape=>{const parts=[];detailedFlower({add:(mesh,kind)=>parts.push({mesh,kind}),branch(){}},{x:0,y:0,z:0,color:'#dddddd',shape},{bud:'bud',rand:()=>.5,shade:(_,c)=>c});return parts;};
- for(const [shape,n] of [['woodlandPoppy',4],['diphylleiaFlower',6],['deinantheCup',7],['kirengeshomaBell',5],['pteridophyllumCross',4],['parnassiaFlower',5]])assert.equal(collect(shape).filter(p=>p.kind==='petal').length,n,shape);
+ for(const [shape,n] of [['woodlandPoppy',4],['diphylleiaFlower',6],['jeffersoniaFlower',8],['deinantheCup',7],['kirengeshomaBell',5],['pteridophyllumCross',4],['parnassiaFlower',5]])assert.equal(collect(shape).filter(p=>p.kind==='petal').length,n,shape);
  assert.equal(collect('ranzaniaBell').filter(p=>p.kind==='petaloidSepal').length,6);assert.equal(collect('ranzaniaBell').filter(p=>p.kind==='petal').length,6);
  assert.equal(collect('cornusHerbHead').filter(p=>p.kind==='bract').length,4);assert.equal(collect('parnassiaFlower').filter(p=>p.kind==='staminodeGland').length,55);
  const sa=makePlant('p-b19b52046099',3601,2,2),bloom=plantModel(sa,view(6)),late=plantModel(sa,view(9));
