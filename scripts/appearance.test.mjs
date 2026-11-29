@@ -6693,7 +6693,13 @@ test('garden annuals and corrected perennials retain their organ structures and 
  assert.ok(parts('portulacaDouble',{layers:6,palette:{mermaid:true}}).some(x=>x.kind==='petal-portulaca-mermaid'));
  for(const id of ['p-fb7a9affec35','p-3658ef87557a','p-9462b1b1a60a'])assert.equal(CATALOG[id].life,'perennial');
  const shasta=plantModel(makePlant('p-fb7a9affec35',3302,2,2),view(1));assert.ok(shasta.children.some(x=>x.geometry.userData.shastaLeaf));assert.ok(!shasta.children.some(x=>x.userData.component==='stem'||x.userData.component==='discFloret'));dispose(shasta);
- assert.equal(plantModel(makePlant('p-3658ef87557a',3303,2,2),view(1)).children.length,0);
+ const eveningPrimrose=makePlant('p-3658ef87557a',3303,2,2);
+ assert.equal(eveningPrimrose.height,.30);
+ assert.equal(plantModel(eveningPrimrose,view(1)).children.length,0);
+ const eveningFlowers=plantModel(eveningPrimrose,view(6));
+ assert.ok(flowerInspectionView(eveningFlowers,1.65,40));
+ assert.ok(eveningFlowers.children.find(m=>m.userData.component==='petal-oenothera-veins').count<120);
+ dispose(eveningFlowers);
  const cream=plantModel(makePlant('p-9462b1b1a60a',3304,2,2),view(1));assert.ok(cream.children.some(x=>x.userData.component==='seedBristle'));assert.ok(!cream.children.some(x=>x.userData.component==='bristle'));dispose(cream);
  const flash=plantModel(makePlant('p-a82b1a9b31fc',3305,2,2),view(9));assert.ok(flash.children.some(x=>x.userData.component.startsWith('leaf-purpleFlash')));assert.ok(!flash.children.some(x=>x.geometry.userData.pepperFruit));dispose(flash);
  const pink=makePlant('p-44a6bfe3331b',3306,2,2);pink.start=4;assert.equal(stateAt(pink,view(12)).bloom,true);assert.equal(stateAt(pink,{...view(1),year:1}).groundDormant,true);

@@ -1,7 +1,7 @@
-import {foliageKind,patternKind} from './appearance.js?v=0.9.1225';
+import {foliageKind,patternKind} from './appearance.js?v=0.9.1226';
 import * as THREE from './vendor/three.module.js';
-import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1225';
-import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1225';
+import {treeSkeleton,twigLeafSites} from './tree-model.js?v=0.9.1226';
+import {PLANT_BASE_Y,POND_SURFACE_Y,cobraGrassFlowerDimensions,indicaSpikeLength,indicaLeafHeight,egeriaFlowerRadius,egeriaFlowerFits,goldJennyFlowerDimensions,yellowBacopaFlowerDimensions,shortHairSpikeletLength,shortHairFertileCulmMinimum} from './model.js?v=0.9.1226';
 const TAU=Math.PI*2;
 // Closed fleshy leaves, with independent outlines and real silhouette hairs.
 export const SOFT_SUCCULENT_PROFILES={
@@ -22863,12 +22863,20 @@ function drawGardenFlowerForms(b,{info,s,p,detail,rand},kit){
   const an=i*2.399,r=w*.15*Math.sqrt((i+.5)/32);leaf([Math.sin(an)*r,.006,Math.cos(an)*r],an,ll*(.72+.28*rand()),1.14+rand()*.25,scab?'scabiosaBasal':a.leafShape);
  }
  if(winter){if(cultivar)for(let k=0;k<9;k++){const an=k*2.399,end=[Math.sin(an)*w*.18,h*(.6+.22*rand()),Math.cos(an)*w*.18];b.branch([0,.006,0],end,Math.min(.0015,h*.006),'#918470','dryStem-shasta');}return;}
- for(let i=0;i<Math.round((scab?20:shasta?21:yellow?27:26)*detail);i++){
-  const an=i*2.399,reach=w*(.06+.30*Math.sqrt(rand())),height=h*(scab?.38+.16*rand():shasta?.70+.18*rand():yellow?.42+.14*rand():.55+.20*rand()),base=[Math.sin(an)*w*.035,.003,Math.cos(an)*w*.035];let prev=base;
+ for(let i=0;i<Math.round((scab?20:shasta?21:yellow?27:oen?17:26)*detail);i++){
+  const an=i*2.399,reach=w*(oen?.17+.27*Math.sqrt(rand()):.06+.30*Math.sqrt(rand()));
+  const height=h*(scab?.38+.16*rand():shasta?.70+.18*rand():yellow?.42+.14*rand():.55+.20*rand());
+  const baseRadius=w*(oen?.085:.035),base=[Math.sin(an)*baseRadius,.003,Math.cos(an)*baseRadius];let prev=base;
   for(let j=1;j<=(cultivar?12:6);j++){
-   const t=j/(cultivar?12:6),at=[Math.sin(an)*reach*t,height*t,Math.cos(an)*reach*t];b.branch(prev,at,shasta?.0018:yellow?.0014:.0011,a.stemColor,'stem');prev=at;
+   const t=j/(cultivar?12:6),radius=reach*(oen?Math.sin(t*Math.PI/2):t);
+   const at=[Math.sin(an)*radius,height*(oen?t*t:t),Math.cos(an)*radius];
+   b.branch(prev,at,shasta?.0018:yellow?.0014:.0011,a.stemColor,'stem');prev=at;
    for(let side=0;side<(scab?2:1);side++)leaf(at,an+j*(scab?Math.PI/2:2.399)+side*Math.PI,ll*(1-t*.48),.91+rand()*.2);
-   if(oen&&j>=4&&s.bloom){const turn=an+j*2.399,end=[at[0]+Math.sin(turn)*.022,at[1]+.019,at[2]+Math.cos(turn)*.022];b.branch(at,end,.00075,green,'pedicel');flower(end,turn,{tilt:.28+rand()*.55,r:a.flowerRadius*(.82+.18*rand())});}
+   if(oen&&s.bloom&&(j===6||(j===4&&i%3===1))){
+    const turn=an+(j===6?.4:1.55),end=[at[0]+Math.sin(turn)*.022,at[1]+.019,at[2]+Math.cos(turn)*.022];
+    b.branch(at,end,.00075,green,'pedicel');
+    flower(end,turn,{tilt:.26+rand()*.42,r:a.flowerRadius*(.82+.18*rand()),markInspection:j===6});
+   }
   }
   if(!s.bloom||oen)continue;
   for(let k=0;k<(shasta?1:3);k++){
