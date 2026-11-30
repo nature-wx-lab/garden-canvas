@@ -1,9 +1,126 @@
 // Distinct botanical silhouettes, still reference geometry rather than scanned specimens.
 const TAU=Math.PI*2;
+function drawWoodlandPerennials(b,{info,s,detail,rand},{bud,foliageKind,shade,detailedFlower}){
+ const a=info.appearance,type=a.shootProfile,h=s.height,w=s.spread,LH=Math.min(h,s.leafHeight);
+ const trillium=type==='grandiflorumDouble'||type==='camschatcense',double=type==='grandiflorumDouble',dwarf=type==='humile',disporum=type==='flavens';
+ const heads=Math.max(1,Math.round((trillium?3:dwarf?7:4)*Math.max(.64,detail)*Math.max(.3,s.leafDensity)));
+ const leafKind=foliageKind(info),stem=a.stemColor,flower=s.flowerColor;
+ for(let i=0;i<heads;i++){
+  const az=.81+i*2.399963,R=w*(i?.10+.09*Math.sqrt(i/heads):.04),height=(.91-.17*i/heads)*s.leafScale;
+  const root=[Math.sin(az)*R,0,Math.cos(az)*R],axis=t=>[root[0]+Math.sin(az)*w*(trillium?.04:dwarf?.16:disporum?.23:.40)*t*t,LH*height*(trillium?t*.70:dwarf?t*.89:Math.sin(t*(disporum?1.98:2.22))*.88),root[2]+Math.cos(az)*w*(trillium?.04:dwarf?.16:disporum?.23:.40)*t*t];
+  let prev=root;
+  for(let j=1;j<=12;j++){
+   const at=axis(j/12);
+   b.branch(prev,at,Math.min(.004,h*(trillium?.014:.008)),stem,'stem-woodland-perennial');
+   prev=at;
+  }
+  if(trillium){
+   const hub=axis(1),leaf=Math.min(a.leafLength,w*.37,LH*.65)*(i?.90:1)*s.leafScale;
+   for(let j=0;j<3;j++){
+    const yaw=az+j*TAU/3;
+    b.add('wavyElliptic',leafKind,shade(rand,s.leafColor,.042),...hub,leaf*1.26,leaf,leaf,1.35,yaw,0);
+   }
+   if(!s.bloom)continue;
+   const radius=Math.min(a.flowerRadius,h*.22,w*.195),top=[hub[0]+Math.sin(az)*w*.03,Math.min(h-radius*.44,hub[1]+radius*1.21),hub[2]+Math.cos(az)*w*.03];
+   b.branch(hub,top,Math.min(.002,h*.008),stem,'pedicel-trillium');
+   for(let j=0;j<3;j++)b.add('lanceSerrate','sepal-trillium','#859458',...top,radius*.38,radius*.80,radius*.79,1.64,az+Math.PI/3+j*TAU/3,0);
+   if(double){
+    for(let layer=0;layer<4;layer++){
+     const petals=layer?5:3,L=radius*(1-layer*.16),y=top[1]+layer*radius*.073;
+     for(let j=0;j<petals;j++)b.add('violetPetalRound','petal-trillium-double',shade(rand,flower,.025),top[0],y,top[2],L*.91,L,L,1.34-layer*.22,az+layer*.51+j*TAU/petals,0);
+    }
+   }else{
+    for(let j=0;j<3;j++)b.add('violetPetalRound','petal-trillium-single',shade(rand,flower,.025),...top,radius*.84,radius,radius,1.39,az+j*TAU/3,0);
+    for(let j=0;j<6;j++){
+     const yaw=az+j*TAU/6,at=[top[0]+Math.sin(yaw)*radius*.18,top[1]+radius*.22,top[2]+Math.cos(yaw)*radius*.18];
+     b.branch(top,at,radius*.016,'#d9c884','filament-trillium');b.add(bud,'anther-trillium','#d2ad49',...at,radius*.05,radius*.105,radius*.055,.42,yaw,0);
+    }
+    for(let j=0;j<3;j++){
+     const yaw=az+j*TAU/3,at=[top[0]+Math.sin(yaw)*radius*.10,top[1]+radius*.27,top[2]+Math.cos(yaw)*radius*.10];
+     b.branch([top[0],top[1]+radius*.17,top[2]],at,radius*.02,'#a3a762','stigma-trillium');
+    }
+   }
+   if(i===0)b.flower([top[0],top[1]+radius*.22,top[2]],radius*1.9,.13,az,0);
+   continue;
+  }
+  const nodes=dwarf?7:disporum?6:9;
+  for(let j=0;j<nodes;j++){
+   const at=axis(.22+.76*j/(nodes-1)),yaw=az+(j%2?1:-1)*(dwarf?1.06:.95),leaf=Math.min(a.leafLength,w*(dwarf?.27:.33),LH*.44)*(1-j*.038)*s.leafScale;
+   b.add('wavyElliptic',leafKind,shade(rand,s.leafColor,.048),...at,leaf*(dwarf?.89:1),leaf,leaf,1.27+j*.051,yaw,0);
+   if(!s.bloom||(disporum?j!==nodes-1:j<2||j>nodes-2))continue;
+   const flowerCount=disporum?2:dwarf||j===2?1:2;
+   const length=Math.min(a.flowerLength,h*.16,w*.20),width=length*(disporum?.53:.39);
+   for(let k=0;k<flowerCount;k++){
+    const direction=az+.25+(k-.5)*.78,reach=length*(.38+k*.19),site=[at[0]+Math.sin(direction)*reach,at[1]-length*.38,at[2]+Math.cos(direction)*reach];
+    b.branch(at,site,Math.min(.0011,h*.006),stem,'pedicel-woodland-perennial');
+    if(disporum){
+     detailedFlower(b,{x:site[0],y:site[1],z:site[2],r:length,shape:'fritillariaBell',palette:{type:'flavens'},color:flower,tilt:.21,yaw:direction,markInspection:false},{bud,rand,shade});
+    }else{
+     b.add('bell6','petal-polygonatum',flower,...site,width,length,width,Math.PI+.14,direction,0);
+    }
+    if(i===0&&j===(disporum?nodes-1:3)&&k===0)b.flower([site[0],site[1]-length*.58,site[2]],length*2.0,0,direction,0,{cameraAxis:[Math.sin(direction),-.30,Math.cos(direction)]});
+   }
+  }
+ }
+}
+function drawAroid(b,{info,s,detail,rand},{bud,foliageKind,shade}){
+ const a=info.appearance,type=a.shootProfile,h=s.height,w=s.spread;
+ const taro=type==='illustris'||type==='blackMagic',cobra=type==='sikokianum';
+ const stem=a.stemColor,span=Math.min(a.leafLength,w*(taro?.67:.40),h*(taro?.77:.55))*s.leafScale;
+ if(s.leafDensity>0){
+  if(cobra){
+   const joint=[0,h*.43,0];
+   b.branch([0,0,0],joint,Math.min(.008,h*.026),stem,'stem-woodland-aroid');
+   for(let i=0;i<2;i++){
+    const direction=.54+i*Math.PI*1.06,rr=w*(i?.15:.19),hub=[Math.sin(direction)*rr,h*(i?.61:.71),Math.cos(direction)*rr];
+    b.branch(joint,hub,Math.min(.004,h*.016),'#7d985c','petiole-woodland-aroid');
+    const count=i?3:5;
+    for(let j=0;j<count;j++){
+     const fromCenter=j-(count-1)*.5,length=span*(1-Math.abs(fromCenter)*.15);
+     b.add('wavyElliptic','leaf-woodland-aroid',shade(rand,s.leafColor,.058),...hub,length*.83,length,length,1.34+Math.abs(fromCenter)*.10,direction+fromCenter*.77,0);
+    }
+   }
+  }else{
+   const leaves=Math.max(1,Math.round((taro?7:9)*Math.max(.58,detail)*s.leafDensity));
+   for(let i=0;i<leaves;i++){
+    const t=(i+.5)/leaves,angle=.34+i*2.399963,reach=w*(taro?.12+.12*t:.08+.17*t);
+    const attach=[Math.sin(angle)*reach,h*(taro?.74-.31*t:.35-.17*t)*s.leafScale,Math.cos(angle)*reach];
+    b.branch([attach[0]*.14,0,attach[2]*.14],attach,Math.min(taro?.011:.004,h*.025)*(1-t*.38),stem,'petiole-woodland-aroid');
+    const L=span*(.79+.21*Math.sin(t*Math.PI));
+    const kind=taro?'leaf-colocasia-'+type:foliageKind(info);
+    b.add(taro?'colocasiaShield':'aroidArrow',kind,shade(rand,s.leafColor,.065),...attach,L,L,L,1.65+t*.31,angle,0);
+   }
+  }
+ }
+ const ripe=a.fruitMonths?.includes(s.month),green=a.greenFruitMonths?.includes(s.month);
+ if(!s.bloom&&!ripe&&!green)return;
+ const L=Math.min(cobra?.105:.19,h*(cobra?.47:.66),w*.43);
+ const y=h*(cobra?.61:.48),origin=[0,y,0],yaw=.22;
+ b.branch(cobra?[0,h*.43,0]:[0,0,0],origin,Math.min(.005,h*.021),stem,'scape-woodland-aroid');
+ if(s.bloom){
+  b.add(cobra?'arisaemaHood':'arumHood',cobra?'spathe-arisaema':'spathe-arum',s.flowerColor,...origin,L,L,L,.04,yaw,0);
+  const crown=[0,y+L*(cobra?.55:.41),L*(cobra?.31:.148)],lower=[0,y+L*.16,L*.15];
+  const size=Math.min(cobra?.012:.005,L*(cobra?.17:.062));
+  b.branch(lower,crown,size*(cobra?.49:.58),cobra?'#f4f0e8':'#bfab54','column-woodland-aroid');
+  b.add(bud,'appendix-woodland-aroid',cobra?'#f7f3e9':'#d6ba61',...crown,size,size*(cobra?.94:2.1),size);
+  b.flower([0,crown[1],crown[2]+size*.52],L*.53,0,yaw,0,{cameraAxis:[.18,.21,1]});
+ }else{
+  const top=[0,y+L*.62,L*.02];
+  b.branch(origin,top,L*.019,stem,'fruit-axis-arum');
+  const berries=detail<.7?24:43;
+  for(let i=0;i<berries;i++){
+   const t=(i+.5)/berries,az=i*2.399963,r=L*.10*Math.sin(Math.PI*t)**.58;
+   const size=Math.min(.0048,L*.039),at=[Math.sin(az)*r,y+L*(.15+t*.46),Math.cos(az)*r];
+   b.add(bud,'berry-arum',shade(rand,ripe?(i%5===0?'#da602e':'#cb4628'):'#849850',.08),...at,size*.86,size,size*.83);
+  }
+ }
+}
 export const EXTENDED_FORMS=new Set(['airy','torch','hellebore','clematis','climbingrose','conifer','tree','shrub','mophead','heuchera','fern','cyclamen','tulip','narcissus','iris','lily','globe','bell','rosette','cactus','waterlily','floating','aquatic','fivepetal']);
 export function drawBotanical(b,{info,s,p,detail,rand},kit){
  const {bud,cone,flower,shade}=kit,h=s.height,w=s.spread,form=info.form;
  const green=s.leafColor||info.leafColor||'#567447',brown='#80715b',color=info.flower,dormant=s.dormant,a=info.appearance||{},leafKind=kit.foliageKind?.(info)||'leaf';
+ if(a.architecture==='woodlandAroids'){drawAroid(b,{info,s,detail,rand},kit);return;}
+ if(a.architecture==='woodlandPerennials'){drawWoodlandPerennials(b,{info,s,detail,rand},kit);return;}
  const count=n=>Math.max(1,Math.round(n*detail));
  const leaf=(x,y,z,size,a,pitch=1.05,shape='leaf',base=green)=>{
   b.add(shape,leafKind,shade(rand,base,.08),x,y,z,size*.8,size,size,pitch,a,0);
@@ -138,6 +255,10 @@ export function drawBotanical(b,{info,s,p,detail,rand},kit){
   }return;
  }
  if(form==='mophead'){
+  if(a.architecture==='hydrangeaCultivars'){
+   drawHydrangeaCultivars(b,{info,s,detail,rand},kit);
+   return;
+  }
   for(let i=0;i<count(14);i++){
    const a=i*2.399,x=Math.sin(a)*w*.3,z=Math.cos(a)*w*.3,y=h*(.6+rand()*.2);
    b.branch([x*.1,0,z*.1],[x,y,z],.004,brown);if(dormant)continue;
@@ -170,5 +291,190 @@ export function drawBotanical(b,{info,s,p,detail,rand},kit){
   }else if(form==='bell'){
    for(let j=0;j<5;j++)for(let k=0;k<5;k++)b.add('petal','petal',color,x+Math.sin(j*2.4)*.018,y-j*.035,z+Math.cos(j*2.4)*.018,.018,.029,.028,2.9,k*TAU/5,0);
   }else flatFlower(x,y,z,radius,form==='lily'?6:5);
+ }
+}
+
+function drawHydrangeaCultivars(b, {info, s, detail, rand}, {bud, shade, foliageKind}) {
+ const appearance = info.appearance;
+ const palette = appearance.flowerPalette;
+ const height = s.height;
+ const width = s.spread;
+ const leafColor = s.leafColor;
+ const leafMaterial = foliageKind(info);
+ const leafShape = ['oak', 'hydrangeaCutLeaf'].includes(appearance.leafShape) ? appearance.leafShape : 'serrated';
+ const dichroa = appearance.flowerShape === 'dichroaFlowerHeads';
+ const berries = dichroa && appearance.fruitMonths?.includes(s.month);
+ const retainedColor = !s.bloom && palette.retainedSepalColors?.[s.month];
+ const sepalColor = retainedColor || s.flowerColor;
+ const branches = Math.max(3, Math.round(detail * 7));
+ const lacecap = appearance.flowerShape === 'hydrangeaLacecap';
+ const pompon = appearance.flowerShape === 'hydrangeaPompon';
+ const leafSize = Math.min(appearance.leafLength ?? .085, width * .19, height * .22) * s.leafScale;
+
+ const radius = Math.min(appearance.inflorescenceLength * .5, width * .19, height * .20);
+ const sepalPattern = s.bloom && palette.sepalPatterns?.[s.month];
+ const sepalMaterial = sepalPattern ? 'sepal-' + sepalPattern[0] + '-' + sepalPattern[1].slice(1) : 'sepal-hydrangea';
+ const drawHead = (head, angle, radius) => {
+  if (dichroa) {
+   const count = Math.max(10, Math.round(detail * (berries ? 19 : 46)));
+   const axis = t => [head[0], head[1] + radius * 1.06 * t, head[2]];
+   b.branch(head, axis(1), radius * .028, '#809056', 'cyme-dichroa');
+   if (s.bloom) b.flower?.(axis(.72), radius, 0, angle);
+   for (let i = 0; i < count; i++) {
+    const t = (i + .5) / count, azimuth = i * 2.399963;
+    const reach = radius * .62 * Math.sin(Math.PI * t ** .59);
+    const stem = axis(t), at = [stem[0] + Math.sin(azimuth) * reach, stem[1] + radius * .25, stem[2] + Math.cos(azimuth) * reach];
+    b.branch(stem, at, radius * .012, '#8b9c68', 'pedicel-dichroa');
+    if (berries) {
+     b.add(bud, 'fruit-glossy-berry-silky', appearance.fruitColor, ...at, .0048, .0048, .0048);
+    } else if (i % 6 === 0) {
+     b.add(bud, 'bud-dichroa', palette.budColor, ...at, .0039, .0042, .0039);
+    } else {
+     for (let k = 0; k < 5; k++)
+      b.add('rhombic', 'petal-dichroa', sepalColor, ...at, .0058, .0066, .0058, 1.28, azimuth + k * TAU / 5, 0);
+     b.add(bud, 'anther-dichroa', '#e3d2b2', at[0], at[1] + .0017, at[2], .0012, .0016, .0012);
+    }
+   }
+   return;
+  }
+  if (appearance.flowerShape === 'hydrangeaPanicle') {
+   const length = Math.min(appearance.inflorescenceLength, height * .37, width * .40);
+   const pitch = palette.panicleAngle;
+   const axis = [Math.sin(angle) * Math.sin(pitch), Math.cos(pitch), Math.cos(angle) * Math.sin(pitch)];
+   const side = [Math.cos(angle), 0, -Math.sin(angle)];
+   const normal = [-Math.sin(angle) * Math.cos(pitch), Math.sin(pitch), -Math.cos(angle) * Math.cos(pitch)];
+   const point = (t, reach = 0, az = 0) => head.map((x, i) => x + length * t * axis[i] + reach * (Math.cos(az) * side[i] + Math.sin(az) * normal[i]));
+   b.branch(head, point(1), radius * .044, '#82935f', 'panicle-hydrangea');
+   if (s.bloom) b.flower?.(point(.40), length, pitch, angle);
+   const florets = Math.max(7, Math.round(detail * palette.panicleFlorets));
+   const baseColor = palette.panicleBaseColors?.[s.month];
+   for (let i = 0; i < florets; i++) {
+    const t = (i + .6) / (florets + .7);
+    const az = i * 2.399963;
+    const widthAtFloret = radius * palette.panicleWidth * Math.sin(Math.PI * t ** .63);
+    const at = point(t, widthAtFloret, az);
+    const baseShare = Math.min(1, Math.max(0, (.72 - t) / .30));
+    const tint = baseColor && rand() < baseShare ? baseColor : sepalColor;
+    b.branch(point(t * .93), at, radius * .018, '#8c9d71', 'pedicel-hydrangea');
+    for (let layer = 0; layer < appearance.flowerLayers; layer++) {
+     const size = radius * palette.panicleSepalSize * (1 - layer * .27) * (1 - t * .26);
+     for (let k = 0; k < palette.sepals; k++) {
+      b.add('petal', sepalMaterial, shade(rand, tint, .027), at[0], at[1] + layer * size * .18, at[2],
+       size * .84, size, size, 1.05 + .38 * Math.sin(az), az + k * TAU / palette.sepals + layer * .42, 0);
+     }
+    }
+   }
+   return;
+  }
+  const hub = [head[0], head[1] + radius * .13, head[2]];
+  b.branch(head, hub, radius * .032, '#82935f', 'peduncle-hydrangea');
+  if (s.bloom) b.flower?.(hub, radius * 2, 0, angle);
+
+  if (s.bloom && palette.fertileColor) {
+   const fertile = Math.max(7, Math.round(detail * (palette.fertileOnly ? 68 : lacecap ? 48 : 10)));
+   const fertileColor = palette.monthlyFertileColors?.[s.month] ?? palette.fertileColor;
+   for (let j = 0; j < fertile; j++) {
+    const t = (j + .5) / fertile;
+    const az = j * 2.399963;
+    const reach = radius * (palette.fertileOnly ? .89 : lacecap ? .72 : .30) * Math.sqrt(t);
+    const lift = palette.fertileOnly ? .36 * Math.sqrt(1 - t) : .20 - .13 * t;
+    const at = [hub[0] + Math.sin(az) * reach, hub[1] + radius * lift, hub[2] + Math.cos(az) * reach];
+    b.branch(hub, at, radius * .011, '#91a76f', 'pedicel-hydrangea');
+    const tint = shade(rand, fertileColor, .025);
+    const size = radius * .060;
+    b.add(bud, 'bud-hydrangea-fertile', tint, ...at, size, size * .83, size);
+    if (j % 3 === 0) continue;
+    for (let layer = 0; layer < (palette.fertileLayers || 1); layer++) {
+     const length = size * (1.48 - .32 * layer);
+     for (let k = 0; k < 4; k++) b.add('petal', 'petal-hydrangea-fertile', tint,
+      at[0], at[1] + layer * size * .23, at[2], length * .50, length, length, 1.42, az + k * TAU / 4 + layer * .56, 0);
+    }
+   }
+  }
+  if (palette.fertileOnly) return;
+
+  const roundHead = pompon && palette.headHeight != null;
+  const sepalShape = palette.cuppedSepals ? 'hydrangeaCupSepal' : palette.toothedSepals ? 'serrated' : palette.pointedSepals ? 'rhombic' : 'petal';
+  const sterile = Math.max(4, Math.round(detail * (roundHead ? 30 : pompon ? 18 : lacecap ? palette.outerFlowers : 10)));
+  for (let j = 0; j < sterile; j++) {
+   const t = (j + .5) / sterile;
+   const az = angle + j * (lacecap ? TAU / sterile : 2.399963);
+   const latitude = 1 - 1.25 * t;
+   const reach = radius * (roundHead ? .89 * Math.sqrt(1 - latitude * latitude) : lacecap ? .86 + rand() * .09 : .89 * Math.sqrt(t));
+   const lift = roundHead ? palette.headHeight * (.34 + .66 * latitude) : pompon ? .40 * Math.sqrt(1 - t) : .14 + rand() * .14;
+   const at = [hub[0] + Math.sin(az) * reach, hub[1] + radius * lift, hub[2] + Math.cos(az) * reach];
+   let tint = sepalColor;
+   if (s.bloom && palette.sepalGradient) {
+    const colors = palette.sepalGradient;
+    const gradient = Math.max(0, Math.min(.999, t + (rand() - .5) * .17));
+    tint = colors[Math.floor(gradient * colors.length)];
+   } else if (s.bloom && palette.sepalTones) tint = palette.sepalTones[j % palette.sepalTones.length];
+   b.branch(hub, at, radius * .023, '#8c9d71', 'pedicel-hydrangea');
+   for (let layer = 0; layer < appearance.flowerLayers; layer++) {
+    const length = radius * (pompon ? .29 : .36) * (1 - layer * .30);
+    for (let k = 0; k < palette.sepals; k++) {
+     const yaw = az + k * TAU / palette.sepals + layer * .48;
+     b.add(sepalShape, sepalMaterial, shade(rand, tint, .027),
+      at[0], at[1] + layer * radius * .068, at[2], length * .88, length, length, 1.22 + layer * .12, yaw, 0);
+    }
+   }
+  }
+ };
+ const drawLeafPair = (node, size, angle) => {
+  for (const side of [0, Math.PI]) {
+   const yaw = angle + side;
+   const base = [node[0] + Math.sin(yaw) * size * .24, node[1] + size * .10, node[2] + Math.cos(yaw) * size * .24];
+   b.branch(node, base, size * .026, leafColor, 'petiole-hydrangea');
+   b.add(leafShape, leafMaterial, shade(rand, leafColor, .035), ...base, size * .78, size, size, 1.02, yaw, 0);
+  }
+ };
+ if (palette.climbing) {
+  for (let i = 0; i < branches; i++) {
+   const az = i * 2.399963, reach = width * (.10 + .25 * (i + 1) / branches);
+   const top = height * (.60 + .30 * (i + .8) / branches), depth = width * .086;
+   let previous = [0, 0, 0];
+   for (let j = 1; j <= 8; j++) {
+    const t = j / 8;
+    const node = [Math.cos(az) * reach * t, top * t, Math.sin(t * 4 + az) * depth * t];
+    b.branch(previous, node, Math.min(.004, height * .01) * (1 - t * .51), '#846047', 'wood-peeling');
+    previous = node;
+    if (j < 3) continue;
+    const yaw = j % 2 ? .64 : -.88, side = width * .14 * (1 - t * .4);
+    const twig = [node[0] + Math.sin(yaw) * side, node[1] + height * .035, node[2] + Math.cos(yaw) * side];
+    b.branch(node, twig, Math.min(.0018, height * .006), '#8c7259', 'lateral-hydrangea');
+    if (!s.dormant) drawLeafPair(twig, leafSize * (1 - t * .18), yaw);
+    if (s.bloom && j % 3 === 2) drawHead(twig, yaw, radius * (j === 8 ? .88 : .60));
+   }
+  }
+  return;
+ }
+
+ for (let i = 0; i < branches; i++) {
+  const angle = i * 2.399963;
+  const spreadFactor = palette.lateralFlowering ? (palette.trailing ? .34 : .25) : .18;
+  const reach = width * (.08 + spreadFactor * Math.sqrt((i + .5) / branches));
+  const top = height * (.62 + .16 * rand());
+  const arch = palette.trailing ? height * .16 : 0;
+  const branchPoint = t => {
+   const spread = reach * (.10 + .90 * t * t);
+   return [Math.sin(angle) * spread, top * t + arch * Math.sin(Math.PI * t), Math.cos(angle) * spread];
+  };
+  let previous = branchPoint(0);
+  for (let j = 1; j <= 5; j++) {
+   const node = branchPoint(j / 5);
+   b.branch(previous, node, Math.min(.004, height * .018) * (1 - j * .09), appearance.stemColor || '#786b55', 'stem-hydrangea');
+   previous = node;
+   if (s.dormant || j === 5) continue;
+   const size = leafSize * (1 - j * .08);
+   drawLeafPair(node, size, angle + j * Math.PI / 2);
+   if (palette.lateralFlowering && s.bloom && j >= 2) {
+    const yaw = angle + (j % 2 === 0 ? -.66 : .66);
+    const length = width * .10;
+    const end = [node[0] + Math.sin(yaw) * length, node[1] + height * .055, node[2] + Math.cos(yaw) * length];
+    b.branch(node, end, radius * .035, '#819266', 'lateral-hydrangea');
+    drawHead(end, yaw, radius * .57);
+   }
+  }
+  if (s.bloom || retainedColor || berries) drawHead(previous, angle, radius);
  }
 }

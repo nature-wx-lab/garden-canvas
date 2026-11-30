@@ -1,4 +1,4 @@
-import {APPEARANCE_DATA} from './appearance-data.js?v=0.9.1233';
+import {APPEARANCE_DATA} from './appearance-data.js?v=0.9.1234';
 
 export const TRAIT_LABELS={leafShape:'葉の形',leafPattern:'葉の模様',persistence:'葉・地上部の季節変化',flowerShape:'花の形',habit:'枝ぶり・草姿',barkColor:'幹の色',barkPattern:'樹皮',emergenceMonths:'芽出し',flowerMonths:'開花月'};
 const CONIFER_LABELS={flatScale:'平たい小枝に十字対生する鱗片葉',appressedScale:'細い枝を覆う小さな鱗片葉',softAwl:'柔らかい針状の幼形葉',threadScale:'糸状に垂れる枝を覆う鱗片葉',spiralYew:'らせん状に並ぶ平たい針葉',flatYew:'左右に開く平たい針葉',whorledAwl:'3輪生し白い帯を持つ針葉',bluntScale:'先の丸い鱗片葉と葉裏の白い気孔帯',pointedScale:'先の尖る鱗片葉と葉裏の白い気孔帯'};
@@ -6,6 +6,19 @@ export const TRAIT_VALUES={heart:'心形',round:'円形',kidney:'腎形',triangu
 Object.assign(TRAIT_VALUES,{ovate:'卵形の葉',ovateDentate:'鋸歯のある卵形の葉',ovateCrenulate:'丸い鋸歯のある卵形の葉',linear:'線形の細い葉'});
 Object.assign(TRAIT_VALUES,{oxfordLeaf:'対生する小さな葉の参考',oxfordFourLobes:'白い中心をもつ青い4裂花の参考'});
 Object.assign(TRAIT_VALUES,{lanceolate:'披針形の葉'});
+Object.assign(TRAIT_VALUES,{kousaBracts:'先の尖る4枚の総苞片',floweringDogwoodBracts:'先のくぼむ4枚の総苞片',dogwoodCreamMargin:'波打つクリーム色の覆輪'});
+Object.assign(TRAIT_VALUES,{crapeMyrtlePetal:'細い基部と縮れる縁をもつ6枚の花弁・枝先の円錐花序'});
+Object.assign(TRAIT_VALUES,{ninebarkLeaf:'鋸歯のある3裂葉'});
+Object.assign(TRAIT_VALUES,{foxgloveBell:'内側に斑のある垂れ気味の筒状花',woollyFoxgloveBell:'褐色の筋と白く突き出す下唇のある筒状花',digiplexisBell:'喉と縁の色が異なる筒状花'});
+Object.assign(TRAIT_VALUES,{acaciaPhyllode:'細長い葉状柄',acaciaPearlPhyllode:'銀白色で幅広い葉状柄',acaciaBaileyLeaf:'少数の羽片をもつ二回羽状複葉',acaciaDealbataLeaf:'多数の羽片をもつ細かな二回羽状複葉',acaciaRoundHeads:'黄色い球状の小花序が房になる',acaciaAxillarySpikes:'葉腋から出る細長い淡黄色の花穂'});
+Object.assign(TRAIT_VALUES,{dichroaFlowerHeads:'星形の小花の房・秋の青い球形の実'});
+Object.assign(TRAIT_VALUES,{yuccaBlade:'硬く先の尖る剣状葉',yuccaBell:'長い茎から下向きに連なる鐘形の白花',yuccaBroadMargin:'葉の両側に幅広い斑'});
+Object.assign(TRAIT_VALUES,{eucalyptusCoin:'丸いユーカリの葉',eucalyptusNotched:'先端がくぼむ小型の倒心形の葉',eucalyptusApple:'丸みがあり縁に浅い波のある幼葉',eucalyptusStamenHead:'葉腋に数個まとまり、雄しべが目立つ小花'});
+Object.assign(TRAIT_VALUES,{eucalyptusLanceolate:'両端が細くなる披針形の葉'});
+Object.assign(TRAIT_VALUES,{spiraeaIwagasaLeaf:'先が三つに深く分かれる小葉'});
+Object.assign(TRAIT_VALUES,{dicentraFernLeaf:'細かく切れ込む複葉',dicentraTernateLeaf:'分かれた枝先に付く幅のある小葉',dicentraPendulous:'外側の2枚が袋状になり、内側の花弁が先に出る下向きの花'});
+Object.assign(TRAIT_VALUES,{centaureaFlaredHead:'外側に大きく開く筒花、中心に細い筒花が集まる頭花'});
+Object.assign(TRAIT_VALUES,{ashizuriSilverEdge:'白い毛が葉の縁に見える'});
 Object.assign(TRAIT_VALUES,{pinnate:'小葉が羽状に並ぶ葉'});
 Object.assign(TRAIT_VALUES,{rugosaSourceCordateReference:'対生する鋸歯と心形の基部がある広い葉の参考',rugosaSourceTwoLipReference:'4本の雄しべ・2裂の上唇と3裂の下唇がある筒状小花の参考'});
 Object.assign(TRAIT_VALUES,{retailMonardaSerrateReference:'対生する鋸歯のある単葉の参考',retailMonardaTwoLipReference:'細い上唇と3裂の下唇をもつ筒状小花の参考'});
@@ -57,6 +70,41 @@ Object.assign(TRAIT_VALUES,{famaLeaves:'細長い根出葉と少数の深い切�
 Object.assign(TRAIT_VALUES,{arvensisLeaves:'毛と丸い鋸歯のある根出葉・上部の深く裂ける対生葉',meltonLeaves:'幅広い披針形の根出葉・細かく裂ける対生する茎葉',arvensisHead:'淡いライラック色の不等4裂花冠と4本の雄しべを持つ両性花の参考',meltonHead:'株ごとに色が異なる桃色〜ライラック色の4裂する小花'});
 Object.assign(TRAIT_VALUES,{cephalariaPinnate:'大きな頂裂片と鋸歯のある羽状葉・上部では小さくなる対生葉',cephalariaYellowHead:'外側の小花が大きく先に開く淡黄色の4裂花冠',succisellaLeaves:'株元のへら形の葉と、花茎に対生する細長い葉',succisellaPearlHead:'桃色の蕾から白く開く球形の花頭・大きな周辺花なし'});
 
+Object.assign(TRAIT_VALUES,{prunusBranchFlowers:'短い花柄の花が枝に沿ってつく',prunusSingleCup:'5枚の丸い花弁が浅い杯形に開く一重花',prunusDoubleCup:'丸い花弁が重なる桃色の八重花',axillarySolitary:'葉腋に一つずつつく花'});
+Object.assign(TRAIT_VALUES,{weigelaBranches:'短い側枝で花をつける低木',weigelaFunnel:'先が5裂する漏斗形の花',shrubHoneysuckle:'小さな対生葉をつける低木の枝',honeysucklePairTube:'短い柄に2つ並ぶ小さな筒状花',honeysuckleWhiteMargin:'外側を広く縁取る白斑',honeysuckleFineMargin:'小葉を細く縁取る淡黄色の斑'});
+Object.assign(TRAIT_VALUES,{sisyrinchiumStar:'6枚の花被片を星形に開く花',sisyrinchiumDarkEye:'淡い青の花被に濃い中央の目',sisyrinchiumBlueVeins:'青い花被に細い放射状の筋'});
+Object.assign(TRAIT_VALUES,{thymusCushions:'対生する小葉を持つ低い株',thymusWhorls:'筒の先が上下の唇に分かれる小花が枝先に輪生'});
+Object.assign(TRAIT_VALUES,{hydrangeaCutLeaf:'深く不規則に切れ込むアジサイの葉',hydrangeaAurora:'装飾花の萼片内で淡い色が移り変わる'});
+Object.assign(TRAIT_VALUES,{grevilleaClusters:'枝先に曲がった小花を集める',grevilleaFernLeaf:'細い裂片へ深く切れ込む葉',grevilleaBrush:'小花が片側に並び、長い花柱が外へ曲がって伸びる',grevilleaRoundSpray:'枝先の小さな花房に長い花柱が放射状に出る'});
+Object.assign(TRAIT_VALUES,{elderCymes:'枝先の小花がほぼ平らな房をつくる',elderFivePetal:'丸い5枚の花弁が開く小花'});
+Object.assign(TRAIT_VALUES,{campionStems:'対生葉の茎とその先に付く花',campionNotchPetal:'先が二つに裂ける花弁',campionForkPetal:'先が深く四つに裂ける花弁',campionFringedPetal:'縁が細かく裂ける花弁',campionBlotch:'花弁の根元に暗赤色の斑',corncockleDots:'白い花弁の中央に暗色の細点'});
+TRAIT_VALUES.campionLanceolate='先がとがる長い卵形の葉';
+TRAIT_VALUES.viburnumPanicle='白い小花が枝先に円錐状に集まる';
+TRAIT_VALUES.wintergreenMats='地表をはう細い茎から低い常緑の枝が立ち、葉腋に花と実を付ける';
+Object.assign(TRAIT_VALUES,{mockOrangeCanes:'対生葉を付ける弓なりの枝と白い花',mockOrangeSingle:'広い4枚の花弁と中央の雄しべ',mockOrangeDouble:'白い花弁がいくつも重なる'});
+Object.assign(TRAIT_VALUES,{fleeceVine:'支えに沿う木質のつると白花の房',knotweedSpikes:'小花を付ける細長い花序',mizuhikiVariegated:'クリームと桃色が混じる不規則な斑',virginianaChevron:'葉の中央に暗色の山形模様'});
+TRAIT_VALUES.mountainMintHeads='対生葉の上に唇形の小花が集まる頭花';
+Object.assign(TRAIT_VALUES,{polemoniumMargin:'小葉の淡色の縁斑',polemoniumTrumpet:'先端が5裂する細長い筒状花'});
+Object.assign(TRAIT_VALUES,{dieramaArches:'細い弓なりの花茎に下向きの花',dieramaBell:'花被片がゆるく開く釣鐘形',dieramaFunnel:'花被片が外へ広がる漏斗形',anchusaCymes:'枝分かれした集散花序',anchusaSalver:'細い筒の先が平たく5裂する小花'});
+Object.assign(TRAIT_VALUES,{serviceberryRacemes:'白い5弁花を付ける総状花序',serviceberryStar:'白い花弁が5枚開く星形',pineFascicles:'枝先の短い枝に束になって付く針葉',pine:'束に付く針形'});
+Object.assign(TRAIT_VALUES,{gardenRubusCanes:'互生葉を付けるキイチゴの枝',rubusWhiteDawn:'葉の内側から淡色ににじむ不規則な斑',rubusSingle:'小さな5弁花と中央の雄しべ',rubusDouble:'白い花弁が幾重にも重なる八重花'});
+Object.assign(TRAIT_VALUES,{angelicaUmbels:'多数の小花が集まる複散形花序',meadowRuePanicles:'細く枝分かれした小花の房',meadowRueStamens:'糸状の雄しべが集まる小花',meadowRueDouble:'花弁状の器官が重なる八重の小花',mulleinSpikes:'下から順に小花が開く花穂',mulleinSaucer:'雄しべの目立つ皿形の5裂花'});
+Object.assign(TRAIT_VALUES,{oakAcorns:'互生葉と枝先に付く殻斗と堅果',oakRounded:'大きく丸く裂ける倒卵形の葉',flamingoBoxelder:'春は桃色を帯び、夏は白くなる小葉の斑',poplarCatkins:'葉の展開前に枝から垂れる尾状花序'});
+Object.assign(TRAIT_VALUES,{corydalisRacemes:'細かい複葉の上に立つ花穂',corydalisSpur:'後ろ側に曲がった距を持つ筒形花',linumSaucer:'5枚の花弁が開く皿形の花'});
+Object.assign(TRAIT_VALUES,{landscapePetunias:'横に伸びる茎に漏斗形の花',petuniaFunnel:'先が5裂する一続きの漏斗形の花',rudbeckiaHeads:'盛り上がった筒状花の周囲に舌状花が並ぶ頭花',kniphofiaTorches:'細長い筒状花が下から開く花穂'});
+TRAIT_VALUES.gardenNightshades='互生する葉と星形の花、色が移る果実';
+Object.assign(TRAIT_VALUES,{gardenSweetPeas:'旗弁、翼弁、竜骨弁をもつ蝶形花',epimediumSpurs:'小さな花から4本の距が伸びる'});
+Object.assign(TRAIT_VALUES,{woodlandAnemones:'切れ込む葉と花弁状の萼を付ける草姿',smallButtercups:'黄色い杯形の花と品種ごとの葉・花弁'});
+Object.assign(TRAIT_VALUES,{willowherbRacemes:'細葉と4弁の花、細長い蒴果',navelwortRacemes:'細い花茎に開く5裂の小花'});
+Object.assign(TRAIT_VALUES,{thornyBarberry:'とげの基部に数枚の葉と小花が集まる枝',barberryRim:'葉の外縁に入る細い黄色い輪',barberryMarble:'不規則な大理石状の斑',skimmiaPanicles:'常緑の枝先に小花の円錐花序が付く'});
+TRAIT_VALUES.sunnyHollyLeaf='先と縁にとげのある細長い葉';
+Object.assign(TRAIT_VALUES,{hollyFruitSites:'葉の付け根付近に小花と丸い実を付ける枝',contortedHolly:'向きを変えながら曲がる木質枝',sunnyFosterGold:'葉先寄りの不規則な黄色い斑'});
+Object.assign(TRAIT_VALUES,{smallFlowerMats:'細いほふく茎とその上に付く小花',pratiaStar:'5裂が星形に近く開く小花',pratiaFan:'下側3裂が長い扇形の小花',mazusLips:'上唇2裂・下唇3裂、喉に黄色の斑点をもつ小花'});
+Object.assign(TRAIT_VALUES,{mallowStems:'株元の葉と直立する花茎',mallowFivePetals:'薄い5枚の花弁と中央の雄しべ',hollyhockDouble:'外側の広い花弁と内側に重なる細かく波打つ花弁'});
+Object.assign(TRAIT_VALUES,{globeflowerCrowns:'株元に掌状葉、茎先に杯形の花',globeflowerCrown:'開いた杯形の萼片と高く立つ細長い蜜弁',globeflowerDoubleCup:'花弁状の萼片が重なる杯形の花'});
+Object.assign(TRAIT_VALUES,{sweetspireRacemes:'白い小花が枝先の長い総状花序に並ぶ',sweetspireUprightRacemes:'上を向く白い穂',sweetspireArchingRacemes:'弧を描く白い穂'});
+Object.assign(TRAIT_VALUES,{cinquefoilCrowns:'株元に複葉、細い花茎の先に花が付く',cinquefoilOpen:'丸みのある5枚の花弁',cinquefoilLayered:'外側の丸い花弁と重なる内側の花弁'});
+
 export function attachAppearance(catalog){
  Object.assign(TRAIT_VALUES,{singleRose:'5枚の花弁と多数の黄色い雄しべを持つ一重のバラ',semiDoubleRose:'丸い花弁が重なり雄しべが見える半八重のバラ',anemoneRose:'細い内側の花弁状部分が重なる小さな房咲きのバラ'});
 Object.assign(TRAIT_VALUES,CONIFER_LABELS);
@@ -77,6 +125,15 @@ Object.assign(TRAIT_VALUES,CONIFER_LABELS);
  return catalog;
 }
 Object.assign(TRAIT_VALUES,{dichondraSericeaBell:'浅い鐘形で先の細い5裂の小花冠'});
+Object.assign(TRAIT_VALUES,{
+ hydrangeaLacecap:'中央に小花、周りに装飾花が並ぶ額咲き',
+ hydrangeaFertileDome:'大きな装飾花のない小花だけの丸い花房',
+ hydrangeaDoubleCorymb:'丸い萼片が重なる八重の装飾花',
+ hydrangeaPompon:'装飾花が集まる手まり状の花房',
+ hydrangeaPanicle:'装飾花が円すい状に集まる花房',
+ irregularMargin:'葉の縁に不規則な幅の斑',
+ oak:'カシワの葉に似た深い切れ込みのある葉',
+});
 Object.assign(TRAIT_VALUES,{vincaJennyLeaf:'光沢のある無斑の披針形〜長楕円葉',vincaMinorLeaf:'中央付近が広く、基部が円形〜くさび形の小さな厚めの楕円葉',vincaWhiteEye:'淡紫桃の花冠に大きな白い中心と薄い白縁'});
 Object.assign(TRAIT_VALUES,{vincaLeaf:'丸みのある基部と尖る先端を持つ卵形の対生葉',vincaWojoLeaf:'幅広い卵形で基部が切形に近い対生葉',vincaMargin:'緑の中心と不規則な白クリームの覆輪',vincaCenter:'淡黄クリームの中斑と不規則な暗緑の外縁・緑の島',vincaPinwheel:'細い花筒から片側へ流れる風車形の5裂花冠'});
 Object.assign(TRAIT_VALUES,{openingActPinkadot:'ピンクアドットの分枝する株姿の参考',openingActRomance:'ロマンスの分枝する株姿の参考',openingActStar:'淡色の花冠中央に濃桃色の星模様の参考'});
@@ -158,7 +215,7 @@ Object.assign(TRAIT_VALUES,{calendulaLeaf:'毛のあるへら形の葉',calendul
 Object.assign(TRAIT_VALUES,{nasturtiumShield:'中央に柄が付く丸い盾状葉',nasturtiumFlower:'5弁の不均等な花と後ろに伸びる距',morningGloryLeaf:'心形の基部と3つに分かれる葉',morningGloryFunnel:'連続した漏斗状の花冠',corncockleLeaf:'茎を抱く細い対生葉',corncockleFlower:'5弁に濃い線が入る花と突き出す萼',snapdragonLeaf:'細長い全縁葉',snapdragonLips:'膨らむ下唇が喉を閉じる唇形花',climbing:'支えに巻きつき登る'});
 Object.assign(TRAIT_VALUES,{tridentMaple:'前方に3つに裂けるカエデ葉',dendropanax:'3裂葉と菱状の葉が混生',wavyElliptic:'縁が波打つ楕円葉',oakLance:'先半分に鋸歯のある細長い革質葉',ovateSerrate:'先の尖る楕円形の鋸歯葉',obovateSerrate:'倒卵形の鋸歯葉',lichen:'地衣類の淡い斑紋',linearPetals:'細長い花弁',brushCorolla:'5裂する花冠と多数の長い雄しべ',backToBack:'反り返る5弁花が背中合わせに2輪',catkin:'垂れ下がる雄花序'});
 
-Object.assign(TRAIT_VALUES,{elm:"細かな鋸歯と波状の起伏があるニレ葉",redbudPea:"内側の小さな旗弁と翼弁・竜骨弁",chileanCrocus:"白い喉部の6枚の花被・3本の葯と3本の仮雄しべ"});
+Object.assign(TRAIT_VALUES,{rexEscargotLeaf:'基部が巻く左右非対称の広い葉',swirl:'渦巻き状の斑',crambeHeart:'心形の葉',elm:"細かな鋸歯と波状の起伏があるニレ葉",redbudPea:"内側の小さな旗弁と翼弁・竜骨弁",chileanCrocus:"白い喉部の6枚の花被・3本の葯と3本の仮雄しべ"});
 
 Object.assign(TRAIT_VALUES,{biternate:"3つずつ2回に分かれる細い葉",flannelHead:"白い苞と中央の小花（花弁なし）",seasonalAnnual:"春植えの一年草（低温期は地上部なし）"});
 

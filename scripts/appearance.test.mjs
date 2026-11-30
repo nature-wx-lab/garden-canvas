@@ -4246,6 +4246,26 @@ test('named garden cranesbills distinguish trailing stems, upright sprays, petal
  assert.deepEqual(CATALOG[ids[9]].appearance.flowerMonths,[7,8,9,10]);assert.equal(CATALOG[ids[11]].appearance.flowerPalette.habit,'mat');
  const old=annualGalleryDocument(ids[0]);old.catalogVersion='2026-10-12.22';assert.equal(validateDocument(old).catalogVersion,CATALOG_VERSION);
 });
+test('spreading cranesbills bloom inside the crown as well as at the edge', () => {
+ const ids = ['p-21647eab0811', 'p-547de4bcc52c', 'p-2dee0df4879d'];
+ for (const id of ids) {
+  const plant = makePlant(id, 1, 3.5, 2.5);
+  const model = plantModel(plant, view(6));
+  try {
+   const component = 'petal-geranium-' + CATALOG[id].appearance.flowerPalette.type;
+   const petals = model.children.filter(mesh => mesh.userData.component === component);
+   const radii = petals.flatMap(mesh => Array.from({length: mesh.count}, (_, i) => {
+    const offset = i * 16;
+    return Math.hypot(mesh.instanceMatrix.array[offset + 12], mesh.instanceMatrix.array[offset + 14]);
+   }));
+   assert.ok(radii.some(radius => radius < plant.spread * .13), id);
+   assert.ok(radii.some(radius => radius > plant.spread * .30), id);
+  } finally {
+   dispose(model);
+  }
+ }
+});
+
 test('pulmonaria crowns distinguish leaf patterns, expanding basal foliage and winter dieback',()=>{
  const ids=['p-e74ffb149866','p-916f6752cd2a','p-07c1c3c24353','p-41f398309645','p-34ada1b9e656','p-5bb59cb250d4','p-4a69a01e95d7','p-1b38dc1b7a99'];
  for(const [i,id] of ids.entries()){
@@ -5433,7 +5453,7 @@ test('Southern shrubs retain distinct compound whorled and forked leaves and sou
 });
 
 test('Cape Proteaceae separates protea bracts, conebush colour and curved Grevillea flowers throughout the year',()=>{
- const entries=Object.entries(CATALOG).filter(([,q])=>q.appearance?.architecture==='capeProteaceae');assert.equal(entries.length,6);
+ const entries=Object.entries(CATALOG).filter(([,q])=>q.appearance?.architecture==='capeProteaceae');assert.equal(entries.length,7);
  for(const [i,[id,info]] of entries.entries()){
   const a=info.appearance,leuco=['amy','redDevil'].includes(a.shootProfile),grev=a.shootProfile==='alpina';let skeleton,leaves;
   for(let month=1;month<=12;month++){
@@ -5526,7 +5546,7 @@ test('Pittosporum distinguishes thick terminal Tobira foliage from black twigged
 });
 
 test('Hypericum separates groundcovers from berry shrubs and keeps harvest months out of flowering',()=>{
- const entries=Object.entries(CATALOG).filter(([,q])=>q.appearance?.architecture==='hypericumShoots');assert.equal(entries.length,6);
+ const entries=Object.entries(CATALOG).filter(([,q])=>q.appearance?.architecture==='hypericumShoots'&&q.appearance.lifeForm!=='herbaceous');assert.equal(entries.length,6);
  for(const [i,[id,info]] of entries.entries()){
   const a=info.appearance,low=['gold','silver'].includes(a.shootProfile);let skeleton;
   for(let month=1;month<=12;month++){
@@ -5717,7 +5737,7 @@ test('Twilight nandina can focus on a flower in its short panicle during June',(
 });
 
 test('Euonymus separates evergreen cultivar foliage, leafless corky winter branches and confirmed flowers and fruit',()=>{
- const entries=Object.entries(CATALOG).filter(([,p])=>p.appearance?.architecture==='euonymusBranches');assert.equal(entries.length,4);
+ const entries=Object.entries(CATALOG).filter(([,p])=>p.appearance?.architecture==='euonymusBranches');assert.equal(entries.length,5);
  for(const [i,[id,info]] of entries.entries()){
   const a=info.appearance;let skeleton;
   for(let month=1;month<=12;month++){
@@ -5935,8 +5955,136 @@ test('Deutzia preserves cultivar habit, opposite hairy blades, flower anatomy, s
  const shisen=CATALOG['p-2b49e9a21c05'];assert.ok(seasonAt(shisen,9).bloom);assert.ok(seasonAt(shisen,9).flowerDensity<seasonAt(shisen,6).flowerDensity);
 });
 
+test('mountain hydrangeas distinguish flower heads, retained sepals, and leafless winter branches', () => {
+ const lacecap = 'p-8a3100caeec9';
+ const double = 'p-d078aa96dc10';
+ const pompon = 'p-dab9af88376c';
+ const cases = [
+  [lacecap, 6, true, true, true],
+  [double, 6, true, true, true],
+  [pompon, 6, true, false, true],
+  [lacecap, 8, false, false, true],
+  [double, 8, true, false, true],
+  [double, 11, true, false, true],
+  [double, 1, false, false, false],
+ ];
+ for (const [id, month, sepals, fertile, leaves] of cases) {
+  const plant = makePlant(id, 1, 3.2, 2.5);
+  const model = plantModel(plant, view(month));
+  try {
+   const components = new Set(model.children.map(mesh => mesh.userData.component));
+   assert.ok(components.has('stem-hydrangea'), id);
+   assert.equal(components.has('sepal-hydrangea'), sepals, id);
+   assert.equal(components.has('petal-hydrangea-fertile'), fertile, id);
+   assert.equal(components.has('leaf'), leaves, id);
+  } finally {
+   dispose(model);
+  }
+ }
+ const kurenai = makePlant('p-46d7013646e6', 2, 3.5, 3.5);
+ assert.equal(stateAt(kurenai, view(5)).flowerColor, '#ece9df');
+ assert.equal(stateAt(kurenai, view(6)).flowerColor, '#b33f52');
+});
+
+test('hydrangea cultivars keep bronze foliage, yellow variegation, and Oshima flower color separate', () => {
+ const afterMidnight = makePlant('p-9a4537cd869d', 1, 2, 2);
+ const honeyWave = makePlant('p-83cca26a2916', 2, 2, 2);
+ const oshima = makePlant('p-5e564f4af5ef', 3, 2, 2);
+ assert.equal(stateAt(afterMidnight, view(8)).leafColor, '#453846');
+ const striped = plantModel(honeyWave, view(8));
+ const early = plantModel(oshima, view(5));
+ const late = plantModel(oshima, view(6));
+ try {
+  assert.ok(striped.children.some(mesh => mesh.userData.component === 'leaf-irregularMargin-ddc450'));
+  const centralColor = model => model.children.find(mesh => mesh.userData.component === 'bud-hydrangea-fertile').instanceColor.array;
+  const earlyColor = centralColor(early);
+  const lateColor = centralColor(late);
+  assert.ok(earlyColor[1] > earlyColor[2]);
+  assert.ok(lateColor[2] > lateColor[1]);
+ } finally {
+  for (const model of [striped, early, late]) dispose(model);
+ }
+});
+
+test('Luxrangea flower heads grow at lateral nodes in the flowering season', () => {
+ const ids = ['p-a00bb9d0ebbe', 'p-464668c3d959', 'p-0d4f45b6f10a', 'p-98ff97cd0387'];
+ for (const id of ids) {
+  const plant = makePlant(id, 1, 2, 2);
+  const summer = plantModel(plant, view(6));
+  const winter = plantModel(plant, view(1));
+  try {
+   const kinds = model => new Set(model.children.map(mesh => mesh.userData.component));
+   assert.ok(kinds(summer).has('lateral-hydrangea'), id);
+   assert.ok(kinds(summer).has('peduncle-hydrangea'), id);
+   assert.deepEqual([...kinds(winter)], ['stem-hydrangea'], id);
+  } finally {
+   dispose(summer);
+   dispose(winter);
+  }
+ }
+});
+
+test('Annabelle cultivars distinguish the flower head size and reference color by season', () => {
+ const petite = CATALOG['p-218e5bba3ebc'];
+ const grande = CATALOG['p-c99682400ed9'];
+ assert.ok(petite.appearance.inflorescenceLength < grande.appearance.inflorescenceLength);
+ assert.equal(grande.appearance.inflorescenceLength, .30);
+ const pink = makePlant('p-d69f562916fa', 1, 2, 2);
+ assert.equal(stateAt(pink, view(6)).flowerColor, '#c9517f');
+ assert.equal(stateAt(pink, view(9)).flowerColor, '#9ba775');
+ const summer = plantModel(pink, view(7));
+ const winter = plantModel(pink, view(1));
+ try {
+  assert.ok(summer.children.some(mesh => mesh.userData.component === 'sepal-hydrangea'));
+  assert.deepEqual(winter.children.map(mesh => mesh.userData.component), ['stem-hydrangea']);
+ } finally {
+  dispose(summer);
+  dispose(winter);
+ }
+});
+
+test('oakleaf hydrangeas grow conical flower axes and retain branches after leaf fall', () => {
+ const ids = ['p-b268c2537c0a', 'p-302a24c30e60', 'p-895bca3753db'];
+ for (const id of ids) {
+  const plant = makePlant(id, 1, 2, 2);
+  const summer = plantModel(plant, view(6));
+  const winter = plantModel(plant, view(1));
+  try {
+   assert.ok(summer.children.some(mesh => mesh.userData.component === 'panicle-hydrangea'), id);
+   assert.ok(summer.children.some(mesh => mesh.userData.component === 'sepal-hydrangea'), id);
+   assert.deepEqual(winter.children.map(mesh => mesh.userData.component), ['stem-hydrangea'], id);
+  } finally {
+   dispose(summer);
+   dispose(winter);
+  }
+ }
+ const littleHoney = makePlant('p-895bca3753db', 1, 2, 2);
+ assert.equal(stateAt(littleHoney, view(5)).leafColor, '#cdd269');
+ assert.equal(stateAt(littleHoney, view(11)).leafColor, '#a17058');
+});
+
+test('panicle hydrangea cultivars retain distinct colors within the same flower head', () => {
+ const pinkyWinky = makePlant('p-2185697cc7bb', 1, 2, 2);
+ const strawberry = makePlant('p-b0f8d10d1386', 2, 2, 2);
+ const pinkAndWhite = plantModel(pinkyWinky, view(9));
+ const autumn = plantModel(strawberry, view(10));
+ const winter = plantModel(strawberry, view(1));
+ try {
+  const sepals = pinkAndWhite.children.find(mesh => mesh.userData.component === 'sepal-hydrangea');
+  const colors = sepals.instanceColor.array;
+  const redGreenDifference = Array.from({length: sepals.count}, (_, i) => colors[i * 3] - colors[i * 3 + 1]);
+  assert.ok(redGreenDifference.some(value => value > .18));
+  assert.ok(redGreenDifference.some(value => value < .09));
+  assert.equal(stateAt(strawberry, view(10)).bloom, false);
+  assert.ok(autumn.children.some(mesh => mesh.userData.component === 'sepal-hydrangea'));
+  assert.deepEqual(winter.children.map(mesh => mesh.userData.component), ['stem-hydrangea']);
+ } finally {
+  for (const model of [pinkAndWhite, autumn, winter]) dispose(model);
+ }
+});
+
 test('Viburnum distinguishes sterile balls, lacecaps, pendant cymes, fruits and stable leafless winter wood',()=>{
- const entries=Object.entries(CATALOG).filter(([,p])=>p.appearance?.architecture==='viburnumBranches');assert.equal(entries.length,10);
+ const entries=Object.entries(CATALOG).filter(([,p])=>p.appearance?.architecture==='viburnumBranches');assert.equal(entries.length,14);
  for(const [i,[id,info]] of entries.entries()){
   let wood;
   for(let month=1;month<=12;month++){
@@ -5947,7 +6095,7 @@ test('Viburnum distinguishes sterile balls, lacecaps, pendant cymes, fruits and 
    assert.equal(count('fruit-glossy-viburnum')>0,a.fruitMonths.includes(month),id+': fruit season');
    if(sterile){assert.equal(count('anther-viburnum'),0);assert.equal(count('stigma-viburnum'),0);assert.equal(count('fruit-glossy-viburnum'),0);}
    else if(st.bloom){assert.equal(count('anther-viburnum'),count('petal-viburnum-fertile'));assert.equal(count('stigma-viburnum')*5,count('anther-viburnum'));}
-   if(typ==='onondaga'&&st.bloom){assert.ok(count('petal-viburnum-sterile')>0);assert.ok(count('petal-viburnum-fertile')>0);}
+   if((typ==='onondaga'||typ.endsWith('Doublefile'))&&st.bloom){assert.ok(count('petal-viburnum-sterile')>0);assert.ok(count('petal-viburnum-fertile')>0);}
    if(typ==='snowball'&&st.leafDensity>0)assert.ok(count('gland-viburnum')>0);
    const matrices=g.children.filter(m=>m.userData.component.startsWith('stem-viburnum')||m.userData.component.startsWith('wood-viburnum')).map(m=>[m.userData.component,[...m.instanceMatrix.array]]);if(!wood)wood=matrices;else assert.deepEqual(matrices,wood,id+': stable branches');
    for(const m of g.children){assert.ok([...m.instanceMatrix.array].every(Number.isFinite),id);assert.ok([...m.geometry.attributes.position.array].every(Number.isFinite),id);}dispose(g);
@@ -6229,7 +6377,7 @@ test('daisy cultivars keep distinct leaves, flower patterns and winter organs in
 });
 
 test('Myrtaceae retain evergreen frameworks, species leaf types and independently timed flowers and fruit',()=>{
- const entries=Object.entries(CATALOG).filter(([,p])=>p.appearance?.architecture==='myrtaceousTree');assert.equal(entries.length,20);
+ const entries=Object.entries(CATALOG).filter(([,p])=>p.appearance?.architecture==='myrtaceousTree');assert.equal(entries.length,23);
  for(const [i,[id,info]] of entries.entries()){
   const plant=makePlant(id,5800+i,2,2);let woody;
   for(let month=1;month<=12;month++){
@@ -7675,6 +7823,7 @@ test('every catalog entry has an explicit evidence record and no unsupported com
  for(const field of ['sepalCount','tepalCount','styleCount','minFloweringYearsAfterPlanting'])allowed.add(field);
  for(const field of ['coneRadius','coneHeight','rayLength','paleaLength','referenceRayFlorets','referenceDiscFlorets','discCorollaLobes'])allowed.add(field);
  allowed.add('rosetteDiameter');
+ for(const field of ['flowerColor','fallLeafColor','needleLength','needleBundleSize','needleTilt','needleFlex'])allowed.add(field);
  for(const [id,a] of Object.entries(APPEARANCE_DATA)){
   if(a.rosetteDiameter!==undefined)assert.ok(Number.isFinite(a.rosetteDiameter)&&a.rosetteDiameter>=.005&&a.rosetteDiameter<=.5,id+':rosetteDiameter');
   for(const field of ['sepalCount','tepalCount','styleCount'])if(a[field]!==undefined)assert.ok(Number.isInteger(a[field])&&a[field]>=1&&a[field]<=12,id+':'+field);
@@ -7689,11 +7838,14 @@ test('every catalog entry has an explicit evidence record and no unsupported com
   if(a.fourLeafShare!==undefined)assert.ok(Number.isFinite(a.fourLeafShare)&&a.fourLeafShare>=0&&a.fourLeafShare<=1,id);
   if(a.leafletPairs!==undefined)assert.ok(Number.isInteger(a.leafletPairs)&&a.leafletPairs>=1&&a.leafletPairs<=12,id+':leafletPairs');
   if(a.winterStemColor!==undefined)assert.match(a.winterStemColor,/^#[0-9a-f]{6}$/i,id+':winterStemColor');
+  for(const field of ['flowerColor','fallLeafColor'])if(a[field]!==undefined)assert.match(a[field],/^#[0-9a-f]{6}$/i,id+':'+field);
+  if(a.needleBundleSize!==undefined)assert.ok([2,3,5].includes(a.needleBundleSize),id+':needleBundleSize');
+  for(const field of ['needleLength','needleTilt','needleFlex'])if(a[field]!==undefined)assert.ok(Number.isFinite(a[field])&&a[field]>0,id+':'+field);
   if(a.calyxColor!==undefined)assert.match(a.calyxColor,/^#[0-9a-f]{6}$/i,id+':calyxColor');
   if(a.budColor!==undefined)assert.match(a.budColor,/^#[0-9a-f]{6}$/i,id+':budColor');
   if(a.sourceConflict!==undefined){assert.equal(typeof a.sourceConflict,'string',id);assert.ok(a.sourceConflict.trim(),id);}
   assert.ok(Object.keys(a).every(k=>allowed.has(k)),id);assert.ok(['attributes','unconfirmed','partial'].includes(a.status));
-  for(const source of a.sources){const u=new URL(source.url);assert.equal(u.protocol,'https:');assert.ok(['edis.ifas.ufl.edu','www.city.itabashi.tokyo.jp','www.waterlily.co.uk','www.sanbi.org','waterfordgardens.com','mikawanoyasou.org','www.wetlandpark.gov.hk','tai2.ntu.edu.tw','www.knsk-osaka.jp','georgiabiodiversity.org','plantariumgroendirekt.nl','internationalclematissociety.org','ofg-web-shop.com','www.kagoen.co','panglobalplants.com','www.bestagapanthus.com.au','www.les-vivaces-de-sandrine-et-thierry.fr','www.bluestoneperennials.com','store.provenwinners.jp','www.jelitto.com','www.lfl.bayern.de','www.perennials.com','collections.rhs.org.uk','rangeplants.tamu.edu','www.eeob.iastate.edu','ecgrowers.com','www.nativeson.com','www.cpbr.gov.au','www.aucklandbotanicgardens.co.nz','mpdb.nibn.go.jp','sys01.lib.hkbu.edu.hk','www.iplant.cn','www.uaex.uada.edu','plants.sc.egov.usda.gov','iwgs.org','www.dunedin.govt.nz','research.fs.usda.gov','www.rhsplants.co.uk','www.promessedefleurs.ie','www.americanmeadows.com','bianchericreazioni.it','daylilies.org','hortflora.rbg.vic.gov.au','www.worldfloraonline.org','www.hartsnursery.co.uk','flora.org.il','rhs.crocdn.co.uk','www.avonbulbs.co.uk','www.rosecottageplants.co.uk','www.kew.org','www.cyclamen.org','morelflowers.com','ahsgardening.org','www.kobepharma-u.ac.jp','biodiversityadvisor.sanbi.org','www.hilverdaflorist.com','www.sunshapers.nl','www.syngentaflowers.com','www.fumakilla.co.jp','pmc.ncbi.nlm.nih.gov','chrisghyselen.be','www.benary.com','itp.lucidcentral.org','www.panamseed.com','hort.extension.wisc.edu','keys.lucidcentral.org','www.botanic.cam.ac.uk','www.ipaustralia.gov.au','www.i-flora.com','www.bgflora.eu','nathistoc.bio.uci.edu','conceptplants.com','www.danzigeronline.com','ballaustralia.com','shop.hanano-yamato.co.jp','www.plantarium.ru','doi.org','www.nzpcn.org.nz','tbg.kahaku.go.jp','kna.forest.go.kr','www.georgiabiodiversity.com','herbarivirtual.uib.es','www.pref.ehime.jp','linnet.geog.ubc.ca','www.worldfloraonline.org','www.burgenlandflora.at','flora.uniud.it','www.pref.gifu.lg.jp','pdfs.semanticscholar.org','www.chicagobotanic.org','www.botanic.cam.ac.uk','besjournals.onlinelibrary.wiley.com','apps.cals.arizona.edu','research.fs.usda.gov','www.kiwiflora.com','patents.justia.com','britishandirishbotany.org','perennialplantoftheyear.com','terranovanurseries.com','swbiodiversity.org','flora-burren.linnaeus.naturalis.nl','plantdatabase.kpu.ca','ikilog.biodic.go.jp','tajima-garden.jp','www.waltersgardens.com','www.floraweb.de','hanahana-shop.com','ec.keiseirose.co.jp','www.keihan-engei-gardeners.com','soeasy.tacoflower.jp','www.driftroses.com','toshiryokka.jp','cheztaku.blog.fc2.com','www.kanagawaparks.com','www.kawamotorosegarden.com','www.delbard-japon.com','www.rosen.de','keihan-engei.com','www.kobe-park.or.jp','nagakubokouen.jp','www.e878.net','jcra.ncsu.edu','www.botanybrisbane.com','www.maff.go.jp','monster-house.stores.jp','www.aitomatsuda-farm.com','www.sapporo-park.or.jp','seedstock.jp','plant-brothers.jp','www.trigger.world','store.shopping.yahoo.co.jp','www.tanikutoha.jp','www.jsjardin.co.jp','robin.gr.jp','iwasaki.shop-pro.jp','www.bokunomidori.jp','www.hyponex.co.jp','mountaincrestgardens.com','blog.livedoor.jp','lari-go.shop-pro.jp','surrealsucculents.co.uk','s-kiemon.hatenablog.com','www.rhipsalis.com','www.crassulaceae.ch','www.city.hachimantai.lg.jp','www.shigei.or.jp','shop.teftef.biz','www.creema.jp','www.ffpri.go.jp','www.u-shizuoka-ken.ac.jp','www.makino.or.jp','www.jstage.jst.go.jp','pza.sanbi.org','naegibu.com','www.nparks.gov.sg','www.sapho.fr','www.kahaku.go.jp','www.mnc.toho-u.ac.jp','www.missouribotanicalgarden.org','americanpeonysociety.org','www.yuushien.com','www.pref.ishikawa.lg.jp','www.pref.kyoto.jp','www.tokyo-aff.or.jp','springmeadownursery.com','online.flippingbook.com','fermanagh.bsbi.org','growwild.kew.org','patents.google.com','iidukaflowerplants.com','www.maddingleybotanical.com.au','www.proteaflora.com.au','www.nda.gov.za','anpsa.org.au','florabase.dpaw.wa.gov.au','yamashita-plants.com','www.murakami-seed.com','apps.lucidcentral.org','www.jp-akatsuka.co.jp','www.bgtym.org','mpdb.nibn.go.jp','www.pharm.or.jp','www.kankyo.pref.hyogo.lg.jp','jabg.or.jp','www.jstage.jst.go.jp','www.satotsubakien.com','si.gardenexplorer.org','www.pref.kagawa.lg.jp','www.nippon-olive.co.jp','turukame-olive.com','www.city.mishima.shizuoka.jp','www.pma.com.au','hort.extension.wisc.edu','ryokka-c.jp','www.tokyo-shoyaku.com','www.itanse.shop','www.hanahiroba.com','plantnetwork.gardenplant.org','olddairynursery.com','www.phoenixperennials.com','ryokka-c.jp','www.tokyo-shoyaku.com','www.itanse.shop','www.hanahiroba.com','plantnetwork.gardenplant.org','genchan8783.ocnk.net','www.keisen.ac.jp','shop.little-antique.com','delphinium.co.nz','www.terranovanurseries.com','www.danzigeronline.com','www.syngentaflowers.com','www.maff.go.jp','monster-house.stores.jp','www.aitomatsuda-farm.com','www.sapporo-park.or.jp','seedstock.jp','plant-brothers.jp','www.trigger.world','store.shopping.yahoo.co.jp','www.tanikutoha.jp','www.jsjardin.co.jp','robin.gr.jp','iwasaki.shop-pro.jp','www.bokunomidori.jp','www.hyponex.co.jp','mountaincrestgardens.com','blog.livedoor.jp','lari-go.shop-pro.jp','surrealsucculents.co.uk','s-kiemon.hatenablog.com','www.rhipsalis.com','www.crassulaceae.ch','www.city.hachimantai.lg.jp','www.shigei.or.jp','shop.teftef.biz','www.creema.jp','www.ffpri.go.jp','www.u-shizuoka-ken.ac.jp','www.jstage.jst.go.jp','pza.sanbi.org','naegibu.com','www.nparks.gov.sg','www.iplant.cn','www.e878.net','esveld.nl','nwipb.cas.cn','growwild.kew.org','frais.ocnk.net','anbg.gov.au','www.fws.gov','store.provenwinners.jp','www.kincho-engei.co.jp','x7772506.xaas3.jp','www.tanakanursery.com','www.anbg.gov.au','www.dcceew.gov.au','smoketree-miyabi.com','www.pepinieres-minier.fr','www.tokyo-aff.or.jp','woodyplants.cals.cornell.edu','www.missouribotanicalgarden.org','himenobaraen.jp','www.flowerpark.or.jp','starrosesandplants.com','fermanagh.bsbi.org','growwild.kew.org','patents.google.com','patents.justia.com','britishandirishbotany.org','perennialplantoftheyear.com','www.davidaustinroses.co.uk','www.davidaustinrosesaustralia.com','shinomiya-rose.com','ec.keiseirose.co.jp','www.keiseirose.co.jp','www.baranoie.com','www.jacksonandperkins.com','www.komatsugarden-online.com','www.mdpi.com','www.ema.europa.eu','www.biolveg.uma.es','academic.oup.com','sys01.lib.hkbu.edu.hk','plantdatabase.kpu.ca','botsoc.scot','www.infoflora.ch','darcyeverest.co.uk','resources.austplants.com.au','www.logan.qld.gov.au','www.redland.qld.gov.au','plant-directory.ifas.ufl.edu','link.springer.com','onlinelibrary.wiley.com','www.naro.go.jp','tojaku.co.jp','japr.or.jp','www.tokyo-shoyaku.com','www.fp-k.org','www.town.taketoyo.lg.jp','www.akb.jp','ecgrowers.com','www.barrault-plantes-jardins.com','world-plants.com','naegibu.com','sakisansou.ocnk.net','harvest.cals.ncsu.edu','iwasaki.shop-pro.jp','efloras.org','www.pref.gifu.lg.jp','www.crug-farm.co.uk','nikko-bg.jp','mortonarb.org','fumakilla.jp','www.sakataseed.co.jp','www.lsuagcenter.com','keybase.rbg.vic.gov.au','extension.oregonstate.edu','linnet.geog.ubc.ca','www.suntory.co.jp','hakusan1.co.jp','www.knollgardens.co.uk','www.awaji.ac.jp','plantnet.rbgsyd.nsw.gov.au','www.nzplants.auckland.ac.nz','mastergardener.extension.wisc.edu','www.lullfitz.com.au','www.grahamrice.com','www.wakaizumi-farm.com', 'kanekyu.net', 'mag.nhk-book.co.jp', 'www.botanischetuinen.nl', 'yokoyama-nursery.jp','www.ashwoodnurseries.com','www.helleborus.de','gobotany.nativeplanttrust.org','store.shopping.yahoo.co.jp','www.ugui-vc.jp','www.tba.or.jp','wiki.irises.org','www.dwarfirissociety.org','www.zahradnictvi-spomysl.cz','www.agsfan.com','sakata-netshop.com','satsukibonsai-4s.jp','www.kkr.mlit.go.jp','tbg.kahaku.go.jp','sernecportal.org','www.efloras.org','www.royalvanzanten.com','www.panamseed.com','www.fleuroselect.com','wt.ballhort.com','jf-selections.net','na.dummenorange.com','hakusan1.co.jp','plantsofhawaii.org','www.takii.co.jp','shop.takii.co.jp','bibliotecadelbotanico.org','w3.biosci.utexas.edu','www.gardentrials.com','pmc.ncbi.nlm.nih.gov','pza.sanbi.org','floraseries.landcareresearch.co.nz','biotanz.landcareresearch.co.nz','staff.fukuoka-edu.ac.jp','flora.uniud.it','www3.gobiernodecanarias.org','www.nzflora.info','agrobiodiversity.uniag.sk','www.ogis.co.jp','www.engei.net','www.clematis.co.jp','www.kazesanpo.com','clematis.base.ec','www.ogafarm.co.jp','plants.ces.ncsu.edu','plantfinder.mobot.org','www.rhs.org.uk','extension.usu.edu','item.rakuten.co.jp','www.nzpcn.org.nz','www.kernock.co.uk','www.rhsplants.co.uk','plantnet.rbgsyd.nsw.gov.au','active.inspection.gc.ca','www.darwinperennials.com','catalog.darwinperennials.com','info.ballseed.com','www.plantdelights.com','www.ballyrobertgardens.com','musthaveperennials.com','floranorthamerica.org','hortflora.rbg.vic.gov.au','www.thompson-morgan.com','www.nmns.edu.tw','plants.usda.gov','fitzgerald-nurseries.com','www.ffpri.go.jp','www.hro.or.jp','www.pharm.kumamoto-u.ac.jp','www.rinya.maff.go.jp','www.higashiyama.city.nagoya.jp','www.treesandshrubsonline.org','www1.ous.ac.jp','web.tuat.ac.jp','www.tokyo-park.or.jp','www.cgr.mlit.go.jp','www.aglandscape.co.jp','www.town.kumano.lg.jp','www.env.go.jp','www.forest-akita.jp','powo.science.kew.org','arboretum.harvard.edu','landscapeplants.oregonstate.edu','www.hanahiroba.com','www.paradisegarden-nishiyama.com','www.provenwinners.com','www.botanic.jp','botany.cz','vicflora.rbg.vic.gov.au','www.mapress.com','alpinegardensociety.net','plants.sdsu.edu','www.nparks.gov.sg','provenwinners.jp','www.beekenkampornamentals.nl','kankyojoho.pref.aichi.jp','fieldguide.mt.gov','www.nibr.go.kr','pacificbulbsociety.org','keys.landcareresearch.co.nz','plantipp.eu','www.wairere.nz','hosho.ees.hokudai.ac.jp','www.hokudai.ac.jp','www.lab.toho-u.ac.jp','eprints.lib.hokudai.ac.jp','www.town.karuizawa.lg.jp','library.dbca.wa.gov.au','www.hinshu2.maff.go.jp','matsunaga-kadan.com','oniduka.base.shop','www.nipponbeer.jp','fermanagh.bsbi.org','www.npshistory.com','ozaki-flowerpark.co.jp','www.nzflora.info','nzflora.info','www.journals.uchicago.edu','www.floraiberica.es','efloras.org','extension.psu.edu','makinomigoro.jp','iucngisd.org','nature.ca','www.hinshu2.maff.go.jp','www.nies.go.jp','www.water.go.jp','burkeherbarium.org','www.akb.jp','tropica.com','rva.jp','idtools.org','www.adana.co.jp','www.h2-l.jp','www.aqua-breath.com','greenhobby-sale.com','florabase.dbca.wa.gov.au','www.pref.fukushima.lg.jp','www.maff.go.jp','monster-house.stores.jp','www.aitomatsuda-farm.com','www.sapporo-park.or.jp','seedstock.jp','plant-brothers.jp','www.trigger.world','store.shopping.yahoo.co.jp','www.tanikutoha.jp','www.jsjardin.co.jp','robin.gr.jp','iwasaki.shop-pro.jp','www.bokunomidori.jp','www.hyponex.co.jp','mountaincrestgardens.com','blog.livedoor.jp','lari-go.shop-pro.jp','surrealsucculents.co.uk','s-kiemon.hatenablog.com','www.rhipsalis.com','www.crassulaceae.ch','www.city.hachimantai.lg.jp','www.shigei.or.jp','shop.teftef.biz','www.creema.jp','www.ffpri.go.jp','www.u-shizuoka-ken.ac.jp','www.jstage.jst.go.jp','pza.sanbi.org','naegibu.com','www.nparks.gov.sg','www2.gov.bc.ca','edis.ifas.ufl.edu','ucanr.edu','websites.rbge.org.uk','www.fdacs.gov','publisher.unimas.my','lkcnhm.nus.edu.sg','fapms.org'].includes(u.hostname),id+':unrecognized source host '+u.hostname);assert.ok(['catalog-entry','species','genus','tribe','family'].includes(source.scope));}
+  for(const source of a.sources){const u=new URL(source.url);assert.equal(u.protocol,'https:');assert.ok(['digitalcommons.unl.edu','apps.rhs.org.uk','www.city.yokohama.lg.jp','arboretum.ucdavis.edu','npgsweb.ars-grin.gov','bsi.gov.in','www.hkd.mlit.go.jp','shflora.ibiodiversity.net','beanstreesandshrubs.org','mdc.mo.gov','www.baumschulen-sachsen.de','littleprinceplants.com','gkzplant.sakura.ne.jp','www.midorimachi.jp','toyamap.or.jp','newplants.nl','www.facility.hokudai.ac.jp','www.jurian.or.jp','biodiversity.pref.fukuoka.lg.jp','www.city.mito.lg.jp','agsci.psu.edu','shop.suntoryflowers.co.jp','corporate.sakataseed.co.jp','catalog.panamseed.com','numanouenoue.base.shop','www.monrovia.com','conifersociety.org','yavapaiplants.extension.arizona.edu','usna.usda.gov','schoneveld-breeding.com','www.provendernurseries.co.uk','endlesssummerhydrangeas.com','edis.ifas.ufl.edu','www.city.itabashi.tokyo.jp','www.waterlily.co.uk','www.sanbi.org','waterfordgardens.com','mikawanoyasou.org','www.wetlandpark.gov.hk','tai2.ntu.edu.tw','www.knsk-osaka.jp','georgiabiodiversity.org','plantariumgroendirekt.nl','internationalclematissociety.org','ofg-web-shop.com','www.kagoen.co','panglobalplants.com','www.bestagapanthus.com.au','www.les-vivaces-de-sandrine-et-thierry.fr','www.bluestoneperennials.com','store.provenwinners.jp','www.jelitto.com','www.lfl.bayern.de','www.perennials.com','collections.rhs.org.uk','rangeplants.tamu.edu','www.eeob.iastate.edu','ecgrowers.com','www.nativeson.com','www.cpbr.gov.au','www.aucklandbotanicgardens.co.nz','mpdb.nibn.go.jp','sys01.lib.hkbu.edu.hk','www.iplant.cn','www.uaex.uada.edu','plants.sc.egov.usda.gov','iwgs.org','www.dunedin.govt.nz','research.fs.usda.gov','www.rhsplants.co.uk','www.promessedefleurs.ie','www.americanmeadows.com','bianchericreazioni.it','daylilies.org','hortflora.rbg.vic.gov.au','www.worldfloraonline.org','www.hartsnursery.co.uk','flora.org.il','rhs.crocdn.co.uk','www.avonbulbs.co.uk','www.rosecottageplants.co.uk','www.kew.org','www.cyclamen.org','morelflowers.com','ahsgardening.org','www.kobepharma-u.ac.jp','biodiversityadvisor.sanbi.org','www.hilverdaflorist.com','www.sunshapers.nl','www.syngentaflowers.com','www.fumakilla.co.jp','pmc.ncbi.nlm.nih.gov','chrisghyselen.be','www.benary.com','itp.lucidcentral.org','www.panamseed.com','hort.extension.wisc.edu','keys.lucidcentral.org','www.botanic.cam.ac.uk','www.ipaustralia.gov.au','www.i-flora.com','www.bgflora.eu','nathistoc.bio.uci.edu','conceptplants.com','www.danzigeronline.com','ballaustralia.com','shop.hanano-yamato.co.jp','www.plantarium.ru','doi.org','www.nzpcn.org.nz','tbg.kahaku.go.jp','kna.forest.go.kr','www.georgiabiodiversity.com','herbarivirtual.uib.es','www.pref.ehime.jp','linnet.geog.ubc.ca','www.worldfloraonline.org','www.burgenlandflora.at','flora.uniud.it','www.pref.gifu.lg.jp','pdfs.semanticscholar.org','www.chicagobotanic.org','www.botanic.cam.ac.uk','besjournals.onlinelibrary.wiley.com','apps.cals.arizona.edu','research.fs.usda.gov','www.kiwiflora.com','patents.justia.com','britishandirishbotany.org','perennialplantoftheyear.com','terranovanurseries.com','swbiodiversity.org','flora-burren.linnaeus.naturalis.nl','plantdatabase.kpu.ca','ikilog.biodic.go.jp','tajima-garden.jp','www.waltersgardens.com','www.floraweb.de','hanahana-shop.com','ec.keiseirose.co.jp','www.keihan-engei-gardeners.com','soeasy.tacoflower.jp','www.driftroses.com','toshiryokka.jp','cheztaku.blog.fc2.com','www.kanagawaparks.com','www.kawamotorosegarden.com','www.delbard-japon.com','www.rosen.de','keihan-engei.com','www.kobe-park.or.jp','nagakubokouen.jp','www.e878.net','jcra.ncsu.edu','www.botanybrisbane.com','www.maff.go.jp','monster-house.stores.jp','www.aitomatsuda-farm.com','www.sapporo-park.or.jp','seedstock.jp','plant-brothers.jp','www.trigger.world','store.shopping.yahoo.co.jp','www.tanikutoha.jp','www.jsjardin.co.jp','robin.gr.jp','iwasaki.shop-pro.jp','www.bokunomidori.jp','www.hyponex.co.jp','mountaincrestgardens.com','blog.livedoor.jp','lari-go.shop-pro.jp','surrealsucculents.co.uk','s-kiemon.hatenablog.com','www.rhipsalis.com','www.crassulaceae.ch','www.city.hachimantai.lg.jp','www.shigei.or.jp','shop.teftef.biz','www.creema.jp','www.ffpri.go.jp','www.u-shizuoka-ken.ac.jp','www.makino.or.jp','www.jstage.jst.go.jp','pza.sanbi.org','naegibu.com','www.nparks.gov.sg','www.sapho.fr','www.kahaku.go.jp','www.mnc.toho-u.ac.jp','www.missouribotanicalgarden.org','americanpeonysociety.org','www.yuushien.com','www.pref.ishikawa.lg.jp','www.pref.kyoto.jp','www.tokyo-aff.or.jp','springmeadownursery.com','online.flippingbook.com','fermanagh.bsbi.org','growwild.kew.org','patents.google.com','iidukaflowerplants.com','www.maddingleybotanical.com.au','www.proteaflora.com.au','www.nda.gov.za','anpsa.org.au','florabase.dpaw.wa.gov.au','yamashita-plants.com','www.murakami-seed.com','apps.lucidcentral.org','www.jp-akatsuka.co.jp','www.bgtym.org','mpdb.nibn.go.jp','www.pharm.or.jp','www.kankyo.pref.hyogo.lg.jp','jabg.or.jp','www.jstage.jst.go.jp','www.satotsubakien.com','si.gardenexplorer.org','www.pref.kagawa.lg.jp','www.nippon-olive.co.jp','turukame-olive.com','www.city.mishima.shizuoka.jp','www.pma.com.au','hort.extension.wisc.edu','ryokka-c.jp','www.tokyo-shoyaku.com','www.itanse.shop','www.hanahiroba.com','plantnetwork.gardenplant.org','olddairynursery.com','www.phoenixperennials.com','ryokka-c.jp','www.tokyo-shoyaku.com','www.itanse.shop','www.hanahiroba.com','plantnetwork.gardenplant.org','genchan8783.ocnk.net','www.keisen.ac.jp','shop.little-antique.com','delphinium.co.nz','www.terranovanurseries.com','www.danzigeronline.com','www.syngentaflowers.com','www.maff.go.jp','monster-house.stores.jp','www.aitomatsuda-farm.com','www.sapporo-park.or.jp','seedstock.jp','plant-brothers.jp','www.trigger.world','store.shopping.yahoo.co.jp','www.tanikutoha.jp','www.jsjardin.co.jp','robin.gr.jp','iwasaki.shop-pro.jp','www.bokunomidori.jp','www.hyponex.co.jp','mountaincrestgardens.com','blog.livedoor.jp','lari-go.shop-pro.jp','surrealsucculents.co.uk','s-kiemon.hatenablog.com','www.rhipsalis.com','www.crassulaceae.ch','www.city.hachimantai.lg.jp','www.shigei.or.jp','shop.teftef.biz','www.creema.jp','www.ffpri.go.jp','www.u-shizuoka-ken.ac.jp','www.jstage.jst.go.jp','pza.sanbi.org','naegibu.com','www.nparks.gov.sg','www.iplant.cn','www.e878.net','esveld.nl','nwipb.cas.cn','growwild.kew.org','frais.ocnk.net','anbg.gov.au','www.fws.gov','store.provenwinners.jp','www.kincho-engei.co.jp','x7772506.xaas3.jp','www.tanakanursery.com','www.anbg.gov.au','www.dcceew.gov.au','acra.biodiversity.services','botanicgardens.uw.edu','smoketree-miyabi.com','www.pepinieres-minier.fr','www.tokyo-aff.or.jp','woodyplants.cals.cornell.edu','www.missouribotanicalgarden.org','himenobaraen.jp','www.flowerpark.or.jp','starrosesandplants.com','fermanagh.bsbi.org','growwild.kew.org','patents.google.com','patents.justia.com','britishandirishbotany.org','perennialplantoftheyear.com','www.davidaustinroses.co.uk','www.davidaustinrosesaustralia.com','shinomiya-rose.com','ec.keiseirose.co.jp','www.keiseirose.co.jp','www.baranoie.com','www.jacksonandperkins.com','www.komatsugarden-online.com','www.mdpi.com','www.ema.europa.eu','www.biolveg.uma.es','academic.oup.com','sys01.lib.hkbu.edu.hk','plantdatabase.kpu.ca','botsoc.scot','www.infoflora.ch','darcyeverest.co.uk','resources.austplants.com.au','www.logan.qld.gov.au','www.redland.qld.gov.au','plant-directory.ifas.ufl.edu','link.springer.com','onlinelibrary.wiley.com','www.naro.go.jp','tojaku.co.jp','japr.or.jp','www.tokyo-shoyaku.com','www.fp-k.org','www.town.taketoyo.lg.jp','www.akb.jp','ecgrowers.com','www.barrault-plantes-jardins.com','world-plants.com','naegibu.com','sakisansou.ocnk.net','harvest.cals.ncsu.edu','iwasaki.shop-pro.jp','efloras.org','www.pref.gifu.lg.jp','www.crug-farm.co.uk','nikko-bg.jp','mortonarb.org','fumakilla.jp','www.sakataseed.co.jp','www.lsuagcenter.com','keybase.rbg.vic.gov.au','extension.oregonstate.edu','linnet.geog.ubc.ca','www.suntory.co.jp','hakusan1.co.jp','www.knollgardens.co.uk','www.awaji.ac.jp','plantnet.rbgsyd.nsw.gov.au','www.nzplants.auckland.ac.nz','mastergardener.extension.wisc.edu','www.lullfitz.com.au','www.grahamrice.com','www.wakaizumi-farm.com', 'kanekyu.net', 'mag.nhk-book.co.jp', 'www.botanischetuinen.nl', 'yokoyama-nursery.jp','www.ashwoodnurseries.com','www.helleborus.de','gobotany.nativeplanttrust.org','store.shopping.yahoo.co.jp','www.ugui-vc.jp','www.tba.or.jp','wiki.irises.org','www.dwarfirissociety.org','www.zahradnictvi-spomysl.cz','www.agsfan.com','sakata-netshop.com','satsukibonsai-4s.jp','www.kkr.mlit.go.jp','tbg.kahaku.go.jp','sernecportal.org','www.efloras.org','www.royalvanzanten.com','www.panamseed.com','www.fleuroselect.com','wt.ballhort.com','jf-selections.net','na.dummenorange.com','hakusan1.co.jp','plantsofhawaii.org','www.takii.co.jp','shop.takii.co.jp','bibliotecadelbotanico.org','w3.biosci.utexas.edu','www.gardentrials.com','pmc.ncbi.nlm.nih.gov','pza.sanbi.org','floraseries.landcareresearch.co.nz','biotanz.landcareresearch.co.nz','staff.fukuoka-edu.ac.jp','flora.uniud.it','www3.gobiernodecanarias.org','www.nzflora.info','agrobiodiversity.uniag.sk','www.ogis.co.jp','www.engei.net','www.clematis.co.jp','www.kazesanpo.com','clematis.base.ec','www.ogafarm.co.jp','plants.ces.ncsu.edu','plantfinder.mobot.org','www.rhs.org.uk','dawesarb.arboretumexplorer.org','extension.usu.edu','item.rakuten.co.jp','www.nzpcn.org.nz','www.kernock.co.uk','www.rhsplants.co.uk','plantnet.rbgsyd.nsw.gov.au','active.inspection.gc.ca','www.darwinperennials.com','catalog.darwinperennials.com','info.ballseed.com','www.plantdelights.com','www.ballyrobertgardens.com','musthaveperennials.com','floranorthamerica.org','hortflora.rbg.vic.gov.au','www.thompson-morgan.com','www.nmns.edu.tw','plants.usda.gov','fitzgerald-nurseries.com','www.ffpri.go.jp','www.hro.or.jp','www.pharm.kumamoto-u.ac.jp','www.rinya.maff.go.jp','www.higashiyama.city.nagoya.jp','www.treesandshrubsonline.org','www1.ous.ac.jp','web.tuat.ac.jp','www.tokyo-park.or.jp','www.cgr.mlit.go.jp','www.aglandscape.co.jp','www.town.kumano.lg.jp','www.env.go.jp','www.forest-akita.jp','powo.science.kew.org','arboretum.harvard.edu','landscapeplants.oregonstate.edu','www.hanahiroba.com','www.paradisegarden-nishiyama.com','www.provenwinners.com','www.botanic.jp','botany.cz','vicflora.rbg.vic.gov.au','www.mapress.com','alpinegardensociety.net','plants.sdsu.edu','www.nparks.gov.sg','provenwinners.jp','www.beekenkampornamentals.nl','kankyojoho.pref.aichi.jp','fieldguide.mt.gov','www.nibr.go.kr','pacificbulbsociety.org','keys.landcareresearch.co.nz','plantipp.eu','www.wairere.nz','hosho.ees.hokudai.ac.jp','www.hokudai.ac.jp','www.lab.toho-u.ac.jp','eprints.lib.hokudai.ac.jp','www.town.karuizawa.lg.jp','library.dbca.wa.gov.au','www.hinshu2.maff.go.jp','matsunaga-kadan.com','oniduka.base.shop','www.nipponbeer.jp','fermanagh.bsbi.org','www.npshistory.com','ozaki-flowerpark.co.jp','www.nzflora.info','nzflora.info','www.journals.uchicago.edu','www.floraiberica.es','efloras.org','extension.psu.edu','makinomigoro.jp','iucngisd.org','nature.ca','www.hinshu2.maff.go.jp','www.nies.go.jp','www.water.go.jp','burkeherbarium.org','www.akb.jp','tropica.com','rva.jp','idtools.org','www.adana.co.jp','www.h2-l.jp','www.aqua-breath.com','greenhobby-sale.com','florabase.dbca.wa.gov.au','www.pref.fukushima.lg.jp','www.maff.go.jp','monster-house.stores.jp','www.aitomatsuda-farm.com','www.sapporo-park.or.jp','seedstock.jp','plant-brothers.jp','www.trigger.world','store.shopping.yahoo.co.jp','www.tanikutoha.jp','www.jsjardin.co.jp','robin.gr.jp','iwasaki.shop-pro.jp','www.bokunomidori.jp','www.hyponex.co.jp','mountaincrestgardens.com','blog.livedoor.jp','lari-go.shop-pro.jp','surrealsucculents.co.uk','s-kiemon.hatenablog.com','www.rhipsalis.com','www.crassulaceae.ch','www.city.hachimantai.lg.jp','www.shigei.or.jp','shop.teftef.biz','www.creema.jp','www.ffpri.go.jp','www.u-shizuoka-ken.ac.jp','www.jstage.jst.go.jp','pza.sanbi.org','naegibu.com','www.nparks.gov.sg','www2.gov.bc.ca','edis.ifas.ufl.edu','ucanr.edu','websites.rbge.org.uk','www.fdacs.gov','publisher.unimas.my','lkcnhm.nus.edu.sg','fapms.org'].includes(u.hostname),id+':unrecognized source host '+u.hostname);assert.ok(['catalog-entry','species','genus','tribe','family'].includes(source.scope));}
   for(const [field,index] of Object.entries(a.basis)){assert.ok(Object.hasOwn(a,field));assert.ok(Number.isInteger(index)&&index>=0&&index<a.sources.length,id+':'+field);}
   for(const field of ['calyxMonths','flowerMonths','emergenceMonths','dormantMonths','greenFruitMonths'])if(a[field])assert.ok(a[field].length>0&&a[field].every(m=>Number.isInteger(m)&&m>=1&&m<=12),id);
   for(let m=1;m<=12;m++){const s=seasonAt(CATALOG[id],m);assert.ok(s.leafDensity>=0&&s.leafDensity<=1);assert.ok(s.leafScale>=0&&s.leafScale<=1);if(s.groundDormant)assert.equal(s.bloom,false);}
@@ -8038,12 +8190,18 @@ test('reed leaves keep source-specific culms and unknown flowers absent while an
 });
 test('mallows, speedwells, valerian and globe daisies retain distinct winter structures and floral organs',()=>{
  const ids=['p-1e5437ee2bd7','p-8f59c8a9888f','p-5c9cc85ba529','p-4345fea9e95d','p-b7cd76520581','p-0c6e0a887f42','p-4a8a59960764','p-bcf4c6b6a5b0','p-37c503d24b05','p-547a022619db'];
- const dieback=new Set(['p-1e5437ee2bd7','p-8f59c8a9888f','p-4a8a59960764','p-bcf4c6b6a5b0']);
+ const dieback=new Set(['p-4a8a59960764','p-bcf4c6b6a5b0']);
+ const trailingMallows=new Set(['p-1e5437ee2bd7','p-8f59c8a9888f']);
  for(const id of ids){
   const p=makePlant(id,490,2,2),winter=plantModel(p,view(1)),summer=plantModel(p,view(id==='p-0c6e0a887f42'?6:5));
   if(dieback.has(id))assert.equal(winter.children.length,0,id);
   else assert.ok(winter.children.some(m=>m.userData.component.startsWith('leaf')),id);
   assert.ok(summer.children.some(m=>m.userData.component.startsWith('petal')),id);
+  if(trailingMallows.has(id)){
+   const leafCount=g=>g.children.filter(m=>m.userData.component.startsWith('leaf')).reduce((count,mesh)=>count+mesh.count,0);
+   assert.ok(leafCount(winter)<leafCount(summer),id);
+   assert.ok(!winter.children.some(m=>m.userData.component.startsWith('petal')),id);
+  }
   const wood=g=>g.children.filter(m=>m.userData.component==='wood').map(m=>Array.from(m.instanceMatrix.array));
   if(['p-5c9cc85ba529','p-4345fea9e95d','p-b7cd76520581','p-0c6e0a887f42','p-547a022619db'].includes(id)){assert.ok(wood(summer).length);assert.deepEqual(wood(summer),wood(winter),id);}
   for(const g of [summer,winter]){for(const m of g.children)assert.ok([...m.instanceMatrix.array].every(Number.isFinite),id);dispose(g);}
@@ -17697,8 +17855,28 @@ test('Elegance ice flare grape flower layers attach petaloid roots to real recep
 
 test('Elegance honey lime sources keep Honey flower age green and red rim separate from Lime first versus later flower shapes and gold foliage',()=>{
  for(const[id,profile,sku]of[['p-96e9d3d617d6','eleganceHoneyWineDouble','104eh'],['p-bb9ab5520efa','eleganceLimeYellowDouble','104ey']]){const c=CATALOG[id],a=c.appearance,honey=profile==='eleganceHoneyWineDouble';assert.equal(c.latin,'Helleborus × hybridus');assert.deepEqual(c.height,[.25,.5]);assert.deepEqual(c.spread,[.4,.8]);assert.equal(c.bloomKnown,false);assert.equal(c.source,'https://item.rakuten.co.jp/ogis/'+sku+'/');assert.equal(c.sourceChecked,'2026-10-28');assert.equal(a.architecture,'hybridHelleboreDoubleReferences');assert.equal(a.shootProfile,profile);assert.equal(a.status,'partial');assert.equal(a.leafColor,'#386344');assert.equal(a.sources[a.basis.leafTexture].scope,'species');assert.equal(a.sources[a.basis.flowerShape].scope,'catalog-entry');for(const k of['flowerRadius','flowerLayers','petals','monthlyLeafColors','monthlyFlowerColors','minFloweringYearsAfterPlanting'])assert.equal(a[k],undefined);for(const pattern of[/同一株の年間実物照合0/,/器官の由来/,/数値の花径は未確認/,/同じ画像/,/裏色は描画上の近似/])assert.ok(a.unconfirmed.some(n=>pattern.test(n)),String(pattern));assert.match(a.sourceConflict,/9cm鉢/);assert.match(a.sourceConflict,/1〜2年/);if(honey){assert.match(a.sourceConflict,/高性という形容と数値/);assert.match(a.sourceConflict,/緑に変わっても赤いピコティ/);assert.match(a.sourceConflict,/シードルへ統合していません/);assert.ok(a.unconfirmed.some(n=>n.includes('内側2列各5枚')));}else{assert.match(a.sourceConflict,/一番花の丸み/);assert.match(a.sourceConflict,/二番花以降/);assert.match(a.sourceConflict,/固定した月順の変化にはしていません/);assert.ok(a.unconfirmed.some(n=>n.includes('内側1列各5枚')));assert.deepEqual(c.colors,['yellow']);}for(let month=1;month<=12;month++){const v=seasonAt(c,month),q=makePlant(id,91410,3,3),state=stateAt(q,{year:1,month,reference:false});assert.equal(v.bloom,[2,3,4,5].includes(month));assert.equal(v.leafDensity,1);assert.equal(v.shootScale,1);assert.equal(v.groundDormant,false);assert.equal(state.leafColor,'#386344');assert.match(v.phase,v.bloom?(honey?/花齢の緑化/:/丸い一番花/):/健康な緑/);}for(const color of['white','yellow','pink','red','purple','orange','mixed','blue','unknown'])assert.equal(searchCatalog(CATALOG,{query:c.label,color}).some(([key])=>key===id),c.colors.includes(color));}
- assert.equal(CATALOG['p-3feb6231e0bb'].appearance.status,'attributes');assert.equal(CATALOG['p-08301ba6a328'].bloomKnown,true);assert.equal(CATALOG['p-623f68108e60'].appearance.shootProfile,'eleganceGrapeDouble');
+ assert.equal(CATALOG['p-3feb6231e0bb'].appearance.architecture,'helleboreProfile');assert.equal(CATALOG['p-3feb6231e0bb'].appearance.flowerPalette.paint,'goldSpots');assert.equal(CATALOG['p-08301ba6a328'].bloomKnown,true);assert.equal(CATALOG['p-623f68108e60'].appearance.shootProfile,'eleganceGrapeDouble');
 });
+test('yellow hellebore entries retain foliage and distinguish single and layered spring flowers', () => {
+ const references = [
+  ['p-0a3c65edbe48', 'sepal-hellebore-goldFlash', false],
+  ['p-3feb6231e0bb', 'sepal-hellebore-goldSpots', true],
+  ['p-1a7e17551a51', 'sepal', true],
+  ['p-4d495b48f90e', 'sepal-margin-9f485c', false],
+ ];
+ for (const [id, sepalKind, double] of references) {
+  const plant = makePlant(id, 1, 3.5, 2.5);
+  for (const month of [1, 3, 8]) {
+   const group = plantModel(plant, {year: 0, month, reference: false});
+   const flowers = group.children.filter(mesh => mesh.userData.component === sepalKind);
+   assert.ok(group.children.some(mesh => mesh.userData.component.startsWith('leaf')), id);
+   assert.equal(flowers.length > 0, month === 3, id);
+   assert.equal(flowers.some(mesh => mesh.geometry.userData.goldHelleboreOrgan === 'gcGoldHelleboreDoublePetaloidRef'), double && month === 3, id);
+   assert.equal(group.children.some(mesh => mesh.userData.component === 'nectary'), !double && month === 3, id);
+  }
+ }
+});
+
 test('Elegance honey lime hellebore basal and bract assemblies join real supports within independent plant dimensions including healthy protected green foliage throughout the year',()=>{
  const matrix=new Matrix4(),v=new Vector3(),distance=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i])),onSegment=(p,a,b)=>{const d=b.map((x,i)=>x-a[i]),len=d.reduce((n,x)=>n+x*x,0),t=len?Math.max(0,Math.min(1,d.reduce((n,x,i)=>n+x*(p[i]-a[i]),0)/len)):0;return distance(p,a.map((x,i)=>x+t*d[i]));};let models=0,leafJoins=0,caulineRoots=0,basalGroups=0;
  for(const[id,profile,pid,normal]of[['p-96e9d3d617d6','eleganceHoneyWineDouble',91410,[.375,.6,.24]],['p-bb9ab5520efa','eleganceLimeYellowDouble',91411,[.375,.6,.24]]])for(const{dims,month,reference}of[...[normal,[.03,.18,.012],[normal[0],normal[1],.005],[.005,.08,.005],[normal[0],.005,.005]].flatMap(dims=>[3,8,11,1].map(month=>({dims,month,reference:false}))),{dims:normal,month:3,reference:true}]){const p={...makePlant(id,pid,3,3),height:dims[0],spread:dims[1],leafHeight:dims[2]},copy=structuredClone(p),view={year:1,month,reference},s=stateAt(p,view),g=plantModel(p,view);models++;try{g.updateMatrixWorld(true);const roots=[],ends=[],stemSegments=[],petioles=[];let lo=Infinity,hi=-Infinity,diam=0,leafTop=0;const counts={};for(const m of g.children){const kind=m.userData.component,pos=m.geometry.attributes.position;counts[kind]=(counts[kind]||0)+m.count;assert.ok(pos.array.every(Number.isFinite)&&m.geometry.attributes.normal.array.every(Number.isFinite)&&m.instanceMatrix.array.every(Number.isFinite));for(let i=0;i<m.count;i++){m.getMatrixAt(i,matrix);matrix.premultiply(m.matrixWorld);const point=y=>new Vector3(0,y,0).applyMatrix4(matrix).toArray();if(kind.startsWith('leaf-hybrid-hellebore-double-ref-'))roots.push(point(0));if(['petiole-hybrid-hellebore-double-ref','leaf-axis-hybrid-hellebore-double-ref'].includes(kind))ends.push(point(.5));if(kind==='petiole-hybrid-hellebore-double-ref')petioles.push([point(-.5),point(.5)]);if(kind==='stem-hybrid-hellebore-double-ref')stemSegments.push([point(-.5),point(.5)]);for(let j=0;j<pos.count;j++){v.fromBufferAttribute(pos,j).applyMatrix4(matrix);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);diam=Math.max(diam,Math.hypot(v.x,v.z)*2);if(/^(leaf|petiole)/.test(kind))leafTop=Math.max(leafTop,v.y);}}}assert.ok(lo>=-1e-7&&hi<=s.height+1e-7,id+' height '+dims+' '+month+' '+lo+' '+hi);assert.ok(diam<=s.spread+1e-7,id+' width '+dims+' '+diam);assert.ok(leafTop<=Math.min(s.height,s.leafHeight)+1e-7,id+' leaf cap '+dims+' '+leafTop);assert.equal(roots.length,s.leafDensity>0?(s.bloom?51:42):0);for(const root of roots){assert.ok(ends.some(end=>distance(root,end)<1e-7));leafJoins++;}const groups=[];for(let i=0;i<petioles.length;i+=10)groups.push(petioles[i][0]);assert.equal(groups.length,s.leafDensity>0?(s.bloom?9:6):0);for(const root of groups){if(stemSegments.some(([a,b])=>onSegment(root,a,b)<1e-7))caulineRoots++;else{assert.ok(root[1]<=.005&&Math.hypot(root[0],root[2])<=s.spread*.023);basalGroups++;}}assert.equal(counts['sepal-hybrid-hellebore-double-ref-'+profile]||0,s.bloom?45:0);assert.equal(counts['bud-hybrid-hellebore-double-ref-'+profile]||0,s.bloom?3:0);assert.equal(counts['nectary-hybrid-hellebore-double-ref']||0,0);assert.equal(counts['petaloid-hybrid-hellebore-double-ref-'+profile]||0,s.bloom?(profile==='eleganceHoneyWineDouble'?90:45):0);assert.equal(counts['receptacle-hybrid-hellebore-double-ref-'+profile]||0,s.bloom?9:0);assert.equal(counts['anther-hybrid-hellebore-double-ref']||0,s.bloom?432:0);assert.equal(counts['carpel-hybrid-hellebore-double-ref']||0,s.bloom?27:0);assert.equal(counts['stem-stub-hybrid-hellebore-double-ref']||0,s.bloom?0:3);assert.equal(!!g.userData.flowerTargets?.length,s.bloom);assert.ok(!g.children.some(m=>/^(fruit|seed|root)-/.test(m.userData.component)));assert.deepEqual(p,copy);}finally{dispose(g);}}

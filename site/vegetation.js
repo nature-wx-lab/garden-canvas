@@ -1,29 +1,29 @@
-import {seastarNeedleReferenceGeometry} from './plant-detail.js?v=0.9.1233';
-import {sedumLowMatReferenceGeometry} from './plant-detail.js?v=0.9.1233';
-import {hylotelephiumCultivarGeometry} from './plant-detail.js?v=0.9.1233';
-import {sempervivumReferenceGeometry} from './plant-detail.js?v=0.9.1233';
-import {sedumGroundcoverReferenceGeometry} from './plant-detail.js?v=0.9.1233';
-import {delospermaLidoReferenceGeometry} from './plant-detail.js?v=0.9.1233';
-import {clematisFloridaReferenceGeometry,clematisAtrageneReferenceGeometry,clematisMontanaReferenceGeometry,clematisViticellaReferenceGeometry,clematisCompactReferenceGeometry,clematisUrnReferenceGeometry,clematisTulipReferenceGeometry,clematisHerbaceousReferenceGeometry,clematisWinterBellReferenceGeometry,clematisEvergreenReferenceGeometry,clematisRetailReferenceGeometry,clematisRetailStemUnit} from './plant-detail.js?v=0.9.1233';
-import {rugosaSourceReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {retailMonardaReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {ruelliaTropicstarReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {woodlandPhloxReferencePoint,nigerCultivarReferencePoint,nigerCultivarStemUnit,lividusReferencePoint,lividusStemUnit,argutifoliusReferencePoint,argutifoliusStemUnit,sterniiReferencePoint,sterniiStemUnit,foetidusReferencePoint,foetidusStemUnit,thibetanusReferencePoint,thibetanusStemUnit,lemonnieraeReferencePoint,lemonnieraeStemUnit,nigercorsReferencePoint,nigercorsStemUnit,ericsmithiiReferencePoint,ericsmithiiStemUnit,ballardiaeReferencePoint,ballardiaeStemUnit,winterbellsReferencePoint,winterbellsStemUnit,vesicariusReferencePoint,vesicariusStemUnit,goldHelleboreReferencePoint,goldHelleboreStemUnit,wildHelleboreReferencePoint,wildHelleboreStemUnit,glandorfensisReferencePoint,glandorfensisStemUnit,frostkissReferencePoint,frostkissStemUnit} from './plant-detail.js?v=0.9.1233';
-import {mallowReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {retailPeachBellReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {fineAmsoniaReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {stormcloudReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {amsoniaEllipticaReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {tulbaghiaReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {delavayiReferencePoint} from './plant-detail.js?v=0.9.1233';
-import {treeProfile} from './tree-profiles.js?v=0.9.1233';
-import {foliageKind} from './appearance.js?v=0.9.1233';
-import {detailedFlower,drawDetailedHerb,chrysanthemumReferencePoint,annLeysReferencePoint,gardenAsterReferencePoint,showmakersAsterReferencePoint,callistephusReferencePoint,gaillardiaSourcePoint,achilleaReferencePoint,autumnJoyReferencePoint,milleniumAlliumPoint,limelightHydrangeaPoint,magnusEchinaceaPoint,alternantheraSmallVariegatedPoint,alternantheraTexturedPoint,alternantheraCultivarPoint,artemisiaAromaticPoint,artemisiaPowisGeometry,artemisiaFoliagePoint,karasubaPoint,erythropodaPoint,heucheraCultivarPoint,rodgersiaCultivarPoint,peltateHerbPoint,rheumReferencePoint,hostaCultivarPoint,crestedEaredFernPoint,paintedFernPoint,athyriumFormPoint,fernFrondPoint,coronillaPoint,koeleriaLagurusPoint,reedCanaryPoint,prairieGrassPoint,remainingGrassPoint,pampasMoliniaReferencePoint,deschampsiaReferencePoint,miscanthusReferencePoint,elymusReferencePoint,schizachyriumReferencePoint,andropogonReferencePoint,chasmanthiumReferencePoint,luzulaSelectPoint,redVeinDockPoint,hordeumReferencePoint,planumReferencePoint,whitetopReferencePoint,goldenBambooPoint,tussockReferencePoint,acorusReferencePoint,milletMelicaPoint,brizaReferencePoint,tenderPennisetumPoint,pennisetumReferencePoint,fescueReferencePoint,otherCarexPoint,blueCarexPoint,fineCarexPoint,oshimensisPoint,oshimensisThreadGeometry,ophiopogonPoint,liriopePoint,hakonechloaPoint,stipoidPoint,stipoidHairGeometry,calamagrostisPoint,panicumPoint,tallEupatorieaePoint,muhlenbergiaPoint,eupatorieaePoint,aegopodiumPoint,ligulariaPoint,oxypetalumPoint,patriniaPoint,heleniumPoint,heliopsisPoint,echinopsPoint,oreganoPoint,oreganoCorollaGeometry,swanAnemonePoint,echinaceaPoint,hollyhockPoint,veronicaPoint,veronicastrumPoint,baptisiaPoint,tanacetumPoint,arctotisPoint,emperorDahliaPoint,darkDahliaPoint,decorativeDahliaPoint,maxiDahliaPoint,rudyPoint,eucomisPoint,paraneePoint,somekawaPoint,meadowTrifoliumPoint,bronzeArmeriaPoint,asclepiasPoint,parrotBranchTulipPoint,pinkRainLilyPoint,DOUBLE_TULIP_PROFILES,doubleTulipPoint,MINOR_TULIP_TYPES,minorTulipPoint,slenderTulipPoint,SINGLE_TULIP_PROFILES,singleTulipPoint,cannaReferencePoint,gardenAnemonePoint,alliumReferencePoint,daylilyReferencePoint,iridSpikePoint,irisReferencePoint,retailLilyPoint,freesiaReferencePoint,miniIrisPoint,hyacinthReferencePoint,narcissusCupPoint,nativeLilyPoint,martagonReferencePoint,narcissusReferencePoint,borderTulipPoint,retailTulipPoint,camassiaPoint,autumnCyclamenPoint,coumPoint,convallariaPoint,fritillariaPoint,spanishBluebellPoint,englishBluebellPoint,tecophilaeaPoint,acisPoint,fawnLilyPoint,earlySquillPoint,snowdropPoint,grapeHyacinthPoint,trifoliumLeafPoint,dichondraBladeGeometry,angelWingGeometry,helichrysumLeafGeometry,artemisiaLeafGeometry,cerastiumPoint,shastaRayPoint,bellisPoint,oleariaPoint,mahoniaPoint,pajamasPoint,physostegiaPoint,catmintPoint,rupestrisPoint,rugosaHyssopPoint,roseSagePoint,broadSagePoint,rockinPoint,guaraniticaPoint,rustySagePoint,discolorPoint,clevelandPoint,apianaPoint,claryPoint,pineappleSagePoint,tallSagePoint,pratensisPoint,smallSagePoint,patensPoint,cherrySagePoint,officinalisLeafPoint,leucanthaPoint,indigoLeafPoint,perovskiaLeafPoint,lavenderPoint,hidcoteFloralGeometry,grossoFloralGeometry,chocolateCosmosPoint,silverDropPoint,autumnAnemonePoint,oxfordPoint,melinisPoint,nemorosaPoint,vincaPoint,paniclePhloxPoint,annualPhloxPoint,springPhloxPoint,carolinaPhloxPoint,polemoniumPoint,raggedRobinPoint,alchemillaPoint,phuopsisPoint,orlayaPoint,orlayaFruitGeometry,centranthusLeafPoint,centranthusCorollaGeometry,sanguisorbaLeafPoint,burnetFloretGeometry,aruncusFinePoint,aruncusLeafPoint,dropwortPoint,dropwortDoubleGeometry,ulmariaPoint,ulmariaDoubleGeometry,filipendulaPoint,filipendulaFloretGeometry,gilleniaPoint,campionPoint,roseCampionPoint,pearlGiantPoint,resedaPoint,acaenaPoint,chloranthusPoint,berzeliaPoint,asteliaPoint,convolvulusPoint,trainedVineSurfacePoint,eryngoSurfacePoint,soapwortPoint,balloonPoint,adenophoraPoint,gardenBellPoint,lanternBellPoint,noddingBellPoint,alpineBellPoint,milkBellPoint,clusterBellPoint,harebellPoint,peachBellPoint,tapienRunnerPoint,woodlandPhloxPoint,wildGerberaPoint,gardenGerberaPoint,bengalPoint,wildPrimrosePoint,belarinaPoint,irishPrimulaPoint,atropScabiosaPoint,dwarfScabiosaPoint,famaPoint,queenMoonPoint,moonCupGeometry,frilledScabiosaPoint,meadowKnautiaPoint,knautiaPoint,drumstickPoint,drumstickCupGeometry,teaselPoint,teaselCupGeometry,angelicPoint,tangoCoreopsisPoint,gazaniaBidensPoint,satinChameleonPoint,wineCoreopsisPoint,starMoonPoint,borderCoreopsisPoint,jewelCoreopsisPoint,goldenSpherePoint,fineBrachyPoint,frescoPoint,brascoPoint,ruriPoint,crystalPoint,frostyPoint,electraPoint,empressPoint,carrotCakePoint,giantDaisyPoint,amberboaPoint,jacobaeaPoint,berlandieraPoint,berkheyaPoint,hieraciumPoint,raouliaPoint,cottonPoint,jurineaPoint,cotulaLeafPoint,artichokePoint,leptinellaLeafPoint,craspediaLeafPoint,syneilesisPoint,koreanAsterPoint,marshalliaPoint,belliumPoint,miyakowasurePoint,compositusLeafGeometry,karvinskianusPoint,erigeronPoint,linumPoint,chalcedonicaPoint,actaeaPoint,astrantiaPoint,cerinthePoint,unifloraPoint,maitaiPoint,richardsoniiPoint,linariaPoint,lamiumPoint,brunneraLeafPoint,heucheraLeafPoint,tiarellaLeafPoint,ajugaPoint,salviniaPoint,alceaLeafPoint,woodlandMintLeafPoint,silverMintLeafPoint,roseLeafPoint,perennialVioletPoint,pulmonariaPoint,gardenGeraniumPoint,storkbillPoint,persicariaLeafPoint,persicariaFloretGeometry,CONIFER_SHOOTS,coniferShootGeometry,cotinusLeafPoint,smokePanicleGeometry,myrtaceousLeafPoint,myrtaceousFlowerGeometry,daisyLeafPoint,daisyRayPoint,asterLeafPoint,asterFloretGeometry,scabiousLeafPoint,scabiousHeadGeometry,verbenaLeafPoint,verbenaCorollaGeometry,dianthusLeafPoint,dianthusPetalPoint,aquilegiaPoint,astilbeLeafPoint,astilbeFloretGeometry,iberisPoint,heucherellaLeafPoint,heucherellaCalyxGeometry,agapanthusPoint,saxifrageLeafPoint,delphiniumLeafPoint,lysimachiaLeafPoint,calaminthaLeafPoint,abeliaLeafPoint,viburnumLeafPoint,deutziaPoint,hamamelidPoint,fothergillaHeadGeometry,syringaLeafPoint,syringaCorollaGeometry,oliveLeafPoint,oliveFlowerGeometry,oliveFruitGeometry,camelliaLeafPoint,camelliaCorollaGeometry,camelliaStamenGeometry,magnoliaLeafPoint,magnoliaTepalGeometry,osmanthusLeafPoint,osmanthusFlowerGeometry,euonymusLeafPoint,euonymusFlowerGeometry,euonymusWingGeometry,nandinaLeafPoint,nandinaFlowerGeometry,sarcandraLeafPoint,gardeniaLeafPoint,gardeniaCorollaGeometry,gardeniaFruitGeometry,callicarpaLeafPoint,callicarpaFlowerGeometry,ardisiaLeafPoint,ardisiaFlowerGeometry,pomeShrubLeafPoint,pomeShrubFlowerGeometry,hardyHibiscusLeafPoint,hardyHibiscusFlowerGeometry,ruscusCladodePoint,danaeBellGeometry,hypericumLeafPoint,hypericumFlowerGeometry,pittosporumLeafPoint,pittosporumFlowerGeometry,leadwortLeafPoint,leadwortFlowerGeometry,rivinaLeafPoint,banksiaLeafPoint,banksiaHeadGeometry,proteaceaeLeafPoint,proteaBractPoint,proteaFloretGeometry,southernLeafPoint,manukaPetalPoint,southernHeadGeometry,rosaceousLeafPoint,rosaceousFlowerGeometry,broadMapleGeometry,blueSpruceShootGeometry,woodyPeaLeafPoint,woodyPeaFlowerGeometry,peonyLeafGeometry,peonyPetalGeometry,berryShrubLeafPoint,berryShrubFlowerGeometry,vitexLeafPoint,vitexCorollaGeometry,hedgeLeafPoint,oleanderCorollaGeometry,blueShrubLeafPoint,blueShrubCorollaGeometry,icLeafPoint,icFloralGeometry,aromaticLeafGeometry,aromaticFlowerGeometry,fragrantVineLeafPoint,fragrantVineFlowerGeometry,buddlejaLeafPoint,buddlejaFlowerGeometry,texturedMintLeafPoint,phlomisGeometry,lambEarLeafGeometry,betonyLeafPoint,betonyFlowerGeometry,seasonalClimberLeafGeometry,seasonalClimberFlowerGeometry,smallHerbLeafPoint,smallHerbFlowerGeometry,tubularHerbLeafPoint,tubularHerbFlowerGeometry,rosetteSpireLeafPoint,rosetteSpireFloralGeometry,poppyLeafPoint,poppyPetalGeometry,namedTreeLeafPoint,namedTreePetalGeometry,forestLeafPoint,forestGeometry,submergedLeafPoint,submergedFineGeometry,meadowLeafPoint,meadowCulmGeometry,aquaticBranchLeafPoint,aquaticDividedGeometry,aquaticBranchPetalPoint,marginLeafGeometry,marginPetalPoint,callaSpatheGeometry,uncommonTreeLeafPoint,uncommonCompoundGeometry,lateHerbLeafPoint,lateGentianCorollaGeometry,mixedGardenLeafPoint,mixedGardenPetalPoint,fleshyLeafGeometry,pendensCorollaGeometry,necklaceGeometry,cageTubeGeometry,stoneSucculentGeometry,agaveBladeGeometry,agaveThornGeometry,caudexGeometry,caudexLeafGeometry,caudexCorollaGeometry,caudexBranchGeometry,ribbedSucculentGeometry,cactusTepalGeometry,HAWORTHIA_PROFILES,haworthiaLeafGeometry,SOFT_SUCCULENT_PROFILES,softSucculentGeometry} from './plant-detail.js?v=0.9.1233';
-import {helvolaPhotoReferenceGeometry,asazaPhotoReferenceGeometry,nupharPhotoReferenceGeometry,egeriaPhotoReferenceGeometry,matsumoReferenceGeometry,cabombaReferenceGeometry,glossostigmaPhotoReferenceGeometry,ovalisPhotoReferenceGeometry,ovalisFlowerSepalGeometry,superRedPhotoReferenceGeometry,rotalaPhotoReferenceGeometry,hygrophilaPhotoReferenceGeometry,waterpoppyPhotoReferenceGeometry,sagittariaFemalePhotoGeometry,watercoinPhotoReferenceGeometry,muticaPhotoReferenceGeometry,bacopaPhotoReferenceGeometry,yellowBacopaPhotoReferenceGeometry,monnieriPhotoReferenceGeometry,goldJennyPhotoReferenceGeometry,frogbitPhotoBladeGeometry,amperaiPhotoReferenceGeometry,waterHorsetailPhotoReferenceTubeGeometry,waterHorsetailPhotoReferenceToothGeometry,miniPapyrusPhotoReferenceGeometry,umbrellaSedgePhotoReferenceGeometry,acorusGreenWhitePhotoReferenceGeometry,acorusOgonPhotoReferenceGeometry,najasPhotoReferenceGeometry,willowMossPhotoReferenceGeometry,southMossPhotoReferenceGeometry,orangeMyrioPhotoReferenceGeometry,greenMyrioPhotoReferenceGeometry,rotalaFlowerPhotoReferenceGeometry,indicaPhotoReferenceGeometry,indicaHypanthiumReferenceGeometry,newLargePearlPhotoReferenceGeometry,largePearlPhotoReferenceGeometry,pearlgrassPhotoReferenceGeometry,nanjenshanPhotoReferenceGeometry,greenRotalaPhotoReferenceGeometry,cobraGrassPhotoReferenceGeometry,shortHairPhotoReferenceGeometry} from './plant-detail.js?v=0.9.1233';
-import {drawTree} from './tree-model.js?v=0.9.1233';
-import { EXTENDED_FORMS, drawBotanical } from './botanical-models.js?v=0.9.1233';
+import {seastarNeedleReferenceGeometry} from './plant-detail.js?v=0.9.1234';
+import {sedumLowMatReferenceGeometry} from './plant-detail.js?v=0.9.1234';
+import {hylotelephiumCultivarGeometry} from './plant-detail.js?v=0.9.1234';
+import {sempervivumReferenceGeometry} from './plant-detail.js?v=0.9.1234';
+import {sedumGroundcoverReferenceGeometry} from './plant-detail.js?v=0.9.1234';
+import {delospermaLidoReferenceGeometry} from './plant-detail.js?v=0.9.1234';
+import {clematisFloridaReferenceGeometry,clematisAtrageneReferenceGeometry,clematisMontanaReferenceGeometry,clematisViticellaReferenceGeometry,clematisCompactReferenceGeometry,clematisUrnReferenceGeometry,clematisTulipReferenceGeometry,clematisHerbaceousReferenceGeometry,clematisWinterBellReferenceGeometry,clematisEvergreenReferenceGeometry,clematisRetailReferenceGeometry,clematisRetailStemUnit} from './plant-detail.js?v=0.9.1234';
+import {rugosaSourceReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {retailMonardaReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {ruelliaTropicstarReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {woodlandPhloxReferencePoint,nigerCultivarReferencePoint,nigerCultivarStemUnit,lividusReferencePoint,lividusStemUnit,argutifoliusReferencePoint,argutifoliusStemUnit,sterniiReferencePoint,sterniiStemUnit,foetidusReferencePoint,foetidusStemUnit,thibetanusReferencePoint,thibetanusStemUnit,lemonnieraeReferencePoint,lemonnieraeStemUnit,nigercorsReferencePoint,nigercorsStemUnit,ericsmithiiReferencePoint,ericsmithiiStemUnit,ballardiaeReferencePoint,ballardiaeStemUnit,winterbellsReferencePoint,winterbellsStemUnit,vesicariusReferencePoint,vesicariusStemUnit,goldHelleboreReferencePoint,goldHelleboreStemUnit,wildHelleboreReferencePoint,wildHelleboreStemUnit,glandorfensisReferencePoint,glandorfensisStemUnit,frostkissReferencePoint,frostkissStemUnit} from './plant-detail.js?v=0.9.1234';
+import {mallowReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {retailPeachBellReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {fineAmsoniaReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {stormcloudReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {amsoniaEllipticaReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {tulbaghiaReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {delavayiReferencePoint} from './plant-detail.js?v=0.9.1234';
+import {treeProfile} from './tree-profiles.js?v=0.9.1234';
+import {foliageKind} from './appearance.js?v=0.9.1234';
+import {detailedFlower,drawDetailedHerb,chrysanthemumReferencePoint,annLeysReferencePoint,gardenAsterReferencePoint,showmakersAsterReferencePoint,callistephusReferencePoint,gaillardiaSourcePoint,achilleaReferencePoint,autumnJoyReferencePoint,milleniumAlliumPoint,limelightHydrangeaPoint,magnusEchinaceaPoint,alternantheraSmallVariegatedPoint,alternantheraTexturedPoint,alternantheraCultivarPoint,artemisiaAromaticPoint,artemisiaPowisGeometry,artemisiaFoliagePoint,karasubaPoint,erythropodaPoint,heucheraCultivarPoint,rodgersiaCultivarPoint,peltateHerbPoint,rheumReferencePoint,hostaCultivarPoint,crestedEaredFernPoint,paintedFernPoint,athyriumFormPoint,fernFrondPoint,coronillaPoint,koeleriaLagurusPoint,reedCanaryPoint,prairieGrassPoint,remainingGrassPoint,pampasMoliniaReferencePoint,deschampsiaReferencePoint,miscanthusReferencePoint,elymusReferencePoint,schizachyriumReferencePoint,andropogonReferencePoint,chasmanthiumReferencePoint,luzulaSelectPoint,redVeinDockPoint,hordeumReferencePoint,planumReferencePoint,whitetopReferencePoint,goldenBambooPoint,tussockReferencePoint,acorusReferencePoint,milletMelicaPoint,brizaReferencePoint,tenderPennisetumPoint,pennisetumReferencePoint,fescueReferencePoint,otherCarexPoint,blueCarexPoint,fineCarexPoint,oshimensisPoint,oshimensisThreadGeometry,ophiopogonPoint,liriopePoint,hakonechloaPoint,stipoidPoint,stipoidHairGeometry,calamagrostisPoint,panicumPoint,tallEupatorieaePoint,muhlenbergiaPoint,eupatorieaePoint,aegopodiumPoint,ligulariaPoint,oxypetalumPoint,patriniaPoint,heleniumPoint,heliopsisPoint,echinopsPoint,oreganoPoint,oreganoCorollaGeometry,swanAnemonePoint,echinaceaPoint,hollyhockPoint,veronicaPoint,veronicastrumPoint,baptisiaPoint,tanacetumPoint,arctotisPoint,emperorDahliaPoint,darkDahliaPoint,decorativeDahliaPoint,maxiDahliaPoint,rudyPoint,eucomisPoint,paraneePoint,somekawaPoint,meadowTrifoliumPoint,bronzeArmeriaPoint,asclepiasPoint,parrotBranchTulipPoint,pinkRainLilyPoint,DOUBLE_TULIP_PROFILES,doubleTulipPoint,MINOR_TULIP_TYPES,minorTulipPoint,slenderTulipPoint,SINGLE_TULIP_PROFILES,singleTulipPoint,cannaReferencePoint,gardenAnemonePoint,alliumReferencePoint,daylilyReferencePoint,iridSpikePoint,irisReferencePoint,retailLilyPoint,freesiaReferencePoint,miniIrisPoint,hyacinthReferencePoint,narcissusCupPoint,nativeLilyPoint,martagonReferencePoint,narcissusReferencePoint,borderTulipPoint,retailTulipPoint,camassiaPoint,autumnCyclamenPoint,coumPoint,convallariaPoint,fritillariaPoint,spanishBluebellPoint,englishBluebellPoint,tecophilaeaPoint,acisPoint,fawnLilyPoint,earlySquillPoint,snowdropPoint,grapeHyacinthPoint,trifoliumLeafPoint,dichondraBladeGeometry,angelWingGeometry,helichrysumLeafGeometry,artemisiaLeafGeometry,cerastiumPoint,shastaRayPoint,bellisPoint,oleariaPoint,mahoniaPoint,pajamasPoint,physostegiaPoint,catmintPoint,rupestrisPoint,rugosaHyssopPoint,roseSagePoint,broadSagePoint,rockinPoint,guaraniticaPoint,rustySagePoint,discolorPoint,clevelandPoint,apianaPoint,claryPoint,pineappleSagePoint,tallSagePoint,pratensisPoint,smallSagePoint,patensPoint,cherrySagePoint,officinalisLeafPoint,leucanthaPoint,indigoLeafPoint,perovskiaLeafPoint,lavenderPoint,hidcoteFloralGeometry,grossoFloralGeometry,chocolateCosmosPoint,silverDropPoint,autumnAnemonePoint,oxfordPoint,melinisPoint,nemorosaPoint,vincaPoint,paniclePhloxPoint,annualPhloxPoint,springPhloxPoint,carolinaPhloxPoint,polemoniumPoint,raggedRobinPoint,alchemillaPoint,phuopsisPoint,orlayaPoint,orlayaFruitGeometry,centranthusLeafPoint,centranthusCorollaGeometry,sanguisorbaLeafPoint,burnetFloretGeometry,aruncusFinePoint,aruncusLeafPoint,dropwortPoint,dropwortDoubleGeometry,ulmariaPoint,ulmariaDoubleGeometry,filipendulaPoint,filipendulaFloretGeometry,gilleniaPoint,campionPoint,roseCampionPoint,pearlGiantPoint,resedaPoint,acaenaPoint,chloranthusPoint,berzeliaPoint,asteliaPoint,convolvulusPoint,trainedVineSurfacePoint,eryngoSurfacePoint,soapwortPoint,balloonPoint,adenophoraPoint,gardenBellPoint,lanternBellPoint,noddingBellPoint,alpineBellPoint,milkBellPoint,clusterBellPoint,harebellPoint,peachBellPoint,tapienRunnerPoint,woodlandPhloxPoint,wildGerberaPoint,gardenGerberaPoint,bengalPoint,wildPrimrosePoint,belarinaPoint,irishPrimulaPoint,atropScabiosaPoint,dwarfScabiosaPoint,famaPoint,queenMoonPoint,moonCupGeometry,frilledScabiosaPoint,meadowKnautiaPoint,knautiaPoint,drumstickPoint,drumstickCupGeometry,teaselPoint,teaselCupGeometry,angelicPoint,tangoCoreopsisPoint,gazaniaBidensPoint,satinChameleonPoint,wineCoreopsisPoint,starMoonPoint,borderCoreopsisPoint,jewelCoreopsisPoint,goldenSpherePoint,fineBrachyPoint,frescoPoint,brascoPoint,ruriPoint,crystalPoint,frostyPoint,electraPoint,empressPoint,carrotCakePoint,giantDaisyPoint,amberboaPoint,jacobaeaPoint,berlandieraPoint,berkheyaPoint,hieraciumPoint,raouliaPoint,cottonPoint,jurineaPoint,cotulaLeafPoint,artichokePoint,leptinellaLeafPoint,craspediaLeafPoint,syneilesisPoint,koreanAsterPoint,marshalliaPoint,belliumPoint,miyakowasurePoint,compositusLeafGeometry,karvinskianusPoint,erigeronPoint,linumPoint,chalcedonicaPoint,actaeaPoint,astrantiaPoint,cerinthePoint,unifloraPoint,maitaiPoint,richardsoniiPoint,linariaPoint,lamiumPoint,brunneraLeafPoint,heucheraLeafPoint,tiarellaLeafPoint,ajugaPoint,salviniaPoint,alceaLeafPoint,woodlandMintLeafPoint,silverMintLeafPoint,roseLeafPoint,perennialVioletPoint,pulmonariaPoint,gardenGeraniumPoint,storkbillPoint,persicariaLeafPoint,persicariaFloretGeometry,CONIFER_SHOOTS,coniferShootGeometry,cotinusLeafPoint,smokePanicleGeometry,myrtaceousLeafPoint,myrtaceousFlowerGeometry,daisyLeafPoint,daisyRayPoint,asterLeafPoint,asterFloretGeometry,scabiousLeafPoint,scabiousHeadGeometry,verbenaLeafPoint,verbenaCorollaGeometry,dianthusLeafPoint,dianthusPetalPoint,aquilegiaPoint,astilbeLeafPoint,astilbeFloretGeometry,iberisPoint,heucherellaLeafPoint,heucherellaCalyxGeometry,agapanthusPoint,saxifrageLeafPoint,delphiniumLeafPoint,lysimachiaLeafPoint,calaminthaLeafPoint,abeliaLeafPoint,viburnumLeafPoint,deutziaPoint,hamamelidPoint,fothergillaHeadGeometry,syringaLeafPoint,syringaCorollaGeometry,oliveLeafPoint,oliveFlowerGeometry,oliveFruitGeometry,camelliaLeafPoint,camelliaCorollaGeometry,camelliaStamenGeometry,magnoliaLeafPoint,magnoliaTepalGeometry,osmanthusLeafPoint,osmanthusFlowerGeometry,euonymusLeafPoint,euonymusFlowerGeometry,euonymusWingGeometry,nandinaLeafPoint,nandinaFlowerGeometry,sarcandraLeafPoint,gardeniaLeafPoint,gardeniaCorollaGeometry,gardeniaFruitGeometry,callicarpaLeafPoint,callicarpaFlowerGeometry,ardisiaLeafPoint,ardisiaFlowerGeometry,pomeShrubLeafPoint,pomeShrubFlowerGeometry,hardyHibiscusLeafPoint,hardyHibiscusFlowerGeometry,ruscusCladodePoint,danaeBellGeometry,hypericumLeafPoint,hypericumFlowerGeometry,pittosporumLeafPoint,pittosporumFlowerGeometry,leadwortLeafPoint,leadwortFlowerGeometry,rivinaLeafPoint,banksiaLeafPoint,banksiaHeadGeometry,proteaceaeLeafPoint,proteaBractPoint,proteaFloretGeometry,southernLeafPoint,manukaPetalPoint,southernHeadGeometry,rosaceousLeafPoint,rosaceousFlowerGeometry,broadMapleGeometry,blueSpruceShootGeometry,woodyPeaLeafPoint,woodyPeaFlowerGeometry,peonyLeafGeometry,peonyPetalGeometry,berryShrubLeafPoint,berryShrubFlowerGeometry,vitexLeafPoint,vitexCorollaGeometry,hedgeLeafPoint,oleanderCorollaGeometry,blueShrubLeafPoint,blueShrubCorollaGeometry,icLeafPoint,icFloralGeometry,aromaticLeafGeometry,aromaticFlowerGeometry,fragrantVineLeafPoint,fragrantVineFlowerGeometry,buddlejaLeafPoint,buddlejaFlowerGeometry,texturedMintLeafPoint,phlomisGeometry,lambEarLeafGeometry,betonyLeafPoint,betonyFlowerGeometry,seasonalClimberLeafGeometry,seasonalClimberFlowerGeometry,smallHerbLeafPoint,smallHerbFlowerGeometry,tubularHerbLeafPoint,tubularHerbFlowerGeometry,rosetteSpireLeafPoint,rosetteSpireFloralGeometry,poppyLeafPoint,poppyPetalGeometry,namedTreeLeafPoint,namedTreePetalGeometry,forestLeafPoint,forestGeometry,submergedLeafPoint,submergedFineGeometry,meadowLeafPoint,meadowCulmGeometry,aquaticBranchLeafPoint,aquaticDividedGeometry,aquaticBranchPetalPoint,marginLeafGeometry,marginPetalPoint,callaSpatheGeometry,uncommonTreeLeafPoint,uncommonCompoundGeometry,lateHerbLeafPoint,lateGentianCorollaGeometry,mixedGardenLeafPoint,mixedGardenPetalPoint,fleshyLeafGeometry,pendensCorollaGeometry,necklaceGeometry,cageTubeGeometry,stoneSucculentGeometry,agaveBladeGeometry,agaveThornGeometry,caudexGeometry,caudexLeafGeometry,caudexCorollaGeometry,caudexBranchGeometry,ribbedSucculentGeometry,cactusTepalGeometry,HAWORTHIA_PROFILES,haworthiaLeafGeometry,SOFT_SUCCULENT_PROFILES,softSucculentGeometry} from './plant-detail.js?v=0.9.1234';
+import {helvolaPhotoReferenceGeometry,asazaPhotoReferenceGeometry,nupharPhotoReferenceGeometry,egeriaPhotoReferenceGeometry,matsumoReferenceGeometry,cabombaReferenceGeometry,glossostigmaPhotoReferenceGeometry,ovalisPhotoReferenceGeometry,ovalisFlowerSepalGeometry,superRedPhotoReferenceGeometry,rotalaPhotoReferenceGeometry,hygrophilaPhotoReferenceGeometry,waterpoppyPhotoReferenceGeometry,sagittariaFemalePhotoGeometry,watercoinPhotoReferenceGeometry,muticaPhotoReferenceGeometry,bacopaPhotoReferenceGeometry,yellowBacopaPhotoReferenceGeometry,monnieriPhotoReferenceGeometry,goldJennyPhotoReferenceGeometry,frogbitPhotoBladeGeometry,amperaiPhotoReferenceGeometry,waterHorsetailPhotoReferenceTubeGeometry,waterHorsetailPhotoReferenceToothGeometry,miniPapyrusPhotoReferenceGeometry,umbrellaSedgePhotoReferenceGeometry,acorusGreenWhitePhotoReferenceGeometry,acorusOgonPhotoReferenceGeometry,najasPhotoReferenceGeometry,willowMossPhotoReferenceGeometry,southMossPhotoReferenceGeometry,orangeMyrioPhotoReferenceGeometry,greenMyrioPhotoReferenceGeometry,rotalaFlowerPhotoReferenceGeometry,indicaPhotoReferenceGeometry,indicaHypanthiumReferenceGeometry,newLargePearlPhotoReferenceGeometry,largePearlPhotoReferenceGeometry,pearlgrassPhotoReferenceGeometry,nanjenshanPhotoReferenceGeometry,greenRotalaPhotoReferenceGeometry,cobraGrassPhotoReferenceGeometry,shortHairPhotoReferenceGeometry} from './plant-detail.js?v=0.9.1234';
+import {drawTree} from './tree-model.js?v=0.9.1234';
+import { EXTENDED_FORMS, drawBotanical } from './botanical-models.js?v=0.9.1234';
 import * as THREE from './vendor/three.module.js';
-import { plantInfo, stateAt } from './model.js?v=0.9.1233';
+import { plantInfo, stateAt } from './model.js?v=0.9.1234';
 
 // Geometry, colours and movement are illustrative. Plant dimensions come from the plan.
 export const sharedGeometry=new Set(),sharedMaterials=new Set();
@@ -233,7 +233,7 @@ for(const type of ['penstemonBroad','penstemonNarrow','penstemonLinear','phygeli
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){pos.push(...tubularHerbLeafPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const q=i*(cols+1)+j;ix.push(q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();g.userData.tubularHerbLeaf=type;shapes[type]=keep(g);
 }
-for(const type of ['digitalis','penstemon','phygelius','rehmannia','leycesteria'])for(const part of ['corolla','calyx'])shapes['tubular-'+type+'-'+part]=keep(tubularHerbFlowerGeometry(type,part));
+for(const type of ['digitalis','penstemon','phygelius','rehmannia','leycesteria','foxglove','woollyFoxglove','digiplexis'])for(const part of ['corolla','calyx'])shapes['tubular-'+type+'-'+part]=keep(tubularHerbFlowerGeometry(type,part));
 
 for(const type of ['rhodiolaNarrow','smallPeaOval','lotusSlender','lotusSilky','lotusNeedle']){
  const pos=[],uv=[],ix=[],rows=24,cols=8;
@@ -286,7 +286,7 @@ for(const profile of['rubens','elizabeth','mayleen','snowflake','freda','starlig
 shapes['gcClematisMontanaSepal-greeneyesInner']=keep(clematisMontanaReferenceGeometry('greeneyesInner'));
 shapes['gcClematisMontanaSepal-starlightInner']=keep(clematisMontanaReferenceGeometry('starlightInner'));
 sharedGeometry.add(clematisRetailStemUnit);
-for(const type of ['hopBlade','grapeBlade','angelIvyBlade','akebiLeaflet','henryLeaflet','telosmaHeart'])shapes[type]=keep(seasonalClimberLeafGeometry(type));
+for(const type of ['hopBlade','grapeBlade','angelIvyBlade','glacierIvyBlade','fingerIvyBlade','fatsiaBlade','akebiLeaflet','henryLeaflet','telosmaHeart'])shapes[type]=keep(seasonalClimberLeafGeometry(type));
 for(const type of ['akebia','telosma','bract'])shapes['seasonal-'+type]=keep(seasonalClimberFlowerGeometry(type));
 for(const type of ['lambEar','betonyLeaf','orientalGermander','poliumLeaf','germanderOvate']){
  const pos=[],uv=[],ix=[],rows=96,cols=10;
@@ -357,7 +357,7 @@ for(const type of ['hyakkasen','kifujin','highNoon','gauguin','japonica','aizu',
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){const t=i/rows,u=j/cols*2-1;pos.push(Math.sin(Math.PI*t)*u*.46,t,Math.sin(Math.PI*t)*(.22+.30*u*u));uv.push(j/cols,t);if(i<rows&&j<cols){const q=i*(cols+1)+j;ix.push(q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();shapes['peony-follicle']=keep(g);
 }
-for(const type of ['kuchibeni','whiteBroom','miyagino','nivea','daruma','yunnan']){
+for(const type of ['kuchibeni','whiteBroom','miyagino','nivea','daruma','yunnan','albusBroom','boskoopRuby','littleBaby','edoshibori','shukin']){
  const pos=[],uv=[],ix=[],rows=32,cols=8;
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){pos.push(...woodyPeaLeafPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const q=i*(cols+1)+j;ix.push(q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();g.userData.woodyPeaLeaf=type;shapes['woody-pea-leaf-'+type]=keep(g);
@@ -383,12 +383,12 @@ for(const double of [false,true]){
 }
 for(const type of ['mardi','isopogon','drummondii'])for(const part of (type==='drummondii'?['style']:['perianth','style','tips']))shapes['southern-head-'+type+'-'+part]=keep(southernHeadGeometry(type,part));
 
-for(const type of ['spiky','eximia','susara','amy','redDevil','alpina']){
+for(const type of ['spiky','eximia','susara','littlePrince','amy','redDevil','alpina']){
  const pos=[],uv=[],ix=[],rows=48,cols=10;
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){pos.push(...proteaceaeLeafPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const q=i*(cols+1)+j;ix.push(q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();shapes['cape-leaf-'+type]=keep(g);
 }
-for(const type of ['spiky','eximia','susara']){
+for(const type of ['spiky','eximia','susara','littlePrince']){
  const pos=[],uv=[],ix=[],rows=36,cols=12;
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){pos.push(...proteaBractPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const q=i*(cols+1)+j;ix.push(q,q+1,q+cols+1,q+1,q+cols+2,q+cols+1);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();shapes['protea-bract-'+type]=keep(g);shapes['protea-florets-'+type]=keep(proteaFloretGeometry(type));
@@ -444,6 +444,18 @@ for(const type of ['ovate','gold','silver']){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();shapes['hypericum-'+type]=keep(g);
 }
 shapes['hypericum-flower']=keep(hypericumFlowerGeometry());
+shapes['hypericum-pinwheel']=keep(hypericumFlowerGeometry(true));
+{
+ const positions=[],uv=[],indices=[],rows=15,cols=48;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const t=i/rows,angle=j/cols*TAU,lobe=Math.cos(angle*4),rim=Math.pow(t,5);
+  const radius=.14+.35*Math.sin(t*Math.PI*.64)+lobe*.065*rim;
+  positions.push(Math.sin(angle)*radius,t+.10*lobe*rim,Math.cos(angle)*radius);uv.push(j/cols,t);
+  if(i<rows&&j<cols){const q=i*(cols+1)+j;indices.push(q,q+1,q+cols+1,q+1,q+cols+2,q+cols+1);}
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();shapes.halesiaFourBell=keep(g);
+}
+
 
 for(const type of ['broad','palm']){
  const pos=[],uv=[],ix=[],rows=150,cols=8;
@@ -523,7 +535,7 @@ for(const type of ['otafuku','murasaki','twilight','lemon','white','seika']){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();g.userData.nandinaLeaf=type;shapes['nandina-'+type]=keep(g);
 }
 shapes.nandinaCorolla=keep(nandinaFlowerGeometry());
-for(const type of ['dandel','compactus','happiness','gold']){
+for(const type of ['dandel','compactus','happiness','gold','whiteSpire']){
  const pos=[],uv=[],ix=[],rows=64,cols=4;
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
   pos.push(...euonymusLeafPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);
@@ -864,7 +876,7 @@ for(const type of ['pulmonariaLeaf','pulmonariaCorolla']){
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
 }
-for(const type of ['violetCordate','violetOvate','violetLance','violetPetalRound','violetPetalFrilled']){
+for(const type of ['violetCordate','violetOvate','violetLance','violetPetalRound','violetPetalFrilled','violetPetalDeepFrill']){
  const p=[],uv=[],ix=[],rows=42,cols=12;
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
   p.push(...perennialVioletPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);
@@ -1031,7 +1043,7 @@ for(const type of ['adenophoraHeartLeaf','adenophoraLinearLeaf','adenophoraLance
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){pos.push(...adenophoraPoint(type,i/rows,cup?j/cols*Math.PI*2:j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const k=i*(cols+1)+j;indices.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
 }
-for(const type of ['gardenBellIrisLeaf','gardenBellMajesticLeaf','gardenBellAmethystLeaf','gardenBellIrisStar','gardenBellMajesticCup','gardenBellAmethystCup']){
+for(const type of ['gardenBellIrisLeaf','gardenBellMajesticLeaf','gardenBellAmethystLeaf','gardenBellIrisStar','gardenBellMajesticCup','gardenBellAmethystCup','gardenBellCanterburyCup']){
  const pos=[],uv=[],indices=[],rows=64,cup=type.endsWith('Cup')||type.endsWith('Star'),cols=cup?60:24;
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){pos.push(...gardenBellPoint(type,i/rows,cup?j/cols*Math.PI*2:j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const k=i*(cols+1)+j;indices.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
@@ -1897,11 +1909,12 @@ for(const type of ['foxFaceLeaf','pepperLeaf','kaleRound','trifoliumLeaf','clove
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
 }
-for(const type of ['solanumStar','pepperFruit','foxFaceFruit']){
- const pos=[],uv=[],idx=[],rows=26,cols=60,star=type==='solanumStar',fox=type==='foxFaceFruit';
+for(const type of ['solanumStar','pepperFruit','foxFaceFruit','lanternNightshadeFruit']){
+ const pos=[],uv=[],idx=[],rows=26,cols=60,star=type==='solanumStar',fox=type==='foxFaceFruit',lantern=type==='lanternNightshadeFruit';
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
   const t=i/rows,an=j/cols*Math.PI*2,rad=star?t*(.69+.31*Math.cos(an*5)):(fox?.48:.17)*Math.pow(Math.sin(Math.PI*t),fox?.58:.60)*(1.23-.65*t),y=star?.09*t+.08*t*t*Math.cos(an*5):t;
-  pos.push(Math.sin(an)*rad,y,Math.cos(an)*rad);uv.push(j/cols,t);
+  const r=lantern?Math.sin(Math.PI*t)**.44*(.915+.085*Math.cos(an*8)):rad;
+  pos.push(Math.sin(an)*r,lantern?t*1.43+.11*r*r*(1-2*t):y,Math.cos(an)*r);uv.push(j/cols,t);
   if(i<rows&&j<cols){const k=i*(cols+1)+j;idx.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
@@ -2040,15 +2053,18 @@ for(const type of ['hyacinthStrap','muscariLeaf','hyacinthReflex','freesiaLobe']
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();shapes.tinyCross=keep(g);
 }
 function curvedLeaf(type){
+  const hydrangeaCup=type==='hydrangeaCupSepal';
   const chloranthus=type==='chloranthusLeaf',elm=type==='elm',corrugated=type==='hostaCorrugated'||elm||chloranthus,ruffled=type==='hostaRuffled',wavy=type==='wavyStrap',slender=type==='wavyLance',undulate=type==='wavyElliptic'||slender;if(corrugated&&!elm&&!chloranthus||ruffled)type='hosta';if(wavy)type='strap';
+  const hackberry=type==='obliqueSerrate';
   const cabbage=type==='seaKaleLeaf'||type==='crambeHeart',birch=type==='birchLeaf',laurel=type==='laurelLeaf';
-  const positions=[],uvs=[],indices=[],rows=chloranthus||birch?32:type==='needle'?2:type==='crenate'?40:ruffled||cabbage||laurel?28:type==='serrated'?20:14,cols=type==='needle'?1:corrugated?16:ruffled||cabbage||birch||laurel?8:4;
+  const positions=[],uvs=[],indices=[],rows=chloranthus||birch?32:hackberry?24:type==='needle'?2:type==='crenate'?40:ruffled||cabbage||laurel?28:type==='serrated'?20:14,cols=type==='needle'?1:corrugated?16:ruffled||cabbage||birch||laurel?8:4;
   for(let i=0;i<=rows;i++){
     const t=i/rows;
     let width=Math.pow(Math.sin(Math.PI*t),.85)*.43;
     if(type==='narrow')width*=.2;
     if(slender)width*=.30;
     if(type==='petal')width=Math.pow(Math.sin(Math.PI*t),.58)*.4;
+    if(hydrangeaCup)width=Math.pow(Math.sin(Math.PI*t),.52)*.51;
     if(type==='hosta')width=Math.pow(Math.sin(Math.PI*t),.64)*.53;
     if(type==='blade'||type==='needle')width=(1-t)*.055;
     if(type==='sword')width=.046*Math.pow(1-t,.4);
@@ -2057,12 +2073,15 @@ function curvedLeaf(type){
     if(type==='serrated')width*=i%2?.93:1.02;
     if(type==='lanceSerrate')width*=.24*(i%2?.94:1.03);
     if(type==='ovateSerrate')width*=.55*(i%2?.92:1.02);
+    if(hackberry)width*=1.05*(1.18-.48*t)*(t>.38?(i%2?.92:1.035):1);
     if(type==='broadToothed')width*=1.10*(1-t*.30)*(i%2?.91:1.05);
     if(cabbage)width=Math.pow(Math.sin(Math.PI*t),type==='crambeHeart'?.50:.67)*.52*(1+.16*Math.sin(t*27))*(i%2?.97:1.02);
     if(elm)width*=.75*(i%2?.91:1.02);
     if(type==='calycanthus')width*=i%5===2?1.025:1;
     if(type==='obovateSerrate')width*=Math.pow(t,.35)*1.2*(i%2?.94:1.02);
     if(type==='oakLance')width*=.37*(t>.48?(i%2?.90:1.07):1);
+    if(type==='oakRounded')width=.56*Math.pow(Math.max(0,Math.sin(Math.PI*t)),.42)*(.63+.37*t)*(.86+.14*Math.cos(t*TAU*5));
+    if(type==='katsuraRound')width=.48*Math.pow(Math.sin(Math.PI*(.15+.85*t)),.64)*(1+.045*Math.sin(t*TAU*12));
     if(wavy)width*=1+.10*Math.sin(t*35);
     if(type==='crenate')width*=1+.035*Math.cos(t*Math.PI*20);
     if(type==='leathery')width*=.9;
@@ -2073,18 +2092,71 @@ function curvedLeaf(type){
     if(laurel)width*=.42*(1+.045*Math.sin(t*27));
     if(type==='fringeLeaf')width*=.66*(1-t*.13);
     for(let j=0;j<=cols;j++){
-      const u=j/cols*2-1,x=u*width+(elm?.055*Math.sin(Math.PI*t):type==='calycanthus'?.06*Math.sin(Math.PI*t)*(1-t):0);
-      const cup=(type==='petal'?.18:type==='hosta'?.2:.12)*u*u*Math.sin(Math.PI*t);
-      const bend=type==='blade'?.62*t*t:type==='sword'?.19*t*t:type==='strap'?.34*t*t:type==='petal'?.28*t*t:.23*t*t;
+      const u=j/cols*2-1,x=u*width+(hackberry?.083*Math.sin(Math.PI*t)*(1-t):elm?.055*Math.sin(Math.PI*t):type==='calycanthus'?.06*Math.sin(Math.PI*t)*(1-t):0);
+      const cup=(hydrangeaCup?-.27:type==='petal'?.18:type==='hosta'?.2:.12)*u*u*Math.sin(Math.PI*t);
+      const bend=(hydrangeaCup?-.18:type==='blade'?.62:type==='sword'?.19:type==='strap'?.34:type==='petal'?.28:.23)*t*t;
       const relief=laurel?.040*Math.sin(t*27)*u*u*Math.sin(Math.PI*t):birch?.015*Math.cos(t*48-Math.abs(u)*8)*Math.abs(u)*Math.sin(Math.PI*t):corrugated?.021*Math.cos(u*25+Math.sin(t*4)*1.6)*Math.sin(Math.PI*t)*Math.sin(Math.PI*j/cols):ruffled?.06*Math.sin(t*32)*Math.pow(Math.abs(u),3)*Math.sin(Math.PI*t):undulate?(slender?.014:.065)*Math.sin(t*23)*Math.pow(Math.abs(u),2)*Math.sin(Math.PI*t):0;
       const cabbageFold=cabbage?.075*Math.sin(t*29)*Math.pow(Math.abs(u),3)*Math.sin(Math.PI*t)+.027*Math.cos(t*48-Math.abs(u)*10)*Math.abs(u)*Math.sin(Math.PI*t):0;
-      if(chloranthus)positions.push(...chloranthusPoint('chloranthusLeaf',t,x));else positions.push(x,t-(type==='crambeHeart'?.18*Math.exp(-Math.pow((t-.12)/.13,2))*u*u:0),bend+cup+relief+cabbageFold+(type==='sword'?Math.abs(x)*.55:.014*Math.cos(t*24+Math.abs(u)*8)*Math.abs(u)));uvs.push(j/cols,t);
+      if(chloranthus)positions.push(...chloranthusPoint('chloranthusLeaf',t,x));else positions.push(x,t-(type==='crambeHeart'?.18*Math.exp(-Math.pow((t-.12)/.13,2))*u*u:type==='katsuraRound'?.095*(1-t)**4*u*u:0),bend+cup+relief+cabbageFold+(type==='sword'?Math.abs(x)*.55:.014*Math.cos(t*24+Math.abs(u)*8)*Math.abs(u)));uvs.push(j/cols,t);
       if(i<rows&&j<cols){const a=i*(cols+1)+j,b=a+cols+1;indices.push(a,b,a+1,b,b+1,a+1);}
     }
   }
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));g.setIndex(indices);g.computeVertexNormals();g.userData[type]=true;return keep(g);
 }
-for(const type of ['birchLeaf','fringeLeaf','laurelLeaf'])shapes[type]=curvedLeaf(type);
+for(const type of ['birchLeaf','fringeLeaf','laurelLeaf','hydrangeaCupSepal','oakRounded','katsuraRound'])shapes[type]=curvedLeaf(type);
+{
+ const positions=[],uv=[],indices=[],rings=27,sides=70;
+ for(let i=0;i<=rings;i++)for(let j=0;j<=sides;j++){
+  const t=i/rings,f=j/sides,ang=f*TAU,side=Math.sin(ang),forward=Math.cos(ang);
+  const lobe=.52+.26*Math.max(0,forward)**6+.17*Math.max(0,-forward)+.065*side;
+  const tt=.018+.982*t,rad=lobe*tt*(1+.022*Math.sin(ang*27)+.010*Math.sin(ang*39));
+  const swirl=ang-4.5*(1-t)**3.1;
+  const rolling=Math.exp(-(((t-.28)/.16)**2))*(.5+.5*Math.cos(swirl-1.16))**2;
+  const x=Math.sin(swirl)*rad*.92+tt*t*.056, z=Math.cos(swirl)*rad+tt*.070, y=.063*t*t+.135*rolling+.020*Math.sin(ang*13+t*18)*t**4;
+  positions.push(x,y,z);uv.push(f,t);
+  if(i<rings&&j<sides){const k=i*(sides+1)+j;indices.push(k,k+sides+1,k+1,k+1,k+sides+1,k+sides+2);}
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ geo.setIndex(indices);geo.computeVertexNormals();shapes.rexEscargotLeaf=keep(geo);
+}
+
+{
+ const pos=[],uv=[],indices=[],rows=24,sides=36;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=sides;j++){
+  const t=i/rows,az=j*TAU/sides,flare=Math.pow(t,3.3),edge=.89+.11*Math.cos(az*5);
+  const radius=.10+.10*t+.83*edge*flare;
+  const lift=Math.sin(t*Math.PI*.50)*.96+.041*flare*Math.cos(az*5+t*.4);
+  pos.push(Math.sin(az)*radius,lift,Math.cos(az)*radius);uv.push(j/sides,t);
+  if(i<rows&&j<sides){const a=i*(sides+1)+j,b=a+sides+1;indices.push(a,b,a+1,a+1,b,b+1);}
+ }
+ const funnel=new THREE.BufferGeometry();
+ funnel.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ funnel.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ funnel.setIndex(indices);funnel.computeVertexNormals();
+ shapes.landscapePetuniaFunnel=keep(funnel);
+}
+{
+ const positions=[],uv=[],indices=[],segments=6,sides=3;
+ for(let i=0;i<=segments;i++){
+  const t=i/segments,r=.040*(1-t*.992),bend=.35*t*t;
+  for(let j=0;j<=sides;j++){
+   const angle=j*Math.PI*2/sides;
+   positions.push(Math.cos(angle)*r,t,bend+Math.sin(angle)*r);
+   uv.push(j/sides,t);
+   if(i<segments&&j<sides){
+    const a=i*(sides+1)+j,b=a+sides+1;
+    indices.push(a,a+1,b,a+1,b+1,b);
+   }
+  }
+ }
+ const needle=new THREE.BufferGeometry();
+ needle.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ needle.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ needle.setIndex(indices);needle.computeVertexNormals();
+ shapes.pineFascicleNeedle=keep(needle);
+}
 // Falls curve away from the flower centre; standards rise above it.
 // The style branches are separate petaloid organs, not extra petals.
 for(const type of ['irisFall','irisStandard','irisBeardedFall','irisBeardedStandard','irisStyle','irisDietesFall','irisSnakeFall','irisSword','irisQuill']){
@@ -2136,7 +2208,7 @@ for(const type of ['dahliaLeaf','dahliaCutLeaf','dahliaRay','dahliaRoundRay','da
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
 }
-for(const type of ['leaf','blueberryLeaf','rhododendronLeaf','pierisLeaf','chloranthusLeaf','narrow','lanceSerrate','ovateSerrate','broadToothed','seaKaleLeaf','crambeHeart','obovateSerrate','oakLance','wavyElliptic','wavyLance','elm','calycanthus','hosta','hostaCorrugated','hostaRuffled','petal','blade','sword','strap','wavyStrap','needle','serrated','crenate','leathery'])shapes[type]=curvedLeaf(type);
+for(const type of ['leaf','blueberryLeaf','rhododendronLeaf','pierisLeaf','chloranthusLeaf','narrow','lanceSerrate','ovateSerrate','obliqueSerrate','broadToothed','seaKaleLeaf','crambeHeart','obovateSerrate','oakLance','wavyElliptic','wavyLance','elm','calycanthus','hosta','hostaCorrugated','hostaRuffled','petal','blade','sword','strap','wavyStrap','needle','serrated','crenate','leathery'])shapes[type]=curvedLeaf(type);
 {
  const g=new THREE.SphereGeometry(1,20,14),p=g.attributes.position;
  for(let i=0;i<p.count;i++){const y=p.getY(i);p.setY(i,y*.82-.13*Math.pow(Math.max(0,y),9));}p.needsUpdate=true;g.computeVertexNormals();g.userData.blueberryFruit=true;shapes.blueberryFruit=keep(g);
@@ -2215,7 +2287,136 @@ function outlineLeaf(points){
  for(let i=0;i<pos.count;i++){const x=pos.getX(i),y=pos.getY(i);pos.setZ(i,.055*x*x+.025*Math.sin(y*4));uv.setXY(i,x+.5,y);}
  g.computeVertexNormals();return keep(g);
 }
+shapes.aroidArrow=outlineLeaf([[0,0],[-.23,-.16],[-.34,-.18],[-.29,.11],[-.22,.38],[-.14,.65],[0,1],[.14,.65],[.22,.38],[.29,.11],[.34,-.18],[.23,-.16]]);
+{
+ const p=[],uv=[],ix=[],rows=26,cols=26;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const t=i/rows,u=j/cols*2-1,wide=Math.max(0,Math.sin(Math.PI*(.14+.86*t)))**.91;
+  const x=.50*u*wide,y=t-.32-.25*(1-t)**3*Math.sin(Math.PI*Math.abs(u)),z=.075*t**2+.12*u*u*wide;
+  p.push(x,y,z);uv.push(x+.5,t);
+  if(i<rows&&j<cols){const k=i*(cols+1)+j;ix.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1);}
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();shapes.colocasiaShield=keep(g);
+}
+for(const type of ['arumHood','arisaemaHood']){
+ const cobra=type==='arisaemaHood',p=[],uv=[],ix=[],rows=34,cols=36;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const t=i/rows,u=j/cols*2-1,body=Math.max(0,Math.sin(t*Math.PI))**(cobra?.65:.83),open=Math.atan(t*8)*.85;
+  const width=body*(cobra?.32:.37),theta=u*(1.87-open*.61),hood=cobra?Math.max(0,t-.61):0;
+  const y=t-(cobra?.77:0)*hood**1.25,front=(cobra?.22:.12)*Math.sin(t*2.3)+hood*1.17;
+  p.push(width*Math.sin(theta),y,-width*Math.cos(theta)+front);
+  uv.push(j/cols,t);
+  if(i<rows&&j<cols){const k=i*(cols+1)+j;ix.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();shapes[type]=keep(g);
+}
 shapes.soapwortPetal=outlineLeaf([[0,0],[-.10,.38],[-.30,.57],[-.38,.80],[-.27,.96],[-.08,1],[0,.94],[.08,1],[.27,.96],[.38,.80],[.30,.57],[.10,.38]]);
+shapes.kousaBracts=outlineLeaf([[0,0],[-.17,.22],[-.36,.51],[-.30,.69],[-.14,.83],[0,1],[.14,.83],[.30,.69],[.36,.51],[.17,.22]]);
+shapes.floweringDogwoodBracts=outlineLeaf([[0,0],[-.22,.24],[-.46,.59],[-.48,.80],[-.36,.96],[-.15,1],[0,.88],[.15,1],[.36,.96],[.48,.80],[.46,.59],[.22,.24]]);
+shapes.crapeMyrtlePetal=outlineLeaf([[0,0],[-.055,.24],[-.09,.41],[-.32,.47],[-.43,.59],[-.38,.65],[-.53,.74],[-.44,.79],[-.50,.89],[-.30,.93],[-.23,1],[-.09,.96],[.07,1.02],[.17,.96],[.32,.97],[.39,.86],[.51,.80],[.43,.72],[.48,.64],[.30,.56],[.12,.45],[.06,.24]]);
+shapes.acaciaPhyllode=outlineLeaf([[0,0],[-.065,.19],[-.105,.52],[-.092,.73],[-.047,.91],[.005,1],[.044,.91],[.095,.71],[.103,.47],[.065,.17]]);
+shapes.acaciaPearlPhyllode=outlineLeaf([[0,0],[-.17,.17],[-.235,.37],[-.225,.62],[-.15,.83],[0,1],[.15,.87],[.24,.65],[.26,.34],[.18,.14]]);
+shapes.eucalyptusCoin=outlineLeaf([[0,0],[-.17,.036],[-.37,.15],[-.46,.34],[-.46,.58],[-.35,.81],[-.20,.95],[0,1],[.20,.95],[.38,.80],[.46,.56],[.44,.30],[.34,.12],[.17,.031]]);
+shapes.eucalyptusNotched=outlineLeaf([[0,0],[-.16,.17],[-.32,.43],[-.41,.66],[-.37,.86],[-.23,.96],[-.10,.98],[0,.88],[.12,.99],[.32,.96],[.41,.83],[.40,.62],[.31,.41],[.14,.15]]);
+shapes.eucalyptusLanceolate=outlineLeaf([[0,0],[-.094,.16],[-.153,.36],[-.144,.58],[-.087,.80],[0,1],[.071,.83],[.123,.63],[.144,.40],[.089,.19]]);
+shapes.eucalyptusApple=outlineLeaf([[0,0],[-.19,-.033],[-.34,.025],[-.38,.13],[-.43,.20],[-.40,.27],[-.46,.34],[-.40,.42],[-.42,.52],[-.35,.63],[-.30,.77],[-.17,.88],[0,1],[.15,.88],[.29,.76],[.34,.63],[.41,.53],[.40,.42],[.45,.33],[.40,.26],[.43,.18],[.36,.08],[.19,-.033]]);
+shapes.spiraeaIwagasaLeaf=outlineLeaf([[0,0],[-.06,.26],[-.21,.45],[-.41,.56],[-.49,.82],[-.26,.77],[-.17,.68],[0,1],[.18,.67],[.27,.76],[.49,.82],[.41,.57],[.19,.43],[.07,.23]]);
+shapes.hydrangeaCutLeaf=outlineLeaf([
+ [0,0],[-.19,.12],[-.37,.23],[-.46,.39],[-.27,.34],[-.13,.30],[-.29,.52],[-.42,.72],[-.23,.63],[-.12,.56],[-.21,.82],[0,1],
+ [.16,.83],[.12,.67],[.34,.79],[.39,.65],[.16,.48],[.47,.55],[.40,.40],[.23,.33],[.40,.31],[.32,.19],[.15,.12],
+]);
+shapes.campionNotchPetal=outlineLeaf([[0,0],[-.10,.45],[-.43,.73],[-.39,.96],[-.13,1],[0,.77],[.13,1],[.39,.96],[.43,.73],[.10,.45]]);
+shapes.campionLanceolate=outlineLeaf([[0,0],[-.17,.12],[-.39,.30],[-.46,.50],[-.33,.71],[-.15,.88],[0,1],[.15,.88],[.33,.71],[.46,.50],[.39,.30],[.17,.12]]);
+shapes.sunnyHollyLeaf=outlineLeaf([[0,0],[-.09,.15],[-.17,.34],[-.13,.36],[-.21,.54],[-.13,.56],[-.18,.71],[-.08,.76],[-.10,.87],[0,1],[.10,.87],[.08,.76],[.18,.71],[.13,.56],[.21,.54],[.13,.36],[.17,.34],[.09,.15]]);
+shapes.chineseHolly=outlineLeaf([[0,0],[-.23,.08],[-.38,.14],[-.27,.26],[-.29,.55],[-.42,.83],[-.18,.75],[-.06,.82],[0,1],[.06,.82],[.18,.75],[.42,.83],[.29,.55],[.27,.26],[.38,.14],[.23,.08]]);
+shapes.ribesLeaf=outlineLeaf([[0,0],[-.18,-.027],[-.35,.07],[-.47,.16],[-.34,.23],[-.49,.43],[-.43,.58],[-.37,.53],[-.30,.61],[-.19,.47],[-.14,.65],[-.16,.76],[0,1],[.16,.76],[.14,.65],[.19,.47],[.30,.61],[.37,.53],[.43,.58],[.49,.43],[.34,.23],[.47,.16],[.35,.07],[.18,-.027]]);
+shapes.campionForkPetal=outlineLeaf([
+ [0,0],[-.09,.34],[-.25,.57],[-.38,.77],[-.20,.69],[-.135,1],[0,.65],[.135,1],[.20,.69],[.38,.77],[.25,.57],[.09,.34],
+]);
+shapes.campionFringedPetal=outlineLeaf([
+ [0,0],[-.10,.35],[-.40,.57],[-.41,.72],[-.22,.62],[-.32,.88],[-.12,.70],[-.17,.97],[-.03,.76],[0,1],
+ [.08,.73],[.22,.97],[.19,.68],[.39,.86],[.30,.61],[.45,.70],[.41,.55],[.10,.36],
+]);
+{
+ const margin=Array.from({length:111},(_,index)=>{
+  const t=(index+1)/112,teeth=Math.pow(.5+.5*Math.cos((t-.04)*TAU*7),2.1);
+  return [Math.sin(Math.PI*t)**.66*(.095+.44*teeth),t];
+ });
+ shapes.grevilleaFernLeaf=outlineLeaf([[0,0],...margin.map(([x,y])=>[-x,y]),[0,1],...margin.reverse()]);
+}
+{
+ const positions=[],uvs=[],indices=[],rows=16,cols=25;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const t=i/rows,u=j/cols,angle=u*Math.PI*2,lobes=.5+.5*Math.cos(angle*5);
+  const flare=Math.pow(t,4.5),radius=.069+.27*flare*(.68+.32*lobes);
+  positions.push(radius*Math.sin(angle),t-.28*flare*(1-lobes),radius*Math.cos(angle));uvs.push(u,t);
+  if(i<rows&&j<cols){const k=i*(cols+1)+j;indices.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}
+ }
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ g.setIndex(indices);g.computeVertexNormals();shapes.centaureaFloret=keep(g);
+}
+for(const type of ['dicentraPouch','dicentraHook']){
+ const positions=[],uvs=[],ix=[],rows=22,cols=13,hook=type==='dicentraHook';
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const t=i/rows,u=2*j/cols-1,shape=Math.pow(Math.sin(Math.PI*t),.74),bulge=Math.sin(Math.PI*t*.89);
+  const centre=(hook?.19:.27)*shape+(hook?.17:.04)*t*t;
+  const width=(hook?.22:.33)*shape*(1.29-.62*t);
+  positions.push(centre+u*width*.77,t,.21*Math.sqrt(Math.max(0,1-u*u))*bulge);uvs.push(j/cols,t);
+  if(i<rows&&j<cols){const k=i*(cols+1)+j;ix.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ geometry.setIndex(ix);geometry.computeVertexNormals();shapes[type]=keep(geometry);
+}
+function acaciaCompoundLeaf(pairs,pinnules){
+ const positions=[],uvs=[],indices=[];
+ function leaflet(ax,ay,bx,by,width){
+  const base=positions.length/3,dx=bx-ax,dy=by-ay,length=Math.hypot(dx,dy);
+  const wx=-dy/length*width,wy=dx/length*width,x=(ax+bx)/2,y=(ay+by)/2;
+  for(const [px,py,pz] of [[ax,ay,0],[x+wx,y+wy,.014],[bx,by,.006],[x-wx,y-wy,.014]]){
+   positions.push(px,py,pz);uvs.push(px+.5,py);
+  }
+  indices.push(base,base+1,base+2,base,base+2,base+3);
+ }
+ leaflet(0,0,0,1,.014);
+ for(let i=0;i<pairs;i++){
+  const fraction=i/Math.max(1,pairs-1),base=.18+fraction*.72,length=.25*(1-fraction*.54);
+  for(const side of [-1,1]){
+   leaflet(0,base,side*length,base+.11,.006);
+   for(let j=1;j<=pinnules;j++){
+    const fraction=j/(pinnules+1),x=side*length*fraction,y=base+.11*fraction;
+    const span=(.065+.06*length)*(1-fraction*.42);
+    leaflet(x,y,x+side*span*.45,y+span,.008);
+    leaflet(x,y,x+side*span*.82,y-span*.48,.007);
+   }
+  }
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uvs,2));
+ geometry.setIndex(indices);geometry.computeVertexNormals();
+ return keep(geometry);
+}
+shapes.acaciaBaileyLeaf=acaciaCompoundLeaf(4,7);
+shapes.acaciaDealbataLeaf=acaciaCompoundLeaf(9,8);
+{
+ const p=[],uv=[],ix=[],rows=22,cols=7;
+ for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+  const t=i/rows,u=2*j/cols-1,width=.5*Math.sin(Math.PI*t**.76)**.65*(1-.36*t);
+  p.push(u*width,t,.17*t*t+.087*u*u*Math.sin(Math.PI*t));uv.push(j/cols,t);
+  if(i<rows&&j<cols){const q=i*(cols+1)+j;ix.push(q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2);}
+ }
+ const geometry=new THREE.BufferGeometry();
+ geometry.setAttribute('position',new THREE.Float32BufferAttribute(p,3));
+ geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ geometry.setIndex(ix);geometry.computeVertexNormals();shapes.yuccaBlade=keep(geometry);
+}
+{
+ const edge=[[-.12,.08],[-.31,.17],[-.28,.22],[-.43,.27],[-.39,.33],[-.54,.42],[-.49,.47],[-.51,.54],[-.36,.61],[-.38,.66],[-.23,.65],[-.21,.75],[-.15,.77],[-.15,.86],[-.08,.90]];
+ shapes.ninebarkLeaf=outlineLeaf([[0,0],...edge,[0,1],...[...edge].reverse().map(([x,y])=>[-x,y])]);
+}
 {const g=new THREE.CylinderGeometry(1,1,1,4);g.translate(0,.5,0);g.userData.squareStem=true;shapes.squareStem=keep(g);}
 shapes.celosiaTepal=outlineLeaf([[0,0],[-.13,.37],[0,1],[.13,.37]]);
 shapes.gaillardiaRay=outlineLeaf([[0,0],[-.09,.27],[-.19,.58],[-.24,.83],[-.19,.97],[-.11,1],[-.075,.90],[0,1.025],[.075,.90],[.11,1],[.19,.97],[.24,.83],[.19,.58],[.09,.27]]);
@@ -2274,6 +2475,27 @@ for(const name of ['grapeShallow','grapeDivided']){
  for(let i=0;i<edge.length;i++){const a=edge[i],b=edge[(i+1)%edge.length],dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy),n=Math.max(2,Math.ceil(length/.065));for(let j=0;j<n;j++){const t=j/n,tooth=j%2?.012:0;pts.push([a[0]+dx*t-dy/length*tooth,a[1]+dy*t+dx/length*tooth]);}}
  shapes[name]=outlineLeaf(pts);shapes[name].userData.porcelainLobedLeaf=true;
 }
+{
+ const outline=[[0,0],[-.15,-.06],[-.37,.16],[-.53,.48],[-.35,.44],[-.24,.62],[0,1],[.24,.62],[.35,.44],[.53,.48],[.37,.16],[.15,-.06]];
+ const points=[];
+ for(let j=0;j<outline.length;j++){
+  const [x,y]=outline[j],[u,v]=outline[(j+1)%outline.length],steps=5;
+  for(let k=0;k<steps;k++){
+   const t=k/steps,tooth=k%2?.014:0;
+   points.push([x+(u-x)*t-Math.sign(v-y)*tooth,y+(v-y)*t+Math.sign(u-x)*tooth]);
+  }
+ }
+ shapes.bostonIvyLobes=outlineLeaf(points);
+}
+{
+ const outline=[[0,0]];
+ for(let j=0;j<=60;j++){
+  const t=j/60,angle=(t-.5)*4.2,lobe=j===60?0:Math.sin((t*5%1)*Math.PI);
+  const radius=(.16+.67*lobe**.74)*(.80+.23*Math.cos(angle))*(1+(j%2?.019:0));
+  outline.push([Math.sin(angle)*radius*.69,.11+Math.cos(angle)*radius]);
+ }
+ shapes.hempMallowPalm=outlineLeaf(outline);
+}
 for(const [name,source] of [['trainedVineHeart','vineHeart'],['trainedVineShallow','grapeShallow'],['trainedVineDivided','grapeDivided'],['trainedVineSepal','heart']]){
  const g=shapes[source].clone(),p=g.attributes.position;for(let j=0;j<p.count;j++)p.setXYZ(j,...trainedVineSurfacePoint(name,p.getX(j),p.getY(j)));g.computeVertexNormals();g.userData[name]=true;shapes[name]=keep(g);
 }
@@ -2297,6 +2519,20 @@ for(const name of ['eryngoStrap','eryngoBract']){
   pts.push(p(an-.12,.16),p(an-.08,len*.5),p(an-.14,len*.68),p(an-.045,len*.70),p(an-.04,len*.86),p(an,len),p(an+.04,len*.86),p(an+.045,len*.7),p(an+.14,len*.68),p(an+.08,len*.5),p(an+.12,.16));
  }shapes.eryngoPalm=outlineLeaf(pts);const pos=shapes.eryngoPalm.attributes.position;for(let j=0;j<pos.count;j++)pos.setXYZ(j,...eryngoSurfacePoint('eryngoPalm',pos.getX(j),pos.getY(j)));shapes.eryngoPalm.computeVertexNormals();shapes.eryngoPalm.userData.eryngoPalm=true;
 }
+{
+ const points=[[0,0]];
+ for(let j=0;j<13;j++){
+  const t=.035+j*.071,w=.24*Math.sin((t+.08)*Math.PI/1.12);
+  points.push([-.012,t],[-w,t+.053],[-.012,t+.039]);
+ }
+ points.push([0,1]);
+ for(let j=12;j>=0;j--){
+  const t=.012+j*.071,w=.24*Math.sin((t+.08)*Math.PI/1.12);
+  points.push([.012,t+.039],[w,t+.057],[.012,t]);
+ }
+ shapes.taxodiumShoot=outlineLeaf(points);
+}
+shapes.planeTreeLeaf=outlineLeaf([[0,0],[-.24,.045],[-.45,.17],[-.31,.30],[-.58,.50],[-.36,.63],[-.23,.58],[-.32,.83],[0,1],[.32,.83],[.23,.58],[.36,.63],[.58,.50],[.31,.30],[.45,.17],[.24,.045]]);
 shapes.ginkgo=outlineLeaf([[0,0],[-.11,.3],[-.42,.62],[-.55,.86],[-.45,.93],[-.34,.99],[-.18,1],[-.06,.94],[0,.82],[.06,.94],[.18,1],[.34,.99],[.45,.93],[.55,.86],[.42,.62],[.11,.3]]);
 shapes.oak=outlineLeaf([[0,0],[-.18,.12],[-.24,.22],[-.13,.27],[-.34,.38],[-.37,.48],[-.2,.53],[-.36,.67],[-.31,.78],[-.15,.75],[-.15,.92],[0,1],[.15,.92],[.15,.75],[.31,.78],[.36,.67],[.2,.53],[.37,.48],[.34,.38],[.13,.27],[.24,.22],[.18,.12]]);
 shapes.star=outlineLeaf([[0,0],[-.38,.12],[-.2,.35],[-.6,.55],[-.21,.58],[0,1],[.21,.58],[.6,.55],[.2,.35],[.38,.12]]);
@@ -2321,6 +2557,20 @@ shapes.triangular=outlineLeaf([[0,0],[-.46,.06],[-.29,.44],[0,1],[.29,.44],[.46,
 shapes.arrow=outlineLeaf([[0,0],[-.4,-.12],[-.24,.4],[0,1],[.24,.4],[.4,-.12]]);
 shapes.spoon=outlineLeaf([[0,0],[-.055,.38],[-.32,.59],[-.34,.84],[-.17,.98],[0,1],[.17,.98],[.34,.84],[.32,.59],[.055,.38]]);
 shapes.canaryGlume=outlineLeaf([[0,0],[-.13,.20],[-.27,.66],[-.24,.83],[0,1],[.24,.83],[.27,.66],[.13,.20]]);
+{
+ const pos=[],uv=[],indices=[],rows=40,cols=12;
+ for(const face of [-1,1]){
+  const offset=pos.length/3;
+  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
+   const t=i/rows,u=j/cols*2-1,wave=1+.066*Math.cos(t*TAU*8),sin=Math.sin(t*Math.PI),base=.47*sin**.55*(1.13-.23*t)*wave;
+   const depth=.028*Math.sqrt(Math.max(0,1-u*u))*Math.sqrt(sin);
+   pos.push(u*base,t,.072*u*u*sin-.028*t*t+face*depth);
+   uv.push(j/cols,face>0?-t:t);
+   if(i<rows&&j<cols){const q=offset+i*(cols+1)+j;if(face<0)indices.push(q,q+cols+1,q+1,q+1,q+cols+1,q+cols+2);else indices.push(q,q+1,q+cols+1,q+1,q+cols+2,q+cols+1);}
+  }
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();shapes.cubanMintBlade=keep(g);
+}
 for(const type of ['nativeLanceLeaf','regaleLinearLeaf',...['rubellum','japonicum','auratum','regale'].flatMap(t=>[t+'InnerLilyTepal',t+'OuterLilyTepal'])]){
  const rows=64,cols=32,pos=[],uv=[],idx=[];
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
@@ -3120,8 +3370,8 @@ for(const type of ['goldenTereteLeaf','daffodilKeeledLeaf','goldenHoopCorona','t
  }
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.userData[type]=true;shapes[type]=keep(g);
 }
-for(const type of ['borderTulipLeaf','queenInnerCupTepal','queenOuterCupTepal','springInnerCupTepal','springOuterCupTepal','slawaInnerCupTepal','slawaOuterCupTepal']){
- const leaf=type.endsWith('Leaf'),rows=56,cols=24,pos=[],uv=[],idx=[];
+for(const type of ['borderTulipLeaf','bulbSetFringedTepal','queenInnerCupTepal','queenOuterCupTepal','springInnerCupTepal','springOuterCupTepal','slawaInnerCupTepal','slawaOuterCupTepal']){
+ const leaf=type.endsWith('Leaf'),rows=56,cols=type==='bulbSetFringedTepal'?72:24,pos=[],uv=[],idx=[];
  for(let i=0;i<=rows;i++)for(let j=0;j<=cols;j++){
   pos.push(...borderTulipPoint(type,i/rows,j/cols*2-1));uv.push(j/cols,i/rows);if(i<rows&&j<cols){const k=i*(cols+1)+j;if(leaf)idx.push(k,k+1,k+cols+1,k+1,k+cols+2,k+cols+1);else idx.push(k,k+cols+1,k+1,k+1,k+cols+1,k+cols+2);}
  }
@@ -4135,9 +4385,9 @@ totalEmissiveRadiance+=diffuseColor.rgb*.12;`);
     `);
     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*.15;');
   }else if(kind.startsWith('ray-arctotis-')){
-    const type=kind.slice(13),base=new THREE.Color(type==='sugar'?'#e5ac4b':type==='grandis'?'#c4c0ca':'#702440'),vein=new THREE.Color(type==='sugar'?'#edb5c8':type==='grandis'?'#e3dfeb':'#d7658b');
+    const type=kind.slice(13),base=new THREE.Color(type==='sugar'?'#e5ac4b':type==='grandis'?'#c4c0ca':type==='operaWhite'?'#e7b637':'#702440'),vein=new THREE.Color(type==='sugar'?'#edb5c8':type==='grandis'?'#e3dfeb':type==='operaWhite'?'#f4eddb':'#d7658b');
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-      float atBase=1.0-smoothstep(.08,${type==='sugar'?'.78':'.32'},vUv.y),atVein=pow(max(0.0,cos(vUv.x*31.416+sin(vUv.y*5.0)*.18)),15.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${base.r.toFixed(6)},${base.g.toFixed(6)},${base.b.toFixed(6)}),atBase*${type==='sugar'?'.98':'.40'});diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${vein.r.toFixed(6)},${vein.g.toFixed(6)},${vein.b.toFixed(6)}),atVein*.26);if(!gl_FrontFacing)diffuseColor.rgb*=vec3(.90,.87,.95);
+      float atBase=1.0-smoothstep(.08,${type==='sugar'?'.78':'.32'},vUv.y),atVein=pow(max(0.0,cos(vUv.x*31.416+sin(vUv.y*5.0)*.18)),15.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${base.r.toFixed(6)},${base.g.toFixed(6)},${base.b.toFixed(6)}),atBase*${type==='sugar'?'.98':type==='operaWhite'?'.86':'.40'});diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${vein.r.toFixed(6)},${vein.g.toFixed(6)},${vein.b.toFixed(6)}),atVein*.26);if(!gl_FrontFacing)diffuseColor.rgb*=vec3(.90,.87,.95);
     `);
     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=diffuseColor.rgb*.25;');
   }else if(kind.startsWith('leaf-canna-')){
@@ -5105,6 +5355,127 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
     if(kind==='leaf-alcea-underside-b7bdaa'||kind.startsWith('leaf-hollyhock-'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
       float quilt=pow(abs(sin(vUv.x*133.0+sin(vUv.y*53.0))*sin(vUv.y*147.0+cos(vUv.x*47.0))),4.0);diffuseColor.rgb*=.89+.17*quilt;
       #include <emissivemap_fragment>`);
+    if(kind==='petal-omphalodes-starry'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float navelEdge=max(smoothstep(.29,.42,abs(vUv.x-.5)+.022*sin(vUv.y*22.0)),smoothstep(.80,.98,vUv.y));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.72,.87),navelEdge*.91);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-bulb-set-fringe'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float btFringe=smoothstep(.79+.033*sin(vUv.x*33.0),.99,vUv.y);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.91,.82,.81),btFringe*.83);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-bulb-set-black'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float btRim=smoothstep(.62,.97,abs(vUv.x*2.0-1.0))*smoothstep(.27,.69,vUv.y);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.12,.026,.052),btRim*.52);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-dietes-spotted'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float dtU=abs(vUv.x-.5),dtY=vUv.y;
+        float dtYellow=(1.0-smoothstep(.24,.43,dtU))*(1.0-smoothstep(.43,.62,dtY));
+        float dtSpot=1.0-smoothstep(.78,1.02,length(vec2((vUv.x-.5)/.22,(dtY-.44)/.15)));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.56,.08),dtYellow*.87);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.049,.064),dtSpot*.94);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-codonopsis-eye'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float cdRing=(1.0-smoothstep(.046,.105,abs(vUv.y-.44)))*(.78+.22*cos(vUv.x*31.416));
+        float cdEye=(1.0-smoothstep(.29,.42,vUv.y));
+        if(gl_FrontFacing){diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.40,.29,.54),cdRing*.83);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.34,.11,.083),cdEye*.94);}
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-dictamnus-veined'||kind==='petal-ipomopsis-speckled'){
+      const paint=kind==='petal-dictamnus-veined'?
+        'float dm=pow(max(0.0,cos((vUv.x-.5)*37.7+vUv.y*.53)),18.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52,.13,.29),dm*(1.0-smoothstep(.53,.98,vUv.y))*.79);':
+        'float im=1.0-smoothstep(.10,.24,length(fract(vUv*vec2(8.,6.))-.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.65,.29,.18),im*(1.0-smoothstep(.18,.73,vUv.y))*.66);';
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',paint+'\n#include <emissivemap_fragment>');
+    }
+    if(kind==='leaf-groundcover-spurge'||kind==='leaf-groundcover-gypsophila'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float gcEdge=smoothstep(.67+.09*sin(vUv.y*31.0),.94,abs(vUv.x*2.0-1.0));
+        gcEdge*=smoothstep(.015,.15,vUv.y);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.77,.62),gcEdge*.79);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='leaf-groundcover-houttuynia'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float htEdge=abs(vUv.x*2.0-1.0)+.10*sin(vUv.y*19.0)+.12*sin(vUv.x*8.0+vUv.y*11.0);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.81,.72,.31),smoothstep(.41,.74,htEdge)*.89);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52,.073,.112),smoothstep(.71,.98,htEdge)*.88);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='leaf-spiderwort-pinkStripe'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float tsEdge=abs(vUv.x*2.0-1.0+.11*sin(vUv.y*3.0));
+        float tsStripe=smoothstep(.37+.10*sin(vUv.y*7.0),.53+.10*sin(vUv.y*7.0),tsEdge);
+        float tsGrain=pow(max(0.0,cos(vUv.x*106.81)),23.0)*.05;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.58,.060,.34),clamp(tsStripe*.93+tsGrain,0.0,1.0));
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='leaf-rex-escargot'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float escAngle=vUv.x*6.2831853,escR=vUv.y;
+        float escTurn=fract(vUv.x+.27);
+        float escBand=mix(.16,.84,escTurn)+.025*cos(escAngle*9.0);
+        float escSilver=(1.0-smoothstep(.115,.156,abs(escR-escBand)))*smoothstep(.0,.07,escTurn);
+        float escOuter=smoothstep(.44,.64,escR)*(1.0-smoothstep(.86,.99,escR))*pow(.5+.5*cos(escAngle+.80),.55);
+        escSilver=max(escSilver,escOuter*.77)*smoothstep(.035,.15,escR);
+        float escVein=pow(.5+.5*cos(escAngle*12.0+escR*.75),22.0)*smoothstep(.12,.66,escR);
+        float escFleck=.067*sin(escAngle*94.0+escR*49.0)*cos(escAngle*61.0-escR*141.0);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.60,.70,.68)+escFleck,escSilver*.92);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.14,.22,.16),escVein*.54);
+        if(!gl_FrontFacing)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.31,.16,.20),.29);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-variegatedGypsophila'){
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float gyVeins=max(pow(max(0.0,cos((vUv.x-.5)*6.28)),40.0)*.85,pow(max(0.0,cos((vUv.x-.5)*24.0+vUv.y*.71)),14.0)*.48);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52,.097,.25),gyVeins*(1.0-smoothstep(.46,1.0,vUv.y)));
+        #include <emissivemap_fragment>`);
+    }
+    if(kind.startsWith('petal-landscape-petunia-')){
+      const raspberry=kind.endsWith('raspberryIce'),stout=kind.endsWith('rrpStout');
+      const shade=kind.endsWith('white')?'#d9d8b8':kind.endsWith('sakura')?'#a0527e':stout?'#a3557e':'#761847';
+      const tint=new THREE.Color(shade).toArray().map(v=>v.toFixed(5)).join(',');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float petuniaRibs=pow(max(0.0,cos(vUv.x*31.4159)),28.0)*.15+pow(max(0.0,cos(vUv.x*94.2478)),24.0)*.07;
+        float petuniaThroat=(1.0-smoothstep(.33,.82,vUv.y))*.78;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${tint}),petuniaThroat+petuniaRibs*(1.0-vUv.y*vUv.y));
+        ${raspberry?'float rrv=max(.46*pow(max(0.,cos(vUv.x*125.6637+.80*sin(vUv.y*7.))),14.),.52*pow(max(0.,cos(vUv.x*31.4159)),12.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.28,.025,.11),(1.0-smoothstep(.67,.98,vUv.y))*min(1.0,.14+1.44*rrv));':''}
+        ${stout?'float rrp=smoothstep(.78+.05*sin(vUv.x*31.4),.98,vUv.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.28,.39,.12),rrp*.71);':''}
+        #include <emissivemap_fragment>`);
+    }
+    if(kind.startsWith('ray-rudbeckia-')){
+      const shade=kind.endsWith('nightfall')?'#8c4139':kind.endsWith('forest')?'#91aa61':'#651f31';
+      const tint=new THREE.Color(shade).toArray().map(v=>v.toFixed(5)).join(',');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float rudbeckiaBase=1.0-smoothstep(.14,.80,vUv.y);
+        float rudbeckiaVeins=.08*pow(abs(cos(vUv.x*33.0+sin(vUv.y*5.0)*.29)),10.0);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${tint}),rudbeckiaBase*.86+rudbeckiaVeins);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind.startsWith('leaf-flamingoBoxelder-')){
+      const tint=new THREE.Color('#'+kind.slice(-6)).toArray().map(v=>v.toFixed(5)).join(',');
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float flamingoEdge=abs(vUv.x-.5)+.055*sin(vUv.y*36.0+vUv.x*5.0)+.028*sin(vUv.y*73.0);
+        float flamingoMargin=max(smoothstep(.26,.34,flamingoEdge),smoothstep(.67,.96,vUv.y)*.82);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(${tint}),flamingoMargin*.91);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind.startsWith('leaf-rubus-dawn-')){
+      const seed=Number(kind.at(-1));
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        vec2 rubusCentre=(vUv-vec2(.5,.60))*vec2(1.18,.90);
+        float rubusVeil=1.0-smoothstep(${[.11,.16,.21][seed]},${[.20,.26,.33][seed]},length(rubusCentre)+.046*sin(vUv.x*55.0)+.033*cos(vUv.y*48.0+vUv.x*22.0));
+        float rubusDots=smoothstep(.37,.81,sin(vUv.x*116.0+sin(vUv.y*53.0))*cos(vUv.y*107.0));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.74,.55),clamp(rubusVeil*.86+rubusDots*.24,0.0,.95));
+        #include <emissivemap_fragment>`);
+    }
     if(kind.startsWith('leaf-morningMottle'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
       float mottles=sin(vUv.x*24.0+sin(vUv.y*31.0)*1.5)*sin(vUv.y*21.0+sin(vUv.x*17.0));
       float fine=sin(vUv.x*123.0)*cos(vUv.y*173.0)*.12;
@@ -5220,6 +5591,8 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
      const guide=kind.endsWith('flag'),pinkTip=kind==='petal-woody-pea-kuchibeni-wing'||kind==='petal-woody-pea-kuchibeni-keel';
      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float peaStriation=pow(max(0.0,cos((vUv.x-.5)*(17.0+vUv.y*12.0))),25.0);diffuseColor.rgb*=1.0-peaStriation*.06;${pinkTip?'diffuseColor.rgb=mix(vec3(.86,.77,.81),diffuseColor.rgb,smoothstep(.36,.91,vUv.y));':''}${guide&&kind.includes('yunnan')?'diffuseColor.rgb=mix(vec3(.82,.81,.72),diffuseColor.rgb,smoothstep(.35,.85,abs(vUv.x-.5)*2.0+vUv.y*.19));':''}\n#include <emissivemap_fragment>`);
     }
+    if(kind==='petal-woody-pea-edoshibori-flag')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float edoStripe=(1.0-smoothstep(.07,.25,abs(vUv.x-.5-.052*sin(vUv.y*21.0))))*(1.0-smoothstep(.41,.84,vUv.y));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.45,.070,.17),edoStripe*.90);
+#include <emissivemap_fragment>`);
     if(kind.startsWith('leaf-broad-maple'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`vec2 mv=vec2((vUv.x-.5)/.65,vUv.y-.18);float ma=atan(mv.x,mv.y);float vein=pow(max(0.0,cos(ma*${kind.includes('fullmoon')?'11.5':'7.0'})),42.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.43,.52,.24),vein*.14);\n#include <emissivemap_fragment>`);
     if(kind==='leaf-blue-spruce')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float stomata=pow(max(0.0,cos(vUv.x*150.8)),14.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.73,.80,.76),stomata*.08);\n#include <emissivemap_fragment>`);
     if(kind.startsWith('leaf-rosaceous'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float rosVein=pow(max(0.0,cos((vUv.y-abs(vUv.x-.5)*.64)*49.0)),31.0);float rosMid=1.0-smoothstep(.008,.025,abs(vUv.x-.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.31,.36,.20),max(rosVein*.12,rosMid*.25));\n#include <emissivemap_fragment>`);
@@ -5270,6 +5643,27 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
       float streak=pow(max(0.0,cos(vUv.x*23.0+sin(vUv.y*8.0)*0.6)),12.0);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.86,0.81,0.78),streak*0.65);
     `);
+    if(kind.startsWith('leaf-colocasia-')){
+      const vein=kind==='leaf-colocasia-illustris'?'vec3(.27,.43,.12)':'vec3(.063,.045,.058)';
+      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+        float x=abs(vUv.x-.5);
+        float mainVein=(1.0-smoothstep(.006,.020,x))*smoothstep(.23,.40,vUv.y);
+        float fan=1.0-smoothstep(.010,.022,abs(vUv.y-(.33-x*.68)));
+        float side=pow(max(0.0,cos((vUv.y-x*.92)*36.0)),31.0)*smoothstep(.33,.48,vUv.y)*(1.0-smoothstep(.38,.47,x));
+        float line=max(max(mainVein,fan*.86),side*.68);
+        diffuseColor.rgb=mix(diffuseColor.rgb,${vein},line);
+        #include <emissivemap_fragment>`);
+    }
+    if(kind==='petal-polygonatum')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      float tip=smoothstep(.73,.94,vUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.52,.26),tip*.82);
+      #include <emissivemap_fragment>`);
+    if(kind==='spathe-arisaema')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      float fold=abs(vUv.x-.5);
+      float lines=pow(max(0.0,cos(vUv.x*66.0)),12.0);
+      float lip=smoothstep(.435,.49,fold)*smoothstep(.21,.48,vUv.y)*(1.0-smoothstep(.86,1.0,vUv.y));
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.82,.73),max(lip,lines*.42));
+      #include <emissivemap_fragment>`);
     if(kind==='leaf-myrtaceae-veins')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
       float longitudinal=pow(max(0.0,cos(vUv.x*31.41593)),28.0);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.36,.43,.18),longitudinal*.19);
@@ -5277,6 +5671,11 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
     if(kind.startsWith('petal-feijoa'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
       float paleEdge=smoothstep(.58,.94,abs(vUv.x-.5)*2.0);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.90,.85,.75),paleEdge*.94);
+      #include <emissivemap_fragment>`);
+    if(kind==='leaf-ginkgo')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      float fan=atan(vUv.x-.5,vUv.y+.025);
+      float vein=pow(max(0.0,cos(fan*86.0)),42.0)*smoothstep(.1,.35,vUv.y);
+      diffuseColor.rgb*=.97+vein*.17;
       #include <emissivemap_fragment>`);
     if(kind==='leaf-cotinus')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
       float cotinusFold=abs(vUv.x-.5)*2.0;
@@ -5290,6 +5689,41 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
       if(!gl_FrontFacing)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.67,.74,.65),seam*.76);
       #include <emissivemap_fragment>`);
     const masks={flamingoMargin:'smoothstep(.40+.16*sin(vUv.y*28.0+vUv.x*5.0)+.06*cos(vUv.y*53.0),.70,fold)',primroseEdge:'max(smoothstep(0.80,0.96,fold),smoothstep(0.94,0.99,vUv.y))',brunneraMargin:'smoothstep(0.70+0.12*sin(vUv.y*39.0),0.91,fold)',brunneraSilver:'max(max(midrib,pow(max(0.0,cos((vUv.y-fold*0.35)*39.0)),20.0)),0.34*pow(max(0.0,cos(vUv.x*91.0+sin(vUv.y*97.0)*1.4)*cos(vUv.y*117.0+sin(vUv.x*85.0))),12.0))',base:'1.0-smoothstep(0.18,0.52,vUv.y)',tip:'smoothstep(0.5,0.92,vUv.y)',blush:'(1.0-smoothstep(0.20,0.65,vUv.y))*(1.0-smoothstep(0.25,0.75,fold))',margin:'smoothstep(0.61+0.035*sin(vUv.y*53.0),0.79,fold)',center:'1.0-smoothstep(0.25+0.07*sin(vUv.y*36.0),0.47,fold)',stripes:'smoothstep(0.48,0.64,sin(vUv.x*39.0+sin(vUv.y*7.0)*0.65))',spots:'smoothstep(0.73,0.9,sin(vUv.x*79.0+cos(vUv.y*27.0))*sin(vUv.y*91.0+sin(vUv.x*47.0)))',silverVeins:'(1.0-midrib)*(1.0-smoothstep(0.16,0.33,abs(sin((vUv.y-fold*0.38)*32.0))))'};
+    masks.irregularMargin=masks.flamingoMargin;
+    masks.ivyWhiteSplash='smoothstep(.40,.76,sin(vUv.x*18.0+1.1*cos(vUv.y*29.0))*cos(vUv.y*17.0+sin(vUv.x*9.0))+.24*sin(vUv.x*47.0-vUv.y*43.0))';
+    if(kind==='leaf-wireVineMarble-e5d6b0')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float wirePat=smoothstep(.19,.62,cos(vUv.x*11.0+1.9*sin(vUv.y*13.0))*sin(vUv.y*18.0+1.1*cos(vUv.x*12.0))+.16*sin(vUv.x*27.0-vUv.y*14.0));vec3 wireTint=mix(vec3(.82,.76,.60),vec3(.70,.41,.49),smoothstep(.06,.70,sin(vUv.x*6.0+vUv.y*7.0)));diffuseColor.rgb=mix(diffuseColor.rgb,wireTint,wirePat*.89);
+#include <emissivemap_fragment>`);
+    if(kind==='leaf-silverScurf-9aac9f')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float gumiScale=pow(max(0.0,sin(vUv.x*137.0+vUv.y*87.0)*sin(vUv.y*137.0-vUv.x*58.0)),5.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.46,.53,.49),gl_FrontFacing?.29+gumiScale*.25:.80);
+#include <emissivemap_fragment>`);
+    masks.mallowThroat='max((1.0-smoothstep(.10,.37,vUv.y))*.90,pow(max(0.0,cos((vUv.x-.5)*(27.0+vUv.y*30.0))),19.0)*(1.0-smoothstep(.28,.95,vUv.y))*.50)';
+    masks.mintLeafCream='smoothstep(.49+.08*sin(vUv.y*28.0+vUv.x*4.0),.85,fold)';
+    masks.mintLeafCold=masks.mintLeafCream;
+    if(kind.startsWith('leaf-mintLeaf'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float mintNap=pow(max(0.0,sin(vUv.x*407.0+vUv.y*139.0)*cos(vUv.y*352.0-vUv.x*96.0)),6.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.70,.60),mintNap*.26);${kind.startsWith('leaf-mintLeafCold')?'if(vUv.y<0.0)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.60,.35,.45),.55);':''}
+#include <emissivemap_fragment>`);
+    masks.persianRim='smoothstep(.72+.068*sin(vUv.y*32.0),.94,fold)*smoothstep(.02,.20,vUv.y)';
+    masks.barberryRim='max(smoothstep(.82,.97,fold),smoothstep(.91,.99,vUv.y))';
+    masks.barberryMarble='smoothstep(.16,.49,sin(vUv.x*13.0+sin(vUv.y*16.0)*1.8)*cos(vUv.y*20.0+sin(vUv.x*8.0))+.15*cos(vUv.x*38.0-vUv.y*56.0))';
+    masks.polemoniumMargin='max(smoothstep(.68,.90,fold),smoothstep(.90,.975,vUv.y))';
+    if(kind==='leaf-mizuhiki-variegated')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float mizPatch=smoothstep(.29,.66,sin(vUv.x*11.0+1.9*sin(vUv.y*24.0))*cos(vUv.y*31.0)+.22*cos(vUv.x*34.0+vUv.y*51.0));vec3 mizTint=mix(vec3(.78,.72,.51),vec3(.72,.32,.38),smoothstep(-.25,.81,sin(vUv.y*18.0-vUv.x*12.0)));mizTint=mix(mizTint,vec3(.37,.20,.16),smoothstep(.67,.95,sin(vUv.y*23.0+vUv.x*19.0))*.75);diffuseColor.rgb=mix(diffuseColor.rgb,mizTint,mizPatch*.88);\n#include <emissivemap_fragment>`);
+    masks.virginianaChevron='1.0-smoothstep(.020,.060,abs(vUv.y-(.43+fold*.23)))';
+    masks.daisyRayBase='1.0-smoothstep(.18+.04*sin(vUv.x*24.0),.51,vUv.y)';
+    masks.daisyRayTip='smoothstep(.78+.055*sin(vUv.x*25.0),.91,vUv.y)';
+    masks.sunflowerRayBase='1.0-smoothstep(.46+.065*sin(vUv.x*18.0),.67,vUv.y)';
+    masks.sunnyFosterGold='smoothstep(.49+.12*sin(vUv.x*17.0+vUv.y*22.0),.78,vUv.y)';
+    masks.daphneSanko='1.0-smoothstep(.16+.12*sin(vUv.y*18.0+vUv.x*4.0),.55+.15*sin(vUv.y*25.0-vUv.x*6.0),fold)';
+    masks.daphneGoldMargin='max(smoothstep(.53+.10*sin(vUv.y*23.0),.76,fold),smoothstep(.87,.98,vUv.y))';
+    masks.dogwoodCreamMargin='smoothstep(.70+.065*sin(vUv.y*25.0+vUv.x*7.0),.87,fold)';
+    masks.honeysuckleWhiteMargin='smoothstep(.40+.095*sin(vUv.y*23.0+vUv.x*8.0),.64,fold)';
+    masks.honeysuckleFineMargin='smoothstep(.76+.04*sin(vUv.y*30.0+vUv.x*9.0),.91,fold)';
+    masks.sisyrinchiumDarkEye='1.0-smoothstep(.24+.052*cos(vUv.x*15.0),.48,vUv.y)';
+    masks.sisyrinchiumBlueVeins='pow(max(0.0,cos(atan(vUv.x-.5,vUv.y+.12)*24.0)),23.0)*smoothstep(.10,.26,vUv.y)*(1.0-smoothstep(.79,.99,vUv.y))';
+    masks.hydrangeaPicotee='max(smoothstep(.80,.99,fold),smoothstep(.91,.995,vUv.y))';
+    masks.hydrangeaAurora='smoothstep(.12,.91,vUv.y+.18*(vUv.x-.5))';
+    masks.elderPetalRim='max(smoothstep(.53,.75,fold),smoothstep(.83,.98,vUv.y))';
+    masks.campionBlotch='(1.0-smoothstep(.72,1.0,length(vec2((vUv.x-.5)*2.65,(vUv.y-.43)*3.70))))';
+    masks.corncockleDots='pow(max(0.0,sin(vUv.x*87.0+sin(vUv.y*11.0)*.66)*sin(vUv.y*88.0)),7.0)*(1.0-smoothstep(.47,.78,vUv.y))';
+    masks.yuccaBroadMargin='smoothstep(.42,.61,fold)';
+    masks.ashizuriSilverEdge='smoothstep(.84,.995,fold)';
     masks.mottle='smoothstep(0.23,0.69,sin(vUv.x*11.0+sin(vUv.y*9.0))*cos(vUv.y*13.0+sin(vUv.x*10.0)))';
     masks.canaryVeins='1.0-smoothstep(0.018,0.041,min(abs(vUv.x-0.5),abs(abs(vUv.x-0.5)-0.14)))';
     masks.mosaic='smoothstep(-0.12,0.23,sin(vUv.x*14.0+sin(vUv.y*9.0)*1.7)*cos(vUv.y*12.0+sin(vUv.x*7.0)*1.4)+0.15*sin(vUv.y*49.0+vUv.x*31.0))';
@@ -5335,6 +5769,8 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
       const type=kind.split('-')[2];let paint='';
       if(type==='arctic'){
        paint=`float ajugaCenter=vUv.x-.5-.045*sin(vUv.y*17.0);float ajugaPaleWidth=.33+.084*sin(vUv.y*20.0+sin(vUv.y*51.0));float ajugaCream=1.0-smoothstep(ajugaPaleWidth-.02,ajugaPaleWidth+.026,abs(ajugaCenter));float ajugaSilver=(1.0-smoothstep(.04,.17,abs(ajugaCenter)))*(.54+.33*sin(vUv.y*27.0));diffuseColor.rgb=mix(diffuseColor.rgb,mix(${tint},diffuseColor.rgb,ajugaSilver*.55),ajugaCream);`;
+      }else if(type==='greyLady'){
+       paint=`float ajugaSilver=smoothstep(.21,.65,sin(vUv.x*21.0+1.2*sin(vUv.y*17.0))*cos(vUv.y*29.0)+.21*sin(vUv.x*53.0-vUv.y*61.0));diffuseColor.rgb=mix(diffuseColor.rgb,${tint},ajugaSilver*.82);`;
       }else if(['burgundy','vanilla','golden'].includes(type)){
        paint=`float ajuEdge=.24+.065*sin(vUv.y*21.0+sin(vUv.y*47.0));float ajuMargin=smoothstep(ajuEdge-.025,ajuEdge+.035,abs(vUv.x-.5));float ajuPatch=smoothstep(.74,.90,sin(vUv.x*23.0+sin(vUv.y*17.0))*cos(vUv.y*31.0));diffuseColor.rgb=mix(diffuseColor.rgb,${tint},max(ajuMargin,ajuPatch*.8));`;
       }
@@ -5383,6 +5819,18 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
     }
     if(kind==='petal-pulmonaria')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','diffuseColor.rgb*=mix(.34,1.0,smoothstep(.30,.88,vUv.y));\n#include <emissivemap_fragment>');
     if(kind.endsWith('-pulmonaria-hairy'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>','float fuzz=pow(max(0.0,sin(vUv.x*251.0+vUv.y*97.0)),24.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.49,.54,.41),fuzz*.4);\n#include <emissivemap_fragment>');
+    if(kind.startsWith('petal-winter-viola-')){
+     const [face,edge]=kind.split('-').slice(-2);
+     const tint=value=>{const c=new THREE.Color('#'+value);return 'vec3('+[c.r,c.g,c.b].map(v=>v.toFixed(4)).join(',')+')';};
+     const shadeFace=face==='none'?'':`float violaFace=(1.0-smoothstep(.22,.56,vUv.y+abs(vUv.x-.5)*.35));diffuseColor.rgb=mix(diffuseColor.rgb,${tint(face)},violaFace*.93);`;
+     const shadeEdge=edge==='none'?'':`float violaEdge=smoothstep(.56,.84,vUv.y+.11*abs(vUv.x-.5));diffuseColor.rgb=mix(diffuseColor.rgb,${tint(edge)},violaEdge*.93);`;
+     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      ${shadeFace}
+      ${shadeEdge}
+      float violaVein=pow(max(0.0,cos((vUv.x-.5)*50.0/(.18+vUv.y))),22.0)*(1.0-smoothstep(.27,.64,vUv.y));
+      diffuseColor.rgb*=.98-.27*violaVein;
+      #include <emissivemap_fragment>`);
+    }
     if(kind.startsWith('petal-perennial-violet-')){
       const type=kind.split('-')[3],rebecca=kind.includes('-rebecca-'),upper=kind.endsWith('-upper'),guide=!upper&&!['haloLilac','haloGold','etain'].includes(type),elatior=kind.includes('-elatior-'),columbine=kind.includes('-columbine-'),white=kind.includes('-albaMinor-');
       shader.fragmentShader=shader.fragmentShader.replace('midrib*0.23+veins*0.055','veins*0.018').replace('mix(0.77,1.08,fold)*mix(0.85,1.05,vUv.y)','mix(0.94,1.02,fold)*mix(0.94,1.03,vUv.y)');
@@ -5663,6 +6111,19 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
      if(kind.startsWith('leaf-tubular-rehmannia'))code+='float thHair=fract(sin(dot(floor(vUv*vec2(173.0,227.0)),vec2(127.1,311.7)))*43758.5453);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.66,.73,.52),step(.91,thHair)*.15);';
      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',code+'\n#include <emissivemap_fragment>');
     }
+    if(kind.startsWith('petal-foxglove-')){
+     const [,,type,throatHex,markHex]=kind.split('-');
+     const tone=hex=>'vec3('+new THREE.Color('#'+hex).toArray().map(n=>n.toFixed(5)).join(',')+')';
+     const lower='pow(.5+.5*cos(vUv.x*6.283185),2.0)';
+     let code='float foxLower='+lower+';float foxThroat=smoothstep(.26,.66,vUv.y)*(1.0-smoothstep(.91,1.0,vUv.y));';
+     if(type.startsWith('digiplexis')){
+      code+='diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(throatHex)+',foxThroat*(.43+.42*foxLower));diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(markHex)+',smoothstep(.84,.97,vUv.y)*.88);';
+      if(type==='digiplexisPink')code+='float foxDot=1.0-smoothstep(.07,.22,length(fract(vUv*vec2(28.0,16.0))-.5));diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(markHex)+',foxDot*foxThroat*foxLower*.55);';
+     }
+     else if(type==='woollyFoxglove')code+='float foxVein=pow(.5+.5*cos(vUv.x*106.8+sin(vUv.y*25.0)),17.0);diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(markHex)+',foxVein*foxThroat*.75);diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(throatHex)+',smoothstep(.71,.92,vUv.y)*foxLower*.98);';
+     else code+='float foxSpot=1.0-smoothstep(.15,.30,length(fract(vec2(vUv.x*21.0,vUv.y*11.0)+vec2(floor(vUv.y*11.0)*.31,0.0))-.5));if(!gl_FrontFacing){diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(throatHex)+',foxThroat*foxLower*.92);diffuseColor.rgb=mix(diffuseColor.rgb,'+tone(markHex)+',foxSpot*foxThroat*foxLower*.94);}';
+     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',code+'\n#include <emissivemap_fragment>');
+    }
     if(kind.startsWith('petal-tubular-')){
      const reh=kind==='petal-tubular-rehmannia',phy=kind==='petal-tubular-phygelius',ley=kind==='petal-tubular-leycesteria';
      let code='';
@@ -5678,11 +6139,33 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
     if(kind.startsWith('leaf-seasonal-')){
      let paint='';
      if(kind.endsWith('angelIvy'))paint='float ivyEdge=smoothstep(.64,.70,vUv.y+.075*sin(vUv.x*47.0)+.035*sin(vUv.x*131.0));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.88,.88,.77),ivyEdge);';
+     else if(kind.endsWith('glacierIvy'))paint='float iceBorder=smoothstep(.83,.93,vUv.y+.08*sin(vUv.x*76.0));float iceMottle=smoothstep(.26,.62,sin(vUv.x*75.0+vUv.y*17.0)*cos(vUv.y*41.0+vUv.x*13.0));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.45,.54,.43),iceMottle*.72);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.89,.88,.75),iceBorder);';
+     else if(kind.endsWith('fingerIvy'))paint='float fingerVein=pow(max(0.0,cos(vUv.x*31.4159)),26.0)*vUv.y;diffuseColor.rgb*=.94+fingerVein*.20;';
      else if(kind.endsWith('variegatedAkebia'))paint='float akSpeck=fract(sin(dot(floor(vUv*vec2(83.0,127.0)),vec2(127.1,311.7)))*43758.5453);float akMottle=.50+.22*sin(vUv.x*21.0+sin(vUv.y*37.0))+.18*sin(vUv.y*73.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.83,.85,.66),smoothstep(.22,.48,akSpeck+akMottle*.50));';
      else if(kind.endsWith('henryana'))paint='float henMid=1.0-smoothstep(.01,.028,abs(vUv.x-.5));float henVein=pow(max(0.0,cos((vUv.y-abs(vUv.x-.5)*.85)*35.0)),28.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.64,.72,.53),max(henMid,henVein)*.72);';
      else if(kind.endsWith('goldenHop')||kind.endsWith('purpleGrape'))paint='float climbVein=pow(max(0.0,cos(vUv.x*31.4159)),34.0)*vUv.y;diffuseColor.rgb*=.96+climbVein*.15;';
      else paint='float telMid=1.0-smoothstep(.01,.026,abs(vUv.x-.5));float telSide=1.0-smoothstep(.012,.028,abs(abs(vUv.x-.5)-.28*sin(vUv.y*3.14159)));diffuseColor.rgb*=.96+max(telMid,telSide)*.17;';
      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',paint+'\n#include <emissivemap_fragment>');
+    }
+    if(kind.startsWith('leaf-bedding-pelargonium-')){
+     const tint=kind.endsWith('variegated')?'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.73,.73,.48),smoothstep(.70+.07*sin(vUv.y*33.0),.94,pgBand));':kind.endsWith('bullseye')?'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.077,.054),1.0-smoothstep(.70,.85,pgBand));':'';
+     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      vec2 pgCenter=vec2((vUv.x-.5)*2.05,(vUv.y-.438)*1.82);
+      float pgBand=length(pgCenter);
+      float pgVein=pow(max(0.0,cos(atan(pgCenter.x,pgCenter.y)*7.0)),32.0)*pgBand;
+      ${tint}
+      diffuseColor.rgb*=.96+.16*pgVein;
+      #include <emissivemap_fragment>`);
+    }
+    if(kind.startsWith('leaf-fatsia-spots-')){
+     const threshold=kind.endsWith('spring')?'.74':'.89';
+     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      vec2 fCell=vec2(vUv.x*(44.0+vUv.y*132.0),vUv.y*94.0);
+      float fRandom=fract(sin(dot(floor(fCell),vec2(127.1,311.7)))*43758.5453);
+      float fMottle=step(${threshold},fRandom)*(1.0-smoothstep(.15,.49,length(fract(fCell)-.5)));
+      float fVein=pow(max(0.0,cos(vUv.x*56.5487)),38.0)*vUv.y;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.87,.86,.73),max(fMottle*.92,fVein*.20));
+      #include <emissivemap_fragment>`);
     }
     if(kind.startsWith('leaf-betony-')||kind==='calyx-betony-wool'){
      let paint='float betonyMid=1.0-smoothstep(.008,.025,abs(vUv.x-.5));float betonyVein=pow(max(0.0,cos((vUv.y-abs(vUv.x-.5)*.63)*51.0)),14.0);diffuseColor.rgb*=.95+betonyMid*.12-betonyVein*.045;';
@@ -5901,6 +6384,12 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
      shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',paint+'\n#include <emissivemap_fragment>');
     }
     if(kind.startsWith('leaf-vitex'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`float v=pow(max(0.0,cos((vUv.y-abs(vUv.x-.5)*.50)*49.0)),28.0);diffuseColor.rgb*=.97+v*.06;if(!gl_FrontFacing){float hair=pow(max(0.0,sin(vUv.x*487.0+vUv.y*39.0)*cos(vUv.y*733.0)),8.0);diffuseColor.rgb+=vec3(.055,.053,.045)*hair;}\n#include <emissivemap_fragment>`);
+    if(kind.startsWith('leaf-euonymus-whiteSpire'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      float edge=smoothstep(.14+.046*sin(vUv.y*35.0)+.020*sin(vUv.y*94.0),.28,abs(vUv.x-.5));
+      float tip=smoothstep(.66,.95,vUv.y);
+      vec3 rim=mix(vec3(.91,.89,.77),vec3(.82,.51,.62),${kind.includes('-pink-')?'tip*.67':'0.0'});
+      diffuseColor.rgb=mix(diffuseColor.rgb,rim,max(edge,tip*.84)*.98);
+      #include <emissivemap_fragment>`);
     if(kind.startsWith('leaf-euonymus-dandel'))shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
       float edge=smoothstep(${kind.includes('-white-')?'.08':'.13'}+.050*sin(vUv.y*39.0)+.027*sin(vUv.y*117.0),.33,abs(vUv.x-.5));
       diffuseColor.rgb=mix(diffuseColor.rgb,${kind.includes('-pink-')?'vec3(.78,.48,.57)':kind.includes('-white-')?'vec3(.91,.91,.79)':'vec3(.81,.79,.63)'},edge*.98);
@@ -5913,6 +6402,11 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
       #include <emissivemap_fragment>`);
     if(kind==='petal-nandina-twilight')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`if(gl_FrontFacing)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.708,.571,.171),.75);
 #include <emissivemap_fragment>`);
+    if(kind==='petal-hibiscus-satin')shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      float satinVeins=pow(max(0.0,cos(vUv.x*81.0+sin(vUv.y*12.0))),16.0);
+      float satinEye=1.0-smoothstep(.16+satinVeins*.042,.34+satinVeins*.051,vUv.y);
+      diffuseColor.rgb=mix(diffuseColor.rgb*(.94+.07*satinVeins),vec3(.28,.046,.10),satinEye*.97);
+      #include <emissivemap_fragment>`);
     if(kind.startsWith('petal-hardy-hibiscus-')){
       const pw=kind.endsWith('strawberry'),flare=kind.endsWith('flare');
       shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
@@ -6023,6 +6517,13 @@ float grooves=pow(max(0.0,cos(vUv.x*31.4159)),16.0);diffuseColor.rgb*=.92+.08*gr
       diffuseColor.rgb*=0.84+0.16*ridges;
     `);
     if(kind==='wood-cushion-silver')shader.fragmentShader=shader.fragmentShader.replace('0.84+0.16*ridges','0.99+0.01*ridges');
+    if(kind.startsWith('wood-stewartia-')){
+     const tint=kind.endsWith('monadelpha')?'vec3(.42,.22,.14)':'vec3(.59,.48,.34)';
+     shader.fragmentShader=shader.fragmentShader.replace('#include <emissivemap_fragment>',`
+      float stewartiaPatch=smoothstep(.11,.56,sin(vUv.x*25.13+sin(vUv.y*9.0))*cos(vUv.y*19.0+vUv.x*6.28));
+      diffuseColor.rgb=mix(diffuseColor.rgb,${tint},.58*stewartiaPatch);
+      #include <emissivemap_fragment>`);
+    }
     if(kind.startsWith('wood-silver-drop-')||kind==='wood-smooth'||kind==='wood-smoke'||kind==='wood-viburnum-smooth')shader.fragmentShader=shader.fragmentShader.replace('0.84+0.16*ridges','0.96+0.04*ridges');
     if(kind==='wood-smoke-shoot')shader.fragmentShader=shader.fragmentShader.replace('0.84+0.16*ridges','0.96-0.10*pow(max(0.0,sin(vUv.y*131.0+sin(vUv.x*21.0))),24.0)');
     if(kind==='wood-lichen')shader.fragmentShader=shader.fragmentShader.replace('diffuseColor.rgb*=0.84+0.16*ridges;',`float lichenMask=sin(vUv.x*21.0+sin(vUv.y*53.0))*sin(vUv.y*37.0+cos(vUv.x*17.0));
@@ -7105,9 +7606,10 @@ export function plantModel(p,view,detail=1,s=stateAt(p,view)){
     for(const y of [0,h])for(let i=0;i<segments;i++){const a=i*Math.PI*2/segments,z=(i+1)*Math.PI*2/segments;points.push(new THREE.Vector3(Math.cos(a)*radius,y,Math.sin(a)*radius),new THREE.Vector3(Math.cos(z)*radius,y,Math.sin(z)*radius));}
     for(let i=0;i<4;i++){const a=i*Math.PI/2,x=Math.cos(a)*radius,z=Math.sin(a)*radius;points.push(new THREE.Vector3(x,0,z),new THREE.Vector3(x,h,z));}
     const frame=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(points),new THREE.LineBasicMaterial({color:'#215a62'}));frame.userData.component='dimension-frame';g.add(frame);g.userData.unmodeled=true;
-  }else if(info.appearance?.architecture==='treeDahlia'){g.userData.architecture='treeDahlia';drawDetailedHerb(b,{info,s,p,detail,rand,month:view.month},{bud,cone,shade:palette});
-  }else if(['misebayaCultivarReferences','hylotelephiumBorderReferences','sedumSeedReferences','sedumLowMatReferences','hylotelephiumCultivarReferences','sempervivumRosetteReferences','sedumGroundcoverReferences','delospermaLidoReferences','clematisCompactReferences','clematisFloridaReferences','clematisAtrageneReferences','clematisMontanaReferences','clematisViticellaReferences','clematisUrnReferences','clematisTulipReferences','clematisHerbaceousReferences','clematisWinterBellReferences','clematisEvergreenReferences','clematisRetailReferences','winterbellsReferences','vesicariusReferences','hybridHelleboreDoubleReferences','goldHelleboreReferences','wildHelleboreReferences','glandorfensisReferences','frostkissReferences','ballardiaeReferences','ericsmithiiReferences','nigercorsReferences','lemonnieraeReferences','thibetanusReferences','foetidusReferences','sterniiReferences','argutifoliusReferences','lividusReferences','nigerCultivarReferences','rugosaSourceReferences','bergamoAnnualReference','ogisMonardaColourReferences','retailMonardaReferences','ruelliaTropicstarReference','woodlandPhloxReferences','mallowReferences','retailPeachBellReferences','fineAmsoniaReferences','stormcloudReferences','amsoniaEllipticaReferences','tulbaghiaReferences','delavayiReferences','chrysanthemumReferences','annLeysReferences','gardenAsterReferences','showmakersAsterReferences','callistephusReferences','gaillardiaSourceReferences','achilleaReferences','autumnJoyReferences','milleniumAlliumReferences','limelightHydrangeaReferences','magnusEchinaceaReferences','smallVariegatedAlternantheraReferences','texturedAlternantheraReferences','alternantheraCultivarReferences','aromaticArtemisiaReferences','artemisiaFoliageReferences','mukdeniaReferences','dwarfAlchemillaReferences','heucheraCultivarReferences','rodgersiaCultivarReferences','peltateHerbReferences','rheumReferences','hostaCultivarReferences','crestedEaredFernReferences','paintedFernReferences','athyriumFormReferences','fernFrondReferences','coronillaReferences','koeleriaReferences','lagurusReferences','reedFoliageReferences','canaryReferences','sorghastrumReferences','boutelouaReferences','sandLovegrassReference','sesleriaReference','imperataRedReference','cortaderiaReferences','moliniaReferences','deschampsiaReferences','miscanthusReferences','elymusReferences','schizachyriumReferences','andropogonReferences','chasmanthiumReferences','luzulaSelectReference','redVeinDockReference','hordeumReference','planumReferences','whitetopReferences','goldenBambooReferences','tussockReferences','acorusReferences','milletMelicaReferences','brizaReferences','pennisetumReferences','fescueReferences','blueFescue','otherCarexReferences','blueCarexReferences','fineCarexReferences','oshimensisReferences','ophiopogonReferences','liriopeReferences','hakonechloaReferences','stipoidReferences','calamagrostisReferences','panicumReferences','tallEupatorieae','muhlenbergiaPanicles','eupatorieaeReferences','aegopodiumReferences','ligulariaReferences','oxypetalumReferences','patriniaReferences','heleniumReferences','heliopsisReferences','echinopsReferences','oreganoBractReferences','swanAnemoneReferences','autumnAnemoneReferences','anemoneCultivarReferences','echinaceaReferences','hollyhockReferences','veronicastrumReferences','veronicaMatReferences','veronicaReferences','baptisiaReferences','tanacetumReferences','arctotisReferences','rudyUmbels','bronzeEucomis','paraneeWaterlily','somekawaIris','evergreenHorsetail','nonRepensTrifolium','bronzeArmeria','asclepiasReferences','parrotBranchTulips','pinkRainLily','doubleTulipReferences','minorTulipReferences','slenderTulipReferences','singleTulipReferences','cannaReferences','gardenAnemoneReferences','alliumReferences','daylilyReferences','iridReferenceSpikes','irisReferenceForms','retailLilyReferences','freesiaReferences','miniIrisReferences','hyacinthReferences','narcissusCupReferences','nativeLilyReferences','martagonReferences','narcissusReferences','borderTulipCrowns','retailTulipCrowns','camassiaRacemes','autumnCyclamenCrowns','coumCrowns','adenophoraArches','gardenBellShoots','lanternBellCrowns','noddingBellRacemes','alpineBellMats','milkBellPanicles','clusterBellShoots','harebellThreads','peachBellRacemes','tapienRunners','woodlandPhloxStolons','wildGerberaCrowns','gardenGerberaCrowns','bengalCrowns','brunneraCultivarSprays','wildPrimroseCrowns','belarinaCrowns','irishPrimulaCrowns','atropScabiosaCymes','dwarfScabiosaCrowns','famaScabiosaCymes','queenMoonScabiosa','frilledScabiosaCymes','knautiaMeadowCymes','cephalariaTallCymes','succisellaPearlCymes','knautiaCultivarCymes','drumstickPaperyHeads','teaselSpinyShoots','angelicPinkShrub','tangoCoreopsisShoots','canaryGazaniaBranches','prettyBidensMounds','satinChameleonShoots','wineCoreopsisShoots','starMoonCoreopsisShoots','borderCoreopsisShoots','jewelCoreopsisShoots','goldenSphereCrowns','fineBrachyShoots','frescoCandyMounds','brascoMounds','rurimurasakiSprays','crystalPurpleMounds','frostyIglooMounds','electraQuills','littleEmpressCorymbs','carrotCakeCrowns','giantDaisyShoots','amberboaHeads','jacobaeaShrubs','berlandieraCymes','berkheyaWingedShoots','hieraciumHairyShoots','raouliaMats','cottonThistleWings','jurineaNoddingHeads','cotulaCushions','artichokeCrowns','leptinellaMats','craspediaGlobes','syneilesisUmbrellas','koreanAsterShoots','marshalliaHeads','belliumRunners','miyakowasureCrowns','compositusRosettes','karvinskianusTrails','erigeronHeads','linumCymes','chalcedonicaHeads','roseCampion','redValerian','orlayaUmbels','sanguisorbaSpikes','aruncusPlumes','dropwortRosettes','ulmariaSprays','filipendulaSprays','gilleniaSprays','fireflyCymes','snowtipMat','actaeaRacemes','astrantiaUmbels','cerintheCymes','unifloraMats','maitaiCrowns','richardsoniiTrails','phuopsisHeads','alchemillaCymes','doubleRaggedRobin','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','physostegiaRows','subsessilisWhorls','uprightFaassenii','limeCatmintMound','nervosaHeads','tallNepetaSpires','simpleCatmintBranches','pinkCatmintBranches','giantCatmintShoots','pajamasCymes','catmintMounds','rupestrisBranches','hybridHyssopSpikes','rugosaHyssopSpikes','roseSageBracts','broadSagePanicles','rockinRacemes','guaraniticaShoots','rustySageCalyces','discolorBranches','clevelandWhorls','whiteSageShrub','claryPanicles','pineappleSageBranches','tallBlueSpires','pratensisRosettes','smallSageMounds','patensShoots','cherrySageBranches','officinalisMounds','leucanthaCanes','indigoSpires','perovskiaShoots','bronzeSnapdragons','silverSnapdragons','angelWings','dichondraMat','helichrysumFoliage','cushionBush','artemisiaCushion','cerastiumMat','shastaCultivars','bellisRosettes','oleariaSmoky','mahoniaCanes','vincaRunners','paniclePhlox','annualPhloxReferences','lavenderMounds','chocolateCosmos','silverDropJuvenile','autumnAnemone','oxfordMat','melinisTussock','nemorosaWhorls','linariaRacemes','lamiumRunners','softSucculents','haworthiaCrowns','ribbedSucculents','caudexPlants','agaveRosettes','stoneSucculents','necklacePlants','fleshyGardenPlants','mixedGardenPlants','lateGardenHerbs','uncommonGardenTree','marginGardenPlants','submergedShoots','forestPlants','namedGardenTree','poppyShoots','rosetteSpires','tubularHerbShoots','leycesteriaCanes','smallPeaHerbs','rhodiolaCrown','seasonalClimbers','betonyGermander','texturedMints','buddleja','fragrantVines','aromaticShrubs','illiciumCeanothus','blueShrubs','privetOleander','vitexBranches','berryShrub','peonyShoots','woodyPea','broadMaple','blueSpruce','rosaceousBranches','southernShrubs','capeProteaceae','banksiaBranches','rivinaRacemes','leadwortBranches','pittosporumBranches','hypericumShoots','ruscusCladodes','hardyHibiscusCanes','pomeShrubSprays','ardisiaShoots','callicarpaArches','gardeniaBranches','sarcandraCanes','nandinaCanes','euonymusBranches','osmanthusAxils','magnoliaBranches','camelliaBranches','oliveBranches','russianOliveBranches','syringaPanicles','loropetalumShoots','fothergillaBranches','deutziaSprays','viburnumBranches','abeliaCanes','calaminthaCymes','lysimachiaShoots','delphiniumSpires','saxifrageRosettes','bergeniaRhizomes','agapanthusFans','tiarellaCrowns','heucheraCrowns','heucherellaCrowns','iberisCorymbs','astilbePlumes','aquilegiaCymes','dianthusCymes','verbenaBranches','scabiousHabit','asteraceaeHabit','daisyBranches','myrtaceousTree','smokeTree','coniferSprays','persicariaShoots','pelargoniumErodium','cranesbill','pulmonariaCrowns','perennialVioletShoots','gardenRoseCanes','saltbush','gardeniaShrub','limeFelt','pityrodia','dustyMiller','wireVine','hatsuyuki','blueberryCanes','rhododendronTruss','fineAzalea','terminalPieris','kalmiaCluster','tieredEnkianthus','archingLeucothoe','hydrangeaVine','porcelainVine','silverBush','berzelia','wireShrub','mirrorShrub','myrtleShrub','eremophila','mintBush','blueButterfly','bridalVeil','roseGlory','blueEyeShrub'].includes(info.appearance?.architecture)){g.userData.architecture=info.appearance.architecture;drawDetailedHerb(b,{info,s,p,detail,rand,month:view.month},{bud,cone,shade:palette});
+  }else if(['treeDahlia','yuccaRosettes','centaureaHeads','grevilleaClusters','rudbeckiaHeads','kniphofiaTorches','gardenNightshades','daphneCymes','heathBells','fatsiaUmbels','sunspot','winterViola','beddingPelargonium','stockRacemes','gardenDaisyHeads','borderDaisyHeads','prairieLegumes','bulbSetExamples','archingSwordLeaves','glaucousLeafShrubs','silverHeather','seasonalPetalBranches','openFlowerClusters','perennialFloweringStems','codonopsisBells','variegatedGroundcovers','spiderwortCymes','rexEscargot','canterburyBells','borageCymes','amsoniaBlueIce','dwarfCoralTree','branchedAsterHeads','liatrisSpikes','threadleafArtemisia','compositeSprays','cirsiumHeads'].includes(info.appearance?.architecture)){g.userData.architecture=info.appearance.architecture;drawDetailedHerb(b,{info,s,p,detail,rand,month:view.month},{bud,cone,shade:palette});
+  }else if(['misebayaCultivarReferences','hylotelephiumBorderReferences','sedumSeedReferences','sedumLowMatReferences','hylotelephiumCultivarReferences','sempervivumRosetteReferences','sedumGroundcoverReferences','delospermaLidoReferences','clematisCompactReferences','clematisFloridaReferences','clematisAtrageneReferences','clematisMontanaReferences','clematisViticellaReferences','clematisUrnReferences','clematisTulipReferences','clematisHerbaceousReferences','clematisWinterBellReferences','clematisEvergreenReferences','clematisRetailReferences','winterbellsReferences','vesicariusReferences','hybridHelleboreDoubleReferences','goldHelleboreReferences','wildHelleboreReferences','glandorfensisReferences','frostkissReferences','ballardiaeReferences','ericsmithiiReferences','nigercorsReferences','lemonnieraeReferences','thibetanusReferences','foetidusReferences','sterniiReferences','argutifoliusReferences','lividusReferences','nigerCultivarReferences','rugosaSourceReferences','bergamoAnnualReference','ogisMonardaColourReferences','retailMonardaReferences','ruelliaTropicstarReference','woodlandPhloxReferences','mallowReferences','retailPeachBellReferences','fineAmsoniaReferences','stormcloudReferences','amsoniaEllipticaReferences','tulbaghiaReferences','delavayiReferences','chrysanthemumReferences','annLeysReferences','gardenAsterReferences','showmakersAsterReferences','callistephusReferences','gaillardiaSourceReferences','achilleaReferences','autumnJoyReferences','milleniumAlliumReferences','limelightHydrangeaReferences','magnusEchinaceaReferences','smallVariegatedAlternantheraReferences','texturedAlternantheraReferences','alternantheraCultivarReferences','aromaticArtemisiaReferences','artemisiaFoliageReferences','mukdeniaReferences','dwarfAlchemillaReferences','heucheraCultivarReferences','rodgersiaCultivarReferences','peltateHerbReferences','rheumReferences','hostaCultivarReferences','crestedEaredFernReferences','paintedFernReferences','athyriumFormReferences','fernFrondReferences','coronillaReferences','koeleriaReferences','lagurusReferences','reedFoliageReferences','canaryReferences','sorghastrumReferences','boutelouaReferences','sandLovegrassReference','sesleriaReference','imperataRedReference','cortaderiaReferences','moliniaReferences','deschampsiaReferences','miscanthusReferences','elymusReferences','schizachyriumReferences','andropogonReferences','chasmanthiumReferences','luzulaSelectReference','redVeinDockReference','hordeumReference','planumReferences','whitetopReferences','goldenBambooReferences','tussockReferences','acorusReferences','milletMelicaReferences','brizaReferences','pennisetumReferences','fescueReferences','blueFescue','otherCarexReferences','blueCarexReferences','fineCarexReferences','oshimensisReferences','ophiopogonReferences','liriopeReferences','hakonechloaReferences','stipoidReferences','calamagrostisReferences','panicumReferences','tallEupatorieae','muhlenbergiaPanicles','eupatorieaeReferences','aegopodiumReferences','ligulariaReferences','oxypetalumReferences','patriniaReferences','heleniumReferences','heliopsisReferences','echinopsReferences','oreganoBractReferences','swanAnemoneReferences','autumnAnemoneReferences','anemoneCultivarReferences','echinaceaReferences','hollyhockReferences','veronicastrumReferences','veronicaMatReferences','veronicaReferences','baptisiaReferences','tanacetumReferences','arctotisReferences','rudyUmbels','bronzeEucomis','paraneeWaterlily','somekawaIris','evergreenHorsetail','nonRepensTrifolium','bronzeArmeria','asclepiasReferences','parrotBranchTulips','pinkRainLily','doubleTulipReferences','minorTulipReferences','slenderTulipReferences','singleTulipReferences','cannaReferences','gardenAnemoneReferences','alliumReferences','daylilyReferences','iridReferenceSpikes','irisReferenceForms','retailLilyReferences','freesiaReferences','miniIrisReferences','hyacinthReferences','narcissusCupReferences','nativeLilyReferences','martagonReferences','narcissusReferences','borderTulipCrowns','retailTulipCrowns','camassiaRacemes','autumnCyclamenCrowns','coumCrowns','adenophoraArches','gardenBellShoots','lanternBellCrowns','noddingBellRacemes','alpineBellMats','milkBellPanicles','clusterBellShoots','harebellThreads','peachBellRacemes','tapienRunners','woodlandPhloxStolons','wildGerberaCrowns','gardenGerberaCrowns','bengalCrowns','brunneraCultivarSprays','wildPrimroseCrowns','belarinaCrowns','irishPrimulaCrowns','atropScabiosaCymes','dwarfScabiosaCrowns','famaScabiosaCymes','queenMoonScabiosa','frilledScabiosaCymes','knautiaMeadowCymes','cephalariaTallCymes','succisellaPearlCymes','knautiaCultivarCymes','drumstickPaperyHeads','teaselSpinyShoots','angelicPinkShrub','tangoCoreopsisShoots','canaryGazaniaBranches','prettyBidensMounds','satinChameleonShoots','wineCoreopsisShoots','starMoonCoreopsisShoots','borderCoreopsisShoots','jewelCoreopsisShoots','goldenSphereCrowns','fineBrachyShoots','frescoCandyMounds','brascoMounds','rurimurasakiSprays','crystalPurpleMounds','frostyIglooMounds','electraQuills','littleEmpressCorymbs','carrotCakeCrowns','giantDaisyShoots','amberboaHeads','jacobaeaShrubs','berlandieraCymes','berkheyaWingedShoots','hieraciumHairyShoots','raouliaMats','cottonThistleWings','jurineaNoddingHeads','cotulaCushions','artichokeCrowns','leptinellaMats','craspediaGlobes','syneilesisUmbrellas','koreanAsterShoots','marshalliaHeads','belliumRunners','miyakowasureCrowns','compositusRosettes','karvinskianusTrails','erigeronHeads','linumCymes','chalcedonicaHeads','roseCampion','redValerian','orlayaUmbels','sanguisorbaSpikes','aruncusPlumes','dropwortRosettes','ulmariaSprays','filipendulaSprays','gilleniaSprays','fireflyCymes','snowtipMat','actaeaRacemes','astrantiaUmbels','cerintheCymes','unifloraMats','maitaiCrowns','richardsoniiTrails','phuopsisHeads','alchemillaCymes','doubleRaggedRobin','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','physostegiaRows','subsessilisWhorls','uprightFaassenii','limeCatmintMound','nervosaHeads','tallNepetaSpires','simpleCatmintBranches','pinkCatmintBranches','giantCatmintShoots','pajamasCymes','catmintMounds','rupestrisBranches','hybridHyssopSpikes','rugosaHyssopSpikes','roseSageBracts','broadSagePanicles','rockinRacemes','guaraniticaShoots','rustySageCalyces','discolorBranches','clevelandWhorls','whiteSageShrub','claryPanicles','pineappleSageBranches','tallBlueSpires','pratensisRosettes','smallSageMounds','patensShoots','cherrySageBranches','officinalisMounds','leucanthaCanes','indigoSpires','perovskiaShoots','bronzeSnapdragons','silverSnapdragons','angelWings','dichondraMat','helichrysumFoliage','cushionBush','artemisiaCushion','cerastiumMat','shastaCultivars','bellisRosettes','oleariaSmoky','mahoniaCanes','vincaRunners','paniclePhlox','annualPhloxReferences','lavenderMounds','chocolateCosmos','silverDropJuvenile','autumnAnemone','oxfordMat','melinisTussock','nemorosaWhorls','linariaRacemes','lamiumRunners','softSucculents','haworthiaCrowns','ribbedSucculents','caudexPlants','agaveRosettes','stoneSucculents','necklacePlants','fleshyGardenPlants','mixedGardenPlants','lateGardenHerbs','uncommonGardenTree','marginGardenPlants','submergedShoots','forestPlants','namedGardenTree','poppyShoots','rosetteSpires','tubularHerbShoots','leycesteriaCanes','smallPeaHerbs','rhodiolaCrown','seasonalClimbers','betonyGermander','compactLipFlowers','texturedMints','buddleja','fragrantVines','aromaticShrubs','illiciumCeanothus','blueShrubs','privetOleander','vitexBranches','berryShrub','peonyShoots','woodyPea','broadMaple','blueSpruce','rosaceousBranches','southernShrubs','capeProteaceae','banksiaBranches','rivinaRacemes','leadwortBranches','pittosporumBranches','hypericumShoots','ruscusCladodes','hardyHibiscusCanes','pomeShrubSprays','ardisiaShoots','callicarpaArches','gardeniaBranches','sarcandraCanes','nandinaCanes','euonymusBranches','osmanthusAxils','magnoliaBranches','camelliaBranches','oliveBranches','russianOliveBranches','syringaPanicles','loropetalumShoots','fothergillaBranches','deutziaSprays','viburnumBranches','sweetspireRacemes','wintergreenMats','thornyBarberry','skimmiaPanicles','mockOrangeCanes','abeliaCanes','calaminthaCymes','lysimachiaShoots','delphiniumSpires','saxifrageRosettes','bergeniaRhizomes','agapanthusFans','tiarellaCrowns','heucheraCrowns','heucherellaCrowns','iberisCorymbs','astilbePlumes','aquilegiaCymes','dianthusCymes','verbenaBranches','scabiousHabit','asteraceaeHabit','daisyBranches','myrtaceousTree','smokeTree','coniferSprays','persicariaShoots','pelargoniumErodium','cranesbill','pulmonariaCrowns','perennialVioletShoots','gardenRoseCanes','saltbush','gardeniaShrub','limeFelt','pityrodia','dustyMiller','wireVine','hatsuyuki','blueberryCanes','rhododendronTruss','fineAzalea','terminalPieris','kalmiaCluster','tieredEnkianthus','archingLeucothoe','hydrangeaVine','porcelainVine','fleeceVine','parthenocissusVines','wisteriaVine','spotlightWireVine','silverBush','berzelia','wireShrub','mirrorShrub','myrtleShrub','eremophila','mintBush','blueButterfly','bridalVeil','roseGlory','blueEyeShrub'].includes(info.appearance?.architecture)){g.userData.architecture=info.appearance.architecture;drawDetailedHerb(b,{info,s,p,detail,rand,month:view.month},{bud,cone,shade:palette});
   }else if(profile&&form!=='maple'){g.userData.architecture=drawTree(b,{profile,info,p,s,detail},{bud,flower:petalFlower,detailedFlower,shade:palette});
+  }else if(['woodlandAroids','woodlandPerennials'].includes(info.appearance?.architecture)){g.userData.architecture=info.appearance.architecture;drawBotanical(b,{info,s,p,detail,rand},{bud,detailedFlower,shade:palette,foliageKind});
   }else if((form==='botanical'||['fivepetal','airy','spike','bell','globe'].includes(form))&&info.appearance?.leafShape){drawDetailedHerb(b,{info,s,p,detail,rand,month:view.month},{bud,cone,shade:palette});
   }else if(info.appearance?.architecture==='tessen'){drawDetailedHerb(b,{info,s,p,detail,rand,month:view.month},{bud,cone,shade:palette});
   }else if(EXTENDED_FORMS.has(form)){drawBotanical(b,{info,s,p,detail,rand},{bud,cone,flower:petalFlower,detailedFlower,shade:palette,foliageKind});
@@ -7190,7 +7692,7 @@ export function plantModel(p,view,detail=1,s=stateAt(p,view)){
     if(radius>0&&bounds.max.y>0){const horizontal=w/(2*radius);g.scale.set(horizontal,h/bounds.max.y,horizontal);}
     if(dormant)for(const mesh of [...g.children])if(['garden-0.3-maple','garden-0.3-petiole'].includes(mesh.material?.customProgramCacheKey())){g.remove(mesh);mesh.geometry.dispose();mesh.dispose();}
   }
-  if(info.appearance?.architecture!=='flamingoRunners'&&!['p-91d5d4c1fdcd','p-553aaea797a9','p-fbb7825413ec','p-00897f5fd75a','p-f32a65d4f1da','p-115ec5dc0069','p-2a8de6e63bc9','p-546a932dc379','p-2f845bda190a','p-cccad89b0097','p-294dab124a2a','p-891f594612ae','p-4211c50a21e0','p-c3c1aad2c953','p-b016e0a19811','p-81746a493156','p-b716f5384832','p-a8dafa56e5f8','p-c23d044f8453','p-02ccaeae76c2','p-9802ede000e2','p-f8b68a8f740f','p-b4a83f923387','p-ba247cf299e6','p-d5909b1c35c5','p-76c710fd7cde','p-8d877dd373db','p-a9c345dcea4e','p-b038c25453b8','p-790697efed42','p-74f20c38e156','p-097775090353','p-03b938c53e6f'].includes(p.kind)&&(!profile||form==='maple')&&!['clematisCompactReferences','clematisFloridaReferences','clematisAtrageneReferences','clematisMontanaReferences','clematisViticellaReferences','clematisUrnReferences','clematisTulipReferences','clematisHerbaceousReferences','clematisWinterBellReferences','clematisEvergreenReferences','clematisRetailReferences','winterbellsReferences','vesicariusReferences','hybridHelleboreDoubleReferences','goldHelleboreReferences','wildHelleboreReferences','glandorfensisReferences','frostkissReferences','ballardiaeReferences','ericsmithiiReferences','nigercorsReferences','lemonnieraeReferences','thibetanusReferences','foetidusReferences','sterniiReferences','argutifoliusReferences','lividusReferences','nigerCultivarReferences','rugosaSourceReferences','bergamoAnnualReference','ogisMonardaColourReferences','retailMonardaReferences','ruelliaTropicstarReference','woodlandPhloxReferences','mallowReferences','retailPeachBellReferences','fineAmsoniaReferences','stormcloudReferences','amsoniaEllipticaReferences','tulbaghiaReferences','delavayiReferences','chrysanthemumReferences','annLeysReferences','gardenAsterReferences','showmakersAsterReferences','callistephusReferences','gaillardiaSourceReferences','achilleaReferences','autumnJoyReferences','milleniumAlliumReferences','limelightHydrangeaReferences','magnusEchinaceaReferences','smallVariegatedAlternantheraReferences','texturedAlternantheraReferences','alternantheraCultivarReferences','hostaCultivarReferences','crestedEaredFernReferences','paintedFernReferences','athyriumFormReferences','fernFrondReferences','coronillaReferences','koeleriaReferences','lagurusReferences','reedFoliageReferences','canaryReferences','sorghastrumReferences','boutelouaReferences','sandLovegrassReference','sesleriaReference','imperataRedReference','cortaderiaReferences','moliniaReferences','deschampsiaReferences','miscanthusReferences','elymusReferences','schizachyriumReferences','andropogonReferences','chasmanthiumReferences','luzulaSelectReference','redVeinDockReference','hordeumReference','planumReferences','whitetopReferences','goldenBambooReferences','tussockReferences','acorusReferences','milletMelicaReferences','brizaReferences','pennisetumReferences','fescueReferences','blueFescue','otherCarexReferences','blueCarexReferences','fineCarexReferences','oshimensisReferences','ophiopogonReferences','liriopeReferences','hakonechloaReferences','stipoidReferences','calamagrostisReferences','panicumReferences','tallEupatorieae','muhlenbergiaPanicles','eupatorieaeReferences','aegopodiumReferences','ligulariaReferences','oxypetalumReferences','patriniaReferences','heleniumReferences','heliopsisReferences','echinopsReferences','oreganoBractReferences','swanAnemoneReferences','autumnAnemoneReferences','anemoneCultivarReferences','echinaceaReferences','hollyhockReferences','veronicastrumReferences','veronicaMatReferences','veronicaReferences','baptisiaReferences','tanacetumReferences','arctotisReferences','rudyUmbels','bronzeEucomis','paraneeWaterlily','somekawaIris','evergreenHorsetail','nonRepensTrifolium','bronzeArmeria','asclepiasReferences','parrotBranchTulips','pinkRainLily','doubleTulipReferences','minorTulipReferences','slenderTulipReferences','singleTulipReferences','cannaReferences','gardenAnemoneReferences','alliumReferences','daylilyReferences','iridReferenceSpikes','irisReferenceForms','retailLilyReferences','freesiaReferences','miniIrisReferences','hyacinthReferences','narcissusCupReferences','nativeLilyReferences','martagonReferences','narcissusReferences','borderTulipCrowns','retailTulipCrowns','camassiaRacemes','autumnCyclamenCrowns','coumCrowns','convallariaClusters','fritillariaShoots','spanishBluebellRacemes','englishBluebellArches','tecophilaeaClumps','yellowMignonette','whiteMignonette','acisAutumnScapes','snowdrop','grapeHyacinthSpikes','earlySquillRacemes','reflexedFawnLilies','adenophoraArches','gardenBellShoots','lanternBellCrowns','noddingBellRacemes','alpineBellMats','milkBellPanicles','clusterBellShoots','harebellThreads','peachBellRacemes','tapienRunners','woodlandPhloxStolons','wildGerberaCrowns','gardenGerberaCrowns','bengalCrowns','brunneraCultivarSprays','wildPrimroseCrowns','belarinaCrowns','irishPrimulaCrowns','atropScabiosaCymes','dwarfScabiosaCrowns','famaScabiosaCymes','queenMoonScabiosa','frilledScabiosaCymes','knautiaMeadowCymes','cephalariaTallCymes','succisellaPearlCymes','knautiaCultivarCymes','drumstickPaperyHeads','teaselSpinyShoots','angelicPinkShrub','tangoCoreopsisShoots','canaryGazaniaBranches','prettyBidensMounds','satinChameleonShoots','wineCoreopsisShoots','starMoonCoreopsisShoots','borderCoreopsisShoots','jewelCoreopsisShoots','goldenSphereCrowns','fineBrachyShoots','frescoCandyMounds','brascoMounds','rurimurasakiSprays','crystalPurpleMounds','frostyIglooMounds','electraQuills','littleEmpressCorymbs','carrotCakeCrowns','giantDaisyShoots','amberboaHeads','jacobaeaShrubs','berlandieraCymes','berkheyaWingedShoots','hieraciumHairyShoots','raouliaMats','cottonThistleWings','jurineaNoddingHeads','cotulaCushions','artichokeCrowns','leptinellaMats','craspediaGlobes','syneilesisUmbrellas','koreanAsterShoots','marshalliaHeads','belliumRunners','miyakowasureCrowns','compositusRosettes','karvinskianusTrails','erigeronHeads','linumCymes','chalcedonicaHeads','roseCampion','redValerian','orlayaUmbels','sanguisorbaSpikes','aruncusPlumes','dropwortRosettes','ulmariaSprays','filipendulaSprays','gilleniaSprays','fireflyCymes','snowtipMat','actaeaRacemes','astrantiaUmbels','cerintheCymes','unifloraMats','maitaiCrowns','richardsoniiTrails','phuopsisHeads','alchemillaCymes','doubleRaggedRobin','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','physostegiaRows','subsessilisWhorls','uprightFaassenii','limeCatmintMound','nervosaHeads','tallNepetaSpires','simpleCatmintBranches','pinkCatmintBranches','giantCatmintShoots','pajamasCymes','catmintMounds','rupestrisBranches','hybridHyssopSpikes','rugosaHyssopSpikes','roseSageBracts','broadSagePanicles','rockinRacemes','guaraniticaShoots','rustySageCalyces','discolorBranches','clevelandWhorls','whiteSageShrub','claryPanicles','pineappleSageBranches','tallBlueSpires','pratensisRosettes','smallSageMounds','patensShoots','cherrySageBranches','officinalisMounds','leucanthaCanes','indigoSpires','perovskiaShoots','bronzeSnapdragons','silverSnapdragons','angelWings','dichondraMat','helichrysumFoliage','cushionBush','artemisiaCushion','cerastiumMat','shastaCultivars','bellisRosettes','vincaRunners','paniclePhlox','annualPhloxReferences','lavenderMounds','chocolateCosmos','silverDropJuvenile','autumnAnemone','oxfordMat','melinisTussock','nemorosaWhorls','linariaRacemes','lamiumRunners','tiarellaCrowns','heucheraCrowns','ajugaMats','gardenPrimula','tapienMat','softSucculents','haworthiaCrowns','ribbedSucculents','caudexPlants','agaveRosettes','stoneSucculents','necklacePlants','fleshyGardenPlants','mixedGardenPlants','lateGardenHerbs','uncommonGardenTree','marginGardenPlants','submergedShoots','forestPlants','namedGardenTree','poppyShoots','rosetteSpires','tubularHerbShoots','leycesteriaCanes','smallPeaHerbs','rhodiolaCrown','seasonalClimbers','betonyGermander','texturedMints','buddleja','fragrantVines','aromaticShrubs','illiciumCeanothus','blueShrubs','privetOleander','vitexBranches','berryShrub','peonyShoots','woodyPea','broadMaple','blueSpruce','rosaceousBranches','southernShrubs','capeProteaceae','banksiaBranches','rivinaRacemes','leadwortBranches','pittosporumBranches','hypericumShoots','ruscusCladodes','hardyHibiscusCanes','pomeShrubSprays','ardisiaShoots','callicarpaArches','gardeniaBranches','sarcandraCanes','nandinaCanes','euonymusBranches','osmanthusAxils','magnoliaBranches','camelliaBranches','oliveBranches','russianOliveBranches','syringaPanicles','loropetalumShoots','fothergillaBranches','deutziaSprays','viburnumBranches','abeliaCanes','calaminthaCymes','lysimachiaShoots','delphiniumSpires','saxifrageRosettes','bergeniaRhizomes','agapanthusFans','tiarellaCrowns','heucheraCrowns','heucherellaCrowns','iberisCorymbs','astilbePlumes','aquilegiaCymes','dianthusCymes','verbenaBranches','scabiousHabit','asteraceaeHabit','daisyBranches','myrtaceousTree','smokeTree','coniferSprays','persicariaShoots','pelargoniumErodium','cranesbill','pulmonariaCrowns','perennialVioletShoots','gardenRoseCanes','sideritisSpikes','silverMintSpikes','marrubiumWhorls','leonotisTiers','keiskeaRacemes','isodonPanicles','chelonopsisAxils','triporaCymes','leucosceptrumSpikes','melittisAxils','puschkiniaScapes','bletillaShoots','roseaSpire','rugosaSpire','libertiaFans','anthericumPanicle','tofieldiaRaceme','ornithogalumRaceme','rhodoxisClump','siculumUmbel','aristeaFans','chloranthus','acaenaMat','woodPoppy','anemonopsis','nigella','yellowNigella','larkspur'].includes(info.appearance?.architecture)&&!['p-63ce870f4355','p-572cbb54cfae','p-73722fb474af','p-c174ce80452f','p-c7b75a8db789','p-9ebf861ecbff','p-9bbd25c8e5d6','p-7e438770889e','p-aa558d9c279e'].includes(p.kind)){
+  if(!['flamingoRunners','rudbeckiaHeads'].includes(info.appearance?.architecture)&&!['p-91d5d4c1fdcd','p-553aaea797a9','p-fbb7825413ec','p-00897f5fd75a','p-f32a65d4f1da','p-115ec5dc0069','p-2a8de6e63bc9','p-546a932dc379','p-2f845bda190a','p-cccad89b0097','p-294dab124a2a','p-891f594612ae','p-4211c50a21e0','p-c3c1aad2c953','p-b016e0a19811','p-81746a493156','p-b716f5384832','p-a8dafa56e5f8','p-c23d044f8453','p-02ccaeae76c2','p-9802ede000e2','p-f8b68a8f740f','p-b4a83f923387','p-ba247cf299e6','p-d5909b1c35c5','p-76c710fd7cde','p-8d877dd373db','p-a9c345dcea4e','p-b038c25453b8','p-790697efed42','p-74f20c38e156','p-097775090353','p-03b938c53e6f'].includes(p.kind)&&(!profile||form==='maple')&&!['clematisCompactReferences','clematisFloridaReferences','clematisAtrageneReferences','clematisMontanaReferences','clematisViticellaReferences','clematisUrnReferences','clematisTulipReferences','clematisHerbaceousReferences','clematisWinterBellReferences','clematisEvergreenReferences','clematisRetailReferences','winterbellsReferences','vesicariusReferences','hybridHelleboreDoubleReferences','goldHelleboreReferences','wildHelleboreReferences','glandorfensisReferences','frostkissReferences','ballardiaeReferences','ericsmithiiReferences','nigercorsReferences','lemonnieraeReferences','thibetanusReferences','foetidusReferences','sterniiReferences','argutifoliusReferences','lividusReferences','nigerCultivarReferences','rugosaSourceReferences','bergamoAnnualReference','ogisMonardaColourReferences','retailMonardaReferences','ruelliaTropicstarReference','woodlandPhloxReferences','mallowReferences','retailPeachBellReferences','fineAmsoniaReferences','stormcloudReferences','amsoniaEllipticaReferences','tulbaghiaReferences','delavayiReferences','chrysanthemumReferences','annLeysReferences','gardenAsterReferences','showmakersAsterReferences','callistephusReferences','gaillardiaSourceReferences','achilleaReferences','autumnJoyReferences','milleniumAlliumReferences','limelightHydrangeaReferences','magnusEchinaceaReferences','smallVariegatedAlternantheraReferences','texturedAlternantheraReferences','alternantheraCultivarReferences','hostaCultivarReferences','crestedEaredFernReferences','paintedFernReferences','athyriumFormReferences','fernFrondReferences','coronillaReferences','koeleriaReferences','lagurusReferences','reedFoliageReferences','canaryReferences','sorghastrumReferences','boutelouaReferences','sandLovegrassReference','sesleriaReference','imperataRedReference','cortaderiaReferences','moliniaReferences','deschampsiaReferences','miscanthusReferences','elymusReferences','schizachyriumReferences','andropogonReferences','chasmanthiumReferences','luzulaSelectReference','redVeinDockReference','hordeumReference','planumReferences','whitetopReferences','goldenBambooReferences','tussockReferences','acorusReferences','milletMelicaReferences','brizaReferences','pennisetumReferences','fescueReferences','blueFescue','otherCarexReferences','blueCarexReferences','fineCarexReferences','oshimensisReferences','ophiopogonReferences','liriopeReferences','hakonechloaReferences','stipoidReferences','calamagrostisReferences','panicumReferences','tallEupatorieae','muhlenbergiaPanicles','eupatorieaeReferences','aegopodiumReferences','ligulariaReferences','oxypetalumReferences','patriniaReferences','heleniumReferences','heliopsisReferences','echinopsReferences','oreganoBractReferences','swanAnemoneReferences','autumnAnemoneReferences','anemoneCultivarReferences','echinaceaReferences','hollyhockReferences','veronicastrumReferences','veronicaMatReferences','veronicaReferences','baptisiaReferences','tanacetumReferences','arctotisReferences','rudyUmbels','bronzeEucomis','paraneeWaterlily','somekawaIris','evergreenHorsetail','nonRepensTrifolium','bronzeArmeria','asclepiasReferences','parrotBranchTulips','pinkRainLily','doubleTulipReferences','minorTulipReferences','slenderTulipReferences','singleTulipReferences','cannaReferences','gardenAnemoneReferences','alliumReferences','daylilyReferences','iridReferenceSpikes','irisReferenceForms','retailLilyReferences','freesiaReferences','miniIrisReferences','hyacinthReferences','narcissusCupReferences','nativeLilyReferences','martagonReferences','narcissusReferences','borderTulipCrowns','retailTulipCrowns','camassiaRacemes','autumnCyclamenCrowns','coumCrowns','convallariaClusters','fritillariaShoots','spanishBluebellRacemes','englishBluebellArches','tecophilaeaClumps','yellowMignonette','whiteMignonette','acisAutumnScapes','snowdrop','grapeHyacinthSpikes','earlySquillRacemes','reflexedFawnLilies','adenophoraArches','gardenBellShoots','lanternBellCrowns','noddingBellRacemes','alpineBellMats','milkBellPanicles','clusterBellShoots','harebellThreads','peachBellRacemes','tapienRunners','woodlandPhloxStolons','wildGerberaCrowns','gardenGerberaCrowns','bengalCrowns','brunneraCultivarSprays','wildPrimroseCrowns','belarinaCrowns','irishPrimulaCrowns','atropScabiosaCymes','dwarfScabiosaCrowns','famaScabiosaCymes','queenMoonScabiosa','frilledScabiosaCymes','knautiaMeadowCymes','cephalariaTallCymes','succisellaPearlCymes','knautiaCultivarCymes','drumstickPaperyHeads','teaselSpinyShoots','angelicPinkShrub','tangoCoreopsisShoots','canaryGazaniaBranches','prettyBidensMounds','satinChameleonShoots','wineCoreopsisShoots','starMoonCoreopsisShoots','borderCoreopsisShoots','jewelCoreopsisShoots','goldenSphereCrowns','fineBrachyShoots','frescoCandyMounds','brascoMounds','rurimurasakiSprays','crystalPurpleMounds','frostyIglooMounds','electraQuills','littleEmpressCorymbs','carrotCakeCrowns','giantDaisyShoots','amberboaHeads','jacobaeaShrubs','berlandieraCymes','berkheyaWingedShoots','hieraciumHairyShoots','raouliaMats','cottonThistleWings','jurineaNoddingHeads','cotulaCushions','artichokeCrowns','leptinellaMats','craspediaGlobes','syneilesisUmbrellas','koreanAsterShoots','marshalliaHeads','belliumRunners','miyakowasureCrowns','compositusRosettes','karvinskianusTrails','erigeronHeads','linumCymes','chalcedonicaHeads','roseCampion','redValerian','orlayaUmbels','sanguisorbaSpikes','aruncusPlumes','dropwortRosettes','ulmariaSprays','filipendulaSprays','gilleniaSprays','fireflyCymes','snowtipMat','actaeaRacemes','astrantiaUmbels','cerintheCymes','unifloraMats','maitaiCrowns','richardsoniiTrails','phuopsisHeads','alchemillaCymes','doubleRaggedRobin','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','physostegiaRows','subsessilisWhorls','uprightFaassenii','limeCatmintMound','nervosaHeads','tallNepetaSpires','simpleCatmintBranches','pinkCatmintBranches','giantCatmintShoots','pajamasCymes','catmintMounds','rupestrisBranches','hybridHyssopSpikes','rugosaHyssopSpikes','roseSageBracts','broadSagePanicles','rockinRacemes','guaraniticaShoots','rustySageCalyces','discolorBranches','clevelandWhorls','whiteSageShrub','claryPanicles','pineappleSageBranches','tallBlueSpires','pratensisRosettes','smallSageMounds','patensShoots','cherrySageBranches','officinalisMounds','leucanthaCanes','indigoSpires','perovskiaShoots','bronzeSnapdragons','silverSnapdragons','angelWings','dichondraMat','helichrysumFoliage','cushionBush','artemisiaCushion','cerastiumMat','shastaCultivars','bellisRosettes','vincaRunners','paniclePhlox','annualPhloxReferences','lavenderMounds','chocolateCosmos','silverDropJuvenile','autumnAnemone','oxfordMat','melinisTussock','nemorosaWhorls','linariaRacemes','lamiumRunners','tiarellaCrowns','heucheraCrowns','ajugaMats','gardenPrimula','tapienMat','softSucculents','haworthiaCrowns','ribbedSucculents','caudexPlants','agaveRosettes','stoneSucculents','necklacePlants','fleshyGardenPlants','mixedGardenPlants','lateGardenHerbs','uncommonGardenTree','marginGardenPlants','submergedShoots','forestPlants','namedGardenTree','poppyShoots','rosetteSpires','tubularHerbShoots','leycesteriaCanes','smallPeaHerbs','rhodiolaCrown','seasonalClimbers','betonyGermander','compactLipFlowers','texturedMints','buddleja','fragrantVines','aromaticShrubs','illiciumCeanothus','blueShrubs','privetOleander','vitexBranches','berryShrub','peonyShoots','woodyPea','broadMaple','blueSpruce','rosaceousBranches','southernShrubs','capeProteaceae','banksiaBranches','rivinaRacemes','leadwortBranches','pittosporumBranches','hypericumShoots','ruscusCladodes','hardyHibiscusCanes','pomeShrubSprays','ardisiaShoots','callicarpaArches','gardeniaBranches','sarcandraCanes','nandinaCanes','euonymusBranches','osmanthusAxils','magnoliaBranches','camelliaBranches','oliveBranches','russianOliveBranches','syringaPanicles','loropetalumShoots','fothergillaBranches','deutziaSprays','viburnumBranches','sweetspireRacemes','wintergreenMats','thornyBarberry','skimmiaPanicles','mockOrangeCanes','abeliaCanes','calaminthaCymes','lysimachiaShoots','delphiniumSpires','saxifrageRosettes','bergeniaRhizomes','agapanthusFans','tiarellaCrowns','heucheraCrowns','heucherellaCrowns','iberisCorymbs','astilbePlumes','aquilegiaCymes','dianthusCymes','verbenaBranches','scabiousHabit','asteraceaeHabit','daisyBranches','myrtaceousTree','smokeTree','coniferSprays','persicariaShoots','pelargoniumErodium','cranesbill','pulmonariaCrowns','perennialVioletShoots','gardenRoseCanes','sideritisSpikes','silverMintSpikes','marrubiumWhorls','leonotisTiers','keiskeaRacemes','isodonPanicles','chelonopsisAxils','triporaCymes','leucosceptrumSpikes','melittisAxils','puschkiniaScapes','bletillaShoots','roseaSpire','rugosaSpire','libertiaFans','anthericumPanicle','tofieldiaRaceme','ornithogalumRaceme','rhodoxisClump','siculumUmbel','aristeaFans','chloranthus','acaenaMat','woodPoppy','anemonopsis','nigella','yellowNigella','larkspur'].includes(info.appearance?.architecture)&&!['p-63ce870f4355','p-572cbb54cfae','p-73722fb474af','p-c174ce80452f','p-c7b75a8db789','p-9ebf861ecbff','p-9bbd25c8e5d6','p-7e438770889e','p-aa558d9c279e'].includes(p.kind)){
     // Thin the same deterministic leaf set through budbreak and leaf-fall.
     for(const mesh of [...g.children]){
       const kind=mesh.material?.customProgramCacheKey?.();
@@ -7214,7 +7716,7 @@ export function plantModel(p,view,detail=1,s=stateAt(p,view)){
   if(['p-fa90805ca0e8','p-5fb031cbf04a','p-485f5ee72b09','p-2e81e09ebbd3','p-0cc6b0532748','p-59a0cf40e2e0','p-791734a4114e','p-ed6dd54215de','p-f2a9bde5c764','p-a5dcd891a603','p-fd46ba5c5819','p-ead38aa88bb4','p-f134aca244ee','p-463226f470fe','p-795d1fc95fc6','p-54918635b6af','p-aedc6ad21e16','p-ee94a14e7b4a','p-6c1f697002ea','p-7ab92c7156f3','p-f3e9a60bb693','p-642a45f3aea5','p-95f782c628f5','p-b38b1fe36448','p-017d82b884dc','p-2b6a663c5570','p-947cc0cecc32','p-e1d9cedbce7e','p-7bbecc1cddaf','p-234972690351','p-d7b8447f6cf2','p-63d4f1d8e428','p-adc20e319e31','p-6eb1d41872c1','p-8df7e24225e1','p-8b63abc96633','p-f9b0afaaa4ca','p-5710cb13f030','p-91dc7c5afdd5','p-446df64cf3d9','p-3ae1ef0d1c75','p-10912a2f9745','p-84162264d849','p-36a4693472e6','p-aa840ce6b9a8','p-b7f3e0f69356','p-8160132a3ee9','p-c1961ca9a421','p-2e5618c185e0','p-132064a068ae','p-18f7c6c47b7d','p-3b8c108bbd80','p-c3a33b8cb2ba','p-4384a4aca42e','p-f69b9ef140f0','p-52beb60941bf','p-b8b43a3dbf93','p-fb328e7a0f52','p-f15425251931','p-e6bf0391c2fe'].includes(p.kind))g.userData.surfaceInspectionDistance=.06;
   if(['p-55783b7fea00','p-75ae35f9a68c','p-6d87364deb8c','p-206a889e8582','p-1901fb76113c','p-51c603bd1c65','p-a7c8251be5c6','p-289e28874872','p-5960a0205273','p-a80ce5615f08','p-a78d88d48f5e','p-a86ec7d82580','p-cb54d631958f','p-124e604bade4','p-d67e09b6a869','p-9dede15d4dab','p-040a45429ccc','p-2170af3d50b2','p-987a5efcad48','p-4f2eb34e4df0','p-895d1bc617cd','p-80cdc90c54b8','p-6b5ecb4e578c','p-4f70b6998c77','p-910232ca7194','p-dc87486cc77b','p-c77d13dc8fa9','p-1b84c5e5770c','p-23f96ddcce81','p-667dac04d733','p-b29df262e029','p-8a74ddfb5619','p-3ba3afe2f737','p-3c7c883b5e1e','p-cf04af7c95f9','p-8118e2844435','p-c630feb75f30','p-dacff56d6b10','p-35b7382c15c8','p-be413945a49b','p-c642751d1e5d','p-0e0745695900','p-57f55f513457','p-312e94fa69e0','p-b5c9489d0fa8','p-0c40610ead9b','p-b46416a70d7b','p-f681b126e552','p-08c29d8b02a6','p-ec732493139b','p-babdfa3f87af','p-6e2b52b02d28','p-0d93a9210ea7','p-6dfe99a51da0','p-81d7b8222d30','p-dbcd46d8bf3e','p-beb009710b2c','p-133d41b402ad','p-bcdfcecbd6ab','p-b6a4a3c45984','p-9a306d5f65f2','p-0c17f5e6428b','p-d60390169c0f','p-f2be143fe8e2','p-be58de2d72b1','p-35f78064f6e3','p-8f8cd8c0c33d','p-4df8a087cdeb','p-789e60b36291','p-db9489e27120','p-19ea7408e3ef','p-040659e18f2b','p-91482789209b','p-0ee7dee3eb63','p-5f4e8f2b98cd','p-8b533b243e51','p-a1cc3b916321','p-22edb96199c8','p-aac0769c3974','p-51376e6758ea','p-6ca95760490f','p-f4f491ff7a88','p-1cc7a931f3d8','p-89a52aa63fc6','p-292e2b8d70b9','p-78167af46f86','p-de59451c1ae6','p-21250dff15b3','p-1b6da361575a','p-718a3437316d','p-e19de18723c1','p-5a34fd922abd','p-b97cacc25ab1','p-5ab42afe5e28','p-5b3272352a33','p-83455ccfe550','p-e07c146d9e20','p-3fc822f8c514','p-e5f185e24e62','p-dcd04c1b834b','p-f6e75c6600bc','p-45bb27f13e66'].includes(p.kind))g.userData.surfaceInspectionDistance=.08;
   if(['p-a7106714e1f1','p-d4013ed52006'].includes(p.kind))g.userData.surfaceInspectionDistance=.025;
-  if(!['p-91d5d4c1fdcd','p-553aaea797a9','p-fbb7825413ec','p-00897f5fd75a','p-f32a65d4f1da','p-b038c25453b8','p-8d877dd373db','p-76c710fd7cde','p-d5909b1c35c5','p-ba247cf299e6','p-b4a83f923387','p-f8b68a8f740f','p-9802ede000e2','p-02ccaeae76c2'].includes(p.kind)&&s.shootScale<1&&!['clematisCompactReferences','clematisFloridaReferences','clematisAtrageneReferences','clematisMontanaReferences','clematisViticellaReferences','clematisUrnReferences','clematisTulipReferences','clematisHerbaceousReferences','clematisWinterBellReferences','clematisEvergreenReferences','clematisRetailReferences','winterbellsReferences','vesicariusReferences','hybridHelleboreDoubleReferences','goldHelleboreReferences','wildHelleboreReferences','glandorfensisReferences','frostkissReferences','ballardiaeReferences','ericsmithiiReferences','nigercorsReferences','lemonnieraeReferences','thibetanusReferences','foetidusReferences','sterniiReferences','argutifoliusReferences','lividusReferences','nigerCultivarReferences','rugosaSourceReferences','bergamoAnnualReference','ogisMonardaColourReferences','retailMonardaReferences','ruelliaTropicstarReference','woodlandPhloxReferences','mallowReferences','retailPeachBellReferences','fineAmsoniaReferences','stormcloudReferences','amsoniaEllipticaReferences','tulbaghiaReferences','delavayiReferences','chrysanthemumReferences','annLeysReferences','gardenAsterReferences','showmakersAsterReferences','callistephusReferences','gaillardiaSourceReferences','achilleaReferences','autumnJoyReferences','milleniumAlliumReferences','limelightHydrangeaReferences','magnusEchinaceaReferences','smallVariegatedAlternantheraReferences','texturedAlternantheraReferences','alternantheraCultivarReferences','aromaticArtemisiaReferences','artemisiaFoliageReferences','mukdeniaReferences','dwarfAlchemillaReferences','heucheraCultivarReferences','rodgersiaCultivarReferences','peltateHerbReferences','rheumReferences','hostaCultivarReferences','crestedEaredFernReferences','paintedFernReferences','athyriumFormReferences','fernFrondReferences','coronillaReferences','koeleriaReferences','lagurusReferences','reedFoliageReferences','canaryReferences','sorghastrumReferences','boutelouaReferences','sandLovegrassReference','sesleriaReference','imperataRedReference','cortaderiaReferences','moliniaReferences','deschampsiaReferences','miscanthusReferences','elymusReferences','schizachyriumReferences','andropogonReferences','chasmanthiumReferences','luzulaSelectReference','redVeinDockReference','hordeumReference','planumReferences','whitetopReferences','goldenBambooReferences','tussockReferences','acorusReferences','milletMelicaReferences','brizaReferences','pennisetumReferences','fescueReferences','blueFescue','otherCarexReferences','blueCarexReferences','fineCarexReferences','oshimensisReferences','ophiopogonReferences','liriopeReferences','hakonechloaReferences','stipoidReferences','calamagrostisReferences','panicumReferences','tallEupatorieae','muhlenbergiaPanicles','eupatorieaeReferences','aegopodiumReferences','ligulariaReferences','oxypetalumReferences','patriniaReferences','heleniumReferences','heliopsisReferences','echinopsReferences','oreganoBractReferences','swanAnemoneReferences','autumnAnemoneReferences','anemoneCultivarReferences','echinaceaReferences','hollyhockReferences','veronicastrumReferences','veronicaMatReferences','veronicaReferences','baptisiaReferences','tanacetumReferences','arctotisReferences','rudyUmbels','bronzeEucomis','paraneeWaterlily','somekawaIris','evergreenHorsetail','nonRepensTrifolium','bronzeArmeria','asclepiasReferences','parrotBranchTulips','pinkRainLily','doubleTulipReferences','minorTulipReferences','slenderTulipReferences','singleTulipReferences','cannaReferences','gardenAnemoneReferences','alliumReferences','daylilyReferences','iridReferenceSpikes','irisReferenceForms','retailLilyReferences','freesiaReferences','miniIrisReferences','hyacinthReferences','narcissusCupReferences','nativeLilyReferences','martagonReferences','narcissusReferences','borderTulipCrowns','retailTulipCrowns','camassiaRacemes','autumnCyclamenCrowns','coumCrowns','convallariaClusters','fritillariaShoots','spanishBluebellRacemes','englishBluebellArches','tecophilaeaClumps','yellowMignonette','whiteMignonette','acisAutumnScapes','snowdrop','grapeHyacinthSpikes','earlySquillRacemes','reflexedFawnLilies','adenophoraArches','gardenBellShoots','lanternBellCrowns','noddingBellRacemes','alpineBellMats','milkBellPanicles','clusterBellShoots','harebellThreads','peachBellRacemes','tapienRunners','woodlandPhloxStolons','wildGerberaCrowns','gardenGerberaCrowns','bengalCrowns','brunneraCultivarSprays','wildPrimroseCrowns','belarinaCrowns','irishPrimulaCrowns','atropScabiosaCymes','dwarfScabiosaCrowns','famaScabiosaCymes','queenMoonScabiosa','frilledScabiosaCymes','knautiaMeadowCymes','cephalariaTallCymes','succisellaPearlCymes','knautiaCultivarCymes','drumstickPaperyHeads','teaselSpinyShoots','angelicPinkShrub','tangoCoreopsisShoots','canaryGazaniaBranches','prettyBidensMounds','satinChameleonShoots','wineCoreopsisShoots','starMoonCoreopsisShoots','borderCoreopsisShoots','jewelCoreopsisShoots','goldenSphereCrowns','fineBrachyShoots','frescoCandyMounds','brascoMounds','rurimurasakiSprays','crystalPurpleMounds','frostyIglooMounds','electraQuills','littleEmpressCorymbs','carrotCakeCrowns','giantDaisyShoots','amberboaHeads','jacobaeaShrubs','berlandieraCymes','berkheyaWingedShoots','hieraciumHairyShoots','raouliaMats','cottonThistleWings','jurineaNoddingHeads','cotulaCushions','artichokeCrowns','leptinellaMats','craspediaGlobes','syneilesisUmbrellas','koreanAsterShoots','marshalliaHeads','belliumRunners','miyakowasureCrowns','compositusRosettes','karvinskianusTrails','erigeronHeads','linumCymes','chalcedonicaHeads','roseCampion','redValerian','orlayaUmbels','sanguisorbaSpikes','aruncusPlumes','dropwortRosettes','ulmariaSprays','filipendulaSprays','gilleniaSprays','fireflyCymes','snowtipMat','actaeaRacemes','astrantiaUmbels','cerintheCymes','unifloraMats','maitaiCrowns','richardsoniiTrails','phuopsisHeads','alchemillaCymes','doubleRaggedRobin','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','physostegiaRows','subsessilisWhorls','uprightFaassenii','limeCatmintMound','nervosaHeads','tallNepetaSpires','simpleCatmintBranches','pinkCatmintBranches','giantCatmintShoots','pajamasCymes','catmintMounds','rupestrisBranches','hybridHyssopSpikes','rugosaHyssopSpikes','roseSageBracts','broadSagePanicles','rockinRacemes','guaraniticaShoots','rustySageCalyces','discolorBranches','clevelandWhorls','whiteSageShrub','claryPanicles','pineappleSageBranches','tallBlueSpires','pratensisRosettes','smallSageMounds','patensShoots','cherrySageBranches','officinalisMounds','leucanthaCanes','indigoSpires','perovskiaShoots','bronzeSnapdragons','silverSnapdragons','angelWings','dichondraMat','helichrysumFoliage','cushionBush','artemisiaCushion','cerastiumMat','shastaCultivars','bellisRosettes','vincaRunners','paniclePhlox','annualPhloxReferences','lavenderMounds','chocolateCosmos','silverDropJuvenile','autumnAnemone','oxfordMat','melinisTussock','nemorosaWhorls','linariaRacemes','lamiumRunners','cloverStolons','crimsonClover','brunneraSprays','tiarellaCrowns','heucheraCrowns','ajugaMats','gardenPrimula','agapanthusFans','softSucculents','haworthiaCrowns','ribbedSucculents','caudexPlants','agaveRosettes','stoneSucculents','necklacePlants','fleshyGardenPlants','mixedGardenPlants','lateGardenHerbs','uncommonGardenTree','marginGardenPlants','submergedShoots','forestPlants','namedGardenTree','poppyShoots','rosetteSpires','tubularHerbShoots','leycesteriaCanes','smallPeaHerbs','rhodiolaCrown','seasonalClimbers','betonyGermander','texturedMints','buddleja','fragrantVines','aromaticShrubs','illiciumCeanothus','blueShrubs','privetOleander','vitexBranches','berryShrub','peonyShoots','woodyPea','broadMaple','blueSpruce','rosaceousBranches','southernShrubs','capeProteaceae','banksiaBranches','rivinaRacemes','leadwortBranches','pittosporumBranches','hypericumShoots','ruscusCladodes','hardyHibiscusCanes','pomeShrubSprays','ardisiaShoots','callicarpaArches','gardeniaBranches','sarcandraCanes','nandinaCanes','euonymusBranches','osmanthusAxils','magnoliaBranches','camelliaBranches','oliveBranches','russianOliveBranches','syringaPanicles','loropetalumShoots','fothergillaBranches','deutziaSprays','viburnumBranches','abeliaCanes','calaminthaCymes','lysimachiaShoots','delphiniumSpires','saxifrageRosettes','bergeniaRhizomes'].includes(info.appearance?.architecture)&&!woody&&!['rose','hydrangea','clematis','climbingrose','mophead'].includes(form))g.scale.multiplyScalar(s.shootScale);
+  if(!['p-91d5d4c1fdcd','p-553aaea797a9','p-fbb7825413ec','p-00897f5fd75a','p-f32a65d4f1da','p-b038c25453b8','p-8d877dd373db','p-76c710fd7cde','p-d5909b1c35c5','p-ba247cf299e6','p-b4a83f923387','p-f8b68a8f740f','p-9802ede000e2','p-02ccaeae76c2'].includes(p.kind)&&s.shootScale<1&&!['clematisCompactReferences','clematisFloridaReferences','clematisAtrageneReferences','clematisMontanaReferences','clematisViticellaReferences','clematisUrnReferences','clematisTulipReferences','clematisHerbaceousReferences','clematisWinterBellReferences','clematisEvergreenReferences','clematisRetailReferences','winterbellsReferences','vesicariusReferences','hybridHelleboreDoubleReferences','goldHelleboreReferences','wildHelleboreReferences','glandorfensisReferences','frostkissReferences','ballardiaeReferences','ericsmithiiReferences','nigercorsReferences','lemonnieraeReferences','thibetanusReferences','foetidusReferences','sterniiReferences','argutifoliusReferences','lividusReferences','nigerCultivarReferences','rugosaSourceReferences','bergamoAnnualReference','ogisMonardaColourReferences','retailMonardaReferences','ruelliaTropicstarReference','woodlandPhloxReferences','mallowReferences','retailPeachBellReferences','fineAmsoniaReferences','stormcloudReferences','amsoniaEllipticaReferences','tulbaghiaReferences','delavayiReferences','chrysanthemumReferences','annLeysReferences','gardenAsterReferences','showmakersAsterReferences','callistephusReferences','gaillardiaSourceReferences','achilleaReferences','autumnJoyReferences','milleniumAlliumReferences','limelightHydrangeaReferences','magnusEchinaceaReferences','smallVariegatedAlternantheraReferences','texturedAlternantheraReferences','alternantheraCultivarReferences','aromaticArtemisiaReferences','artemisiaFoliageReferences','mukdeniaReferences','dwarfAlchemillaReferences','heucheraCultivarReferences','rodgersiaCultivarReferences','peltateHerbReferences','rheumReferences','hostaCultivarReferences','crestedEaredFernReferences','paintedFernReferences','athyriumFormReferences','fernFrondReferences','coronillaReferences','koeleriaReferences','lagurusReferences','reedFoliageReferences','canaryReferences','sorghastrumReferences','boutelouaReferences','sandLovegrassReference','sesleriaReference','imperataRedReference','cortaderiaReferences','moliniaReferences','deschampsiaReferences','miscanthusReferences','elymusReferences','schizachyriumReferences','andropogonReferences','chasmanthiumReferences','luzulaSelectReference','redVeinDockReference','hordeumReference','planumReferences','whitetopReferences','goldenBambooReferences','tussockReferences','acorusReferences','milletMelicaReferences','brizaReferences','pennisetumReferences','fescueReferences','blueFescue','otherCarexReferences','blueCarexReferences','fineCarexReferences','oshimensisReferences','ophiopogonReferences','liriopeReferences','hakonechloaReferences','stipoidReferences','calamagrostisReferences','panicumReferences','tallEupatorieae','muhlenbergiaPanicles','eupatorieaeReferences','aegopodiumReferences','ligulariaReferences','oxypetalumReferences','patriniaReferences','heleniumReferences','heliopsisReferences','echinopsReferences','oreganoBractReferences','swanAnemoneReferences','autumnAnemoneReferences','anemoneCultivarReferences','echinaceaReferences','hollyhockReferences','veronicastrumReferences','veronicaMatReferences','veronicaReferences','baptisiaReferences','tanacetumReferences','arctotisReferences','rudyUmbels','bronzeEucomis','paraneeWaterlily','somekawaIris','evergreenHorsetail','nonRepensTrifolium','bronzeArmeria','asclepiasReferences','parrotBranchTulips','pinkRainLily','doubleTulipReferences','minorTulipReferences','slenderTulipReferences','singleTulipReferences','cannaReferences','gardenAnemoneReferences','alliumReferences','daylilyReferences','iridReferenceSpikes','irisReferenceForms','retailLilyReferences','freesiaReferences','miniIrisReferences','hyacinthReferences','narcissusCupReferences','nativeLilyReferences','martagonReferences','narcissusReferences','borderTulipCrowns','retailTulipCrowns','camassiaRacemes','autumnCyclamenCrowns','coumCrowns','convallariaClusters','fritillariaShoots','spanishBluebellRacemes','englishBluebellArches','tecophilaeaClumps','yellowMignonette','whiteMignonette','acisAutumnScapes','snowdrop','grapeHyacinthSpikes','earlySquillRacemes','reflexedFawnLilies','adenophoraArches','gardenBellShoots','lanternBellCrowns','noddingBellRacemes','alpineBellMats','milkBellPanicles','clusterBellShoots','harebellThreads','peachBellRacemes','tapienRunners','woodlandPhloxStolons','wildGerberaCrowns','gardenGerberaCrowns','bengalCrowns','brunneraCultivarSprays','wildPrimroseCrowns','belarinaCrowns','irishPrimulaCrowns','atropScabiosaCymes','dwarfScabiosaCrowns','famaScabiosaCymes','queenMoonScabiosa','frilledScabiosaCymes','knautiaMeadowCymes','cephalariaTallCymes','succisellaPearlCymes','knautiaCultivarCymes','drumstickPaperyHeads','teaselSpinyShoots','angelicPinkShrub','tangoCoreopsisShoots','canaryGazaniaBranches','prettyBidensMounds','satinChameleonShoots','wineCoreopsisShoots','starMoonCoreopsisShoots','borderCoreopsisShoots','jewelCoreopsisShoots','goldenSphereCrowns','fineBrachyShoots','frescoCandyMounds','brascoMounds','rurimurasakiSprays','crystalPurpleMounds','frostyIglooMounds','electraQuills','littleEmpressCorymbs','carrotCakeCrowns','giantDaisyShoots','amberboaHeads','jacobaeaShrubs','berlandieraCymes','berkheyaWingedShoots','hieraciumHairyShoots','raouliaMats','cottonThistleWings','jurineaNoddingHeads','cotulaCushions','artichokeCrowns','leptinellaMats','craspediaGlobes','syneilesisUmbrellas','koreanAsterShoots','marshalliaHeads','belliumRunners','miyakowasureCrowns','compositusRosettes','karvinskianusTrails','erigeronHeads','linumCymes','chalcedonicaHeads','roseCampion','redValerian','orlayaUmbels','sanguisorbaSpikes','aruncusPlumes','dropwortRosettes','ulmariaSprays','filipendulaSprays','gilleniaSprays','fireflyCymes','snowtipMat','actaeaRacemes','astrantiaUmbels','cerintheCymes','unifloraMats','maitaiCrowns','richardsoniiTrails','phuopsisHeads','alchemillaCymes','doubleRaggedRobin','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','physostegiaRows','subsessilisWhorls','uprightFaassenii','limeCatmintMound','nervosaHeads','tallNepetaSpires','simpleCatmintBranches','pinkCatmintBranches','giantCatmintShoots','pajamasCymes','catmintMounds','rupestrisBranches','hybridHyssopSpikes','rugosaHyssopSpikes','roseSageBracts','broadSagePanicles','rockinRacemes','guaraniticaShoots','rustySageCalyces','discolorBranches','clevelandWhorls','whiteSageShrub','claryPanicles','pineappleSageBranches','tallBlueSpires','pratensisRosettes','smallSageMounds','patensShoots','cherrySageBranches','officinalisMounds','leucanthaCanes','indigoSpires','perovskiaShoots','bronzeSnapdragons','silverSnapdragons','angelWings','dichondraMat','helichrysumFoliage','cushionBush','artemisiaCushion','cerastiumMat','shastaCultivars','bellisRosettes','vincaRunners','paniclePhlox','annualPhloxReferences','lavenderMounds','chocolateCosmos','silverDropJuvenile','autumnAnemone','oxfordMat','melinisTussock','nemorosaWhorls','linariaRacemes','lamiumRunners','cloverStolons','crimsonClover','brunneraSprays','tiarellaCrowns','heucheraCrowns','ajugaMats','gardenPrimula','agapanthusFans','softSucculents','haworthiaCrowns','ribbedSucculents','caudexPlants','agaveRosettes','stoneSucculents','necklacePlants','fleshyGardenPlants','mixedGardenPlants','lateGardenHerbs','uncommonGardenTree','marginGardenPlants','submergedShoots','forestPlants','namedGardenTree','poppyShoots','rosetteSpires','tubularHerbShoots','leycesteriaCanes','smallPeaHerbs','rhodiolaCrown','seasonalClimbers','betonyGermander','compactLipFlowers','texturedMints','buddleja','fragrantVines','aromaticShrubs','illiciumCeanothus','blueShrubs','privetOleander','vitexBranches','berryShrub','peonyShoots','woodyPea','broadMaple','blueSpruce','rosaceousBranches','southernShrubs','capeProteaceae','banksiaBranches','rivinaRacemes','leadwortBranches','pittosporumBranches','hypericumShoots','ruscusCladodes','hardyHibiscusCanes','pomeShrubSprays','ardisiaShoots','callicarpaArches','gardeniaBranches','sarcandraCanes','nandinaCanes','euonymusBranches','osmanthusAxils','magnoliaBranches','camelliaBranches','oliveBranches','russianOliveBranches','syringaPanicles','loropetalumShoots','fothergillaBranches','deutziaSprays','viburnumBranches','sweetspireRacemes','wintergreenMats','thornyBarberry','skimmiaPanicles','mockOrangeCanes','abeliaCanes','calaminthaCymes','lysimachiaShoots','delphiniumSpires','saxifrageRosettes','bergeniaRhizomes'].includes(info.appearance?.architecture)&&!woody&&!['rose','hydrangea','clematis','climbingrose','mophead'].includes(form))g.scale.multiplyScalar(s.shootScale);
   if(['p-a9c345dcea4e','p-ab7ec521483e','p-368838771966','p-1b84c5e5770c','p-23f96ddcce81','p-667dac04d733','p-b29df262e029','p-8a74ddfb5619','p-3ba3afe2f737','p-3c7c883b5e1e','p-cf04af7c95f9','p-8118e2844435','p-c630feb75f30','p-dacff56d6b10','p-35b7382c15c8','p-be413945a49b','p-c642751d1e5d','p-0e0745695900','p-57f55f513457','p-312e94fa69e0','p-b5c9489d0fa8','p-0c40610ead9b','p-b46416a70d7b','p-f681b126e552','p-08c29d8b02a6','p-ec732493139b','p-babdfa3f87af','p-a7f8f0ffad50'].includes(p.kind)||['nonRepensTrifolium','pinkRainLily','dianthusCymes','doubleRaggedRobin','roseCampion','pinnatePolemonium','carolinaPhloxHeads','springPhloxTrails','paniclePhlox','annualPhloxReferences','physostegiaRows','subsessilisWhorls','uprightFaassenii','nervosaHeads','tallNepetaSpires','giantCatmintShoots','simpleCatmintBranches','pinkCatmintBranches','catmintMounds','limeCatmintMound','pajamasCymes','rupestrisBranches','hybridHyssopSpikes'].includes(info.appearance?.architecture)||['p-440d8df09615','p-1d9f9cba7fba','p-0eb775c25ea5','p-53939297e35e','p-d1c41ce2384d','p-b1a5190c3968','p-d4496b4a1f5a','p-e64e34dcc8b1','p-17d8d5a068fc','p-a2c155eac0a4','p-31fc17a4aa55','p-4baa7d671c4b','p-fc5045c35d84','p-2873281ddbc8','p-6202fe540a4a','p-9bc739787fc7','p-5a3386ff68f9','p-da6c6c586e4c','p-2e265a3f22e9','p-5faf36670c76','p-a69b7655fd1e','p-25b06ebb3b3e','p-ff64e719fa5a','p-b70506dcea20','p-d803709691f9','p-3569f46fcacc','p-5edd501fabd3','p-22001c9a8104','p-46c0650cd43d','p-36d8a94c3834','p-f68df2de4c66','p-34eb3ce89d23','p-09c384d3510f','p-c0baa43951cb','p-073feab328f6','p-e8a3ee532b78','p-4a97a7aeca72','p-b9522652b263','p-999eb18d45d6','p-dd06812f8866','p-a14fbb86dd90','p-f5faaa27a891','p-ba2e1986e528','p-049f19e562ef','p-2de5173937c5','p-231b939bcdb3','p-eff905db9c7b','p-8f3a711d5632','p-044efa5cdc1c','p-215cb2eef42f','p-8e3bc5b04802','p-7295df8c6399','p-c2b06c50c14a','p-1fda0efa6bbe','p-0fe0203ab3f7','p-7d77d4069d76','p-deb60399eed7','p-50d888e87b01','p-5d2ca2f030c8','p-bc238e853e2c','p-61ac0afd62cf','p-4fb1522b3f57','p-28b16fa47650','p-340ab07b41fa','p-e5129f458763','p-530f90269022','p-233b7cad0cfb','p-e98cf442c17c','p-bd8393d0f705','lavender','p-5caf8a404f18','p-3c919c4a2d05','p-df1ac5d6ca39','p-880f71a3aca2','p-6c18731257fe','p-54d3bae798d4','p-9fc86e59c35b','p-794e287b757d','p-63c3a78d31fa','p-7669ee22c4ab','p-8df7e24225e1','p-f9b0afaaa4ca','p-5710cb13f030','p-8b63abc96633','p-a437b97beb3d','p-9d9359c0cad6','p-e95c78144a63','p-e0e65a82a219','p-f91292fc2c2d','p-fdf562bb983f','p-fec8316b216d','p-5c3f98c409fd','p-414a110ef2cd','p-a5374d310846','p-53e1632ef1f3','p-3ff5be3b2fbb','p-3835881e5312','p-8cd8e7ffb60d','p-ef6e722d6de7','p-202a392f3c9a','p-b017063827f1','p-4b10b55a8582','p-254995d9ed16','p-9c223c1ea724','p-63ce870f4355','p-572cbb54cfae','p-73722fb474af','p-c174ce80452f','p-c7b75a8db789','p-9ebf861ecbff','p-9bbd25c8e5d6','p-7e438770889e','p-aa558d9c279e','p-c309c35b2f9c','p-7084ea19721c','p-892f07fc684a','p-15ec1d433d11','p-362711f2d757','p-9ca28aa75d73','p-aca83753a789','p-c5c219f64e2d','p-b91527c69202','p-88a52b6656d9','p-90f931e479a8','p-e8558b083bc7','p-9907bebed0eb','p-92899f7d7023','p-5f30e68ff24e','p-db772e42cb59','p-a77ef7f69fda','p-49bd6f1269a6','p-26174da2b69e','p-cb3a3c5ef058','p-8b51fff607a6','p-568a5f2af1e5','p-4cbad797febb','p-130143e942df','p-b8c696cb1219','p-9eceb7b51353','p-d7f5b281e46c','p-b1991b29a607','p-84c4127e9c9e','p-a1cbe28f90c6','p-b2887e0b4dbf','p-e96b4eb7ee1d','p-f705c42ba58e','p-5027cc32e4c5','p-0422e56920c8','p-7fc6cd1f9b43','p-7b9925131398','p-b4d3c8b74625','salvia','p-c8f358defee5','p-2cf86ddcb729'].includes(p.kind)||['p-fa90805ca0e8','p-5fb031cbf04a','p-485f5ee72b09','p-2e81e09ebbd3','p-0cc6b0532748','p-59a0cf40e2e0','p-791734a4114e','p-ed6dd54215de','p-f2a9bde5c764','p-a5dcd891a603','p-fd46ba5c5819','p-ead38aa88bb4','p-f134aca244ee','p-463226f470fe','p-795d1fc95fc6','p-54918635b6af','p-aedc6ad21e16','p-ee94a14e7b4a','p-6c1f697002ea','p-7ab92c7156f3','p-f3e9a60bb693','p-642a45f3aea5','p-95f782c628f5','p-b38b1fe36448','p-017d82b884dc','p-2b6a663c5570','p-947cc0cecc32','p-e1d9cedbce7e','p-7bbecc1cddaf','p-234972690351','p-d7b8447f6cf2','p-63d4f1d8e428','p-adc20e319e31','p-6eb1d41872c1','p-91dc7c5afdd5','p-446df64cf3d9','p-3ae1ef0d1c75','p-10912a2f9745','p-84162264d849','p-36a4693472e6','p-aa840ce6b9a8','p-b7f3e0f69356','p-8160132a3ee9','p-c1961ca9a421','p-2e5618c185e0','p-132064a068ae','p-18f7c6c47b7d','p-3b8c108bbd80','p-c3a33b8cb2ba','p-4384a4aca42e','p-f69b9ef140f0','p-52beb60941bf','p-b8b43a3dbf93','p-fb328e7a0f52','p-f15425251931','p-e6bf0391c2fe','p-4f2eb34e4df0','p-895d1bc617cd','p-80cdc90c54b8','p-6b5ecb4e578c'].includes(p.kind)){
     // Keep the complete plant inside the independent size inputs after seasonal scaling.
     // Per-instance box corners bound every vertex without rescanning all leaf surfaces.

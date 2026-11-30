@@ -23,16 +23,22 @@ export function treeProfile(info){
  if(!base&&!a.habit)return null;
  const p={...(base||{leaf:info.leaf,leafShape:a.leafShape||'leaf',leafSize:.08,green:info.leafColor||'#587849',spring:'#88a361',autumn:'#c49b4e',trunk:a.habit==='multistem'?.05:a.lifeForm==='tree'?.30:.08,source:a.sources?.[0]?.url,basis:'species'})};
  const entryField=key=>a.sources?.[a.basis?.[key]]?.scope==='catalog-entry';
- const refinedSpecies=key=>['whiteBirch','fringeTree','laurelTree'].includes(a.architecture)&&a.sources?.[a.basis?.[key]]?.scope==='species';
+ const refinedSpecies=key=>(['celtis','melia','maackia'].includes(a.shootProfile)||['whiteBirch','fringeTree','laurelTree','serviceberryRacemes','pineFascicles','oakAcorns','katsuraShoots','planeTreeBalls','styraxBells','stewartiaCups','doveTreeBracts','halesiaBells','openCompound'].includes(a.architecture)||a.shootProfile==='shimaGumi')&&a.sources?.[a.basis?.[key]]?.scope==='species';
  const habit={clump:'multistem',mound:'rounded',upright:'oval',arching:'weeping',creeping:'spreading',rosette:'rounded'}[a.habit]||a.habit;
  if(habit&&(!base||base.basis==='group'||entryField('habit')||refinedSpecies('habit')))p.habit=habit;
  if(a.leafShape&&(!base||base.basis==='group'||entryField('leafShape')||refinedSpecies('leafShape')))p.leafShape=a.leafShape;
  if(a.barkColor)p.bark=a.barkColor;
  if(a.barkPattern)p.barkPattern=a.barkPattern;
  if(a.leafColor)p.green=a.leafColor;
+ if(a.fallLeafColor)p.autumn=a.fallLeafColor;
  if(a.persistence==='evergreen'||a.persistence==='semiEvergreen')p.leaf='evergreen';
  if(a.persistence==='deciduous')p.leaf='deciduous';
- // Cornus controversa has small flowers in cymes, not the four bracts of C. kousa/florida.
+ if(a.flowerShape==='kousaBracts'||a.flowerShape==='floweringDogwoodBracts'){
+  p.flowerKind='dogwoodBracts';
+  p.flowerColor=undefined;
+  p.showy=true;
+ }
+ if(['styraxBells','stewartiaCups','doveTreeBracts','halesiaBells'].includes(a.architecture))p.flowerKind=undefined;
  if(info.latin==='Cornus controversa'){p.flowerKind='cyme';p.flowerSize=.007;}
  return p;
 }
