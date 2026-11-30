@@ -19633,7 +19633,7 @@ export function nigerCultivarReferencePoint(type,t,u){
 export const nigerCultivarStemUnit=new THREE.CylinderGeometry(1,1,1,7,1);
 const nigerCultivarSamples=Object.fromEntries(['gcNigerCultivarBladeRef','gcNigerCultivarOuterRef','gcNigerCultivarInnerRef','gcNigerSnowOuterRef','gcNigerSnowInnerRef','gcGeppakuBladeRef','gcLovelyWhiteBladeRef','gcLovelyWhiteSepalRef','gcLovelyWhiteNectaryRef'].map(type=>[type,Array.from({length:33*21},(_,j)=>nigerCultivarReferencePoint(type,Math.floor(j/21)/32,j%21/20*2-1).map(Math.fround))]));
 function drawNigerCultivarReferences(b,{info,s,rand},kit){
- const a=info.appearance,geppaku=a.shootProfile==='geppaku',lovely=a.shootProfile==='lovelyWhite',whiteSeason=![6,7,8,9].includes(s.month),h=s.height,w=s.spread,LH=Math.min(h,s.leafHeight),twin=a.shootProfile==='twinSpirits',snow=a.shootProfile==='snowDrift',single=a.shootProfile==='variegata'||lovely,marble=a.shootProfile==='marble',seedDouble=a.shootProfile==='seedDouble',variegated=single&&!lovely||marble||geppaku,tag='-niger-cultivar',stem=geppaku?'#8a8b64':variegated?'#896454':'#768b64',SR=Math.min(.0025,h*.012,w*.012,LH*.05),profile=a.shootProfile;
+ const a=info.appearance,geppaku=a.shootProfile==='geppaku',lovely=a.shootProfile==='lovelyWhite',whiteSeason=![6,7,8,9].includes(s.month),h=s.height,w=s.spread,LH=Math.min(h,s.leafHeight),twin=a.shootProfile==='twinSpirits',snow=a.shootProfile==='snowDrift',plain=a.shootProfile==='plain',single=a.shootProfile==='variegata'||lovely||plain,marble=a.shootProfile==='marble',seedDouble=a.shootProfile==='seedDouble',variegated=a.shootProfile==='variegata'||marble||geppaku,tag='-niger-cultivar',stem=geppaku?'#8a8b64':variegated?'#896454':'#768b64',SR=Math.min(.0025,h*.012,w*.012,LH*.05),profile=a.shootProfile;
  const matrixFor=p=>{const[shape,kind,color,x,y,z,sx,sy,sz,rx=0,ry=0,rz=0]=p,m=new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,'YXZ')),new THREE.Vector3(sx,sy,sz));m.elements=m.elements.map(Math.fround);return m;};
  const axisPart=(from,to,r,kind,color=stem)=>{const p=new THREE.Vector3(...from),d=new THREE.Vector3(...to).sub(p);if(d.lengthSq()<1e-22||r<=0)return null;const e=new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize()),'YXZ');return['gcNigerCultivarStemRef',kind+tag,color,...p.addScaledVector(d,.5).toArray(),r,d.length(),r,e.x,e.y,e.z];};
  const line=(out,from,to,r,kind,color)=>{const p=axisPart(from,to,r,kind,color);if(p)out.push(p);};
@@ -22271,6 +22271,54 @@ export function borderTulipPoint(type,t,u){
  const spring=type.startsWith('spring'),inner=type.includes('Inner'),angle=u*(inner?.67:.63)*sn**(spring?.34:.25),radius=.025+(spring?.41:.39)*Math.sin(t*Math.PI*.63);
  return [Math.sin(angle)*radius,1.15*t+.010*Math.sin(t*12)*u*u*sn,Math.cos(angle)*radius];
 }
+export function redLycorisTepalPoint(t,u){
+ const sine=Math.max(0,Math.sin(Math.PI*t));
+ const edge=Math.sin(t*34)*u*u*sine;
+ return [u*.082*sine**.58,.53*sine-.48*t**4+.045*edge,1.13*t-.22*t**4];
+}
+
+function drawRedLycoris(b,{info,s,rand},kit){
+ const h=s.height,w=s.spread,a=info.appearance,flowerRadius=Math.min(a.flowerRadius,h*.15,w*.145);
+ for(let i=0;i<3;i++){
+  const yaw=i*2.399963,root=[Math.sin(yaw)*w*.115,.001,Math.cos(yaw)*w*.115];
+  if(s.leafDensity>0){
+   for(let j=0;j<6;j++){
+    const az=yaw+j*2.399963,length=Math.min(s.leafHeight,w*.52)*(.70+rand()*.28);
+    flowerFrame(b,root,.30+rand()*.43,az).add('alliumStrapLeaf','leaf-red-lycoris',
+     kit.shade(rand,s.leafColor,.032),0,0,0,length*.09,length,length);
+   }
+  }
+  if(!s.bloom)continue;
+  const top=[root[0]+Math.sin(yaw)*w*.021,h*(.70+.035*i),root[2]+Math.cos(yaw)*w*.021];
+  b.branch(root,top,Math.min(.0022,h*.008,w*.012),a.stemColor,'scape-red-lycoris');
+  const count=5+i%2;
+  for(let j=0;j<count;j++){
+   const az=yaw+j*TAU/count,r=flowerRadius*(.90+rand()*.12);
+   const throat=[top[0]+Math.sin(az)*r*.71,top[1]+r*(.11+.29*(j%2)),top[2]+Math.cos(az)*r*.71];
+   b.branch(top,throat,r*.024,'#ad4939','pedicel-red-lycoris');
+   const f=flowerFrame(b,throat,.63+.11*(j%3),az);
+   for(let k=0;k<6;k++){
+    f.add('redLycorisTepal','tepal-red-lycoris',kit.shade(rand,s.flowerColor,.032),
+     0,0,0,r,r,r,.05*Math.sin(k),k*TAU/6,0);
+   }
+   for(let k=0;k<7;k++){
+    const spread=(k-3)*.163,style=k===6,tone=style?'#e15d53':'#d9332c';
+    const tip=[r*spread,r*(style?1.63:1.37+.15*(k%2)),r*(.42+.26*(1-Math.abs(spread)))];
+    const control=[tip[0]*.30,r*.53,-r*.19];
+    let from=[r*spread*.16,.001,0];
+    const start=from;
+    for(let step=1;step<=9;step++){
+     const t=step/9,to=start.map((value,axis)=>(1-t)**2*value+2*t*(1-t)*control[axis]+t*t*tip[axis]);
+     f.branch(from,to,r*.009,tone,style?'style-red-lycoris':'filament-red-lycoris');
+     from=to;
+    }
+    if(!style)f.add(kit.bud,'anther-red-lycoris','#a32a25',...tip,r*.021,r*.021,r*.047);
+   }
+   if(i===1&&j===0)f.flower([0,r*.37,r*.14],r*2.0);
+  }
+ }
+}
+
 function drawBulbSets(b,{info,s,rand},kit){
  const a=info.appearance,type=a.shootProfile,onion=type==='smallAlliums',double=type==='doublePair',h=s.height,w=s.spread;
  const n=4,L=Math.min(a.leafLength,w*.44,h*.72)*s.leafScale,r=Math.min(a.flowerRadius,w*.105,h*.12),stem=a.stemColor;
@@ -24589,6 +24637,7 @@ export function drawDetailedHerb(b,{info,s,p,detail,rand,month},kit){
  if(info.appearance?.architecture==='archingSwordLeaves'){drawArchingSwordLeaves(b,{info,s,detail,rand},kit);return;}
  if(info.appearance?.architecture==='glaucousLeafShrubs'){drawGlaucousLeafShrubs(b,{info,s,detail,rand},kit);return;}
  if(info.appearance?.architecture==='silverHeather'){drawSilverHeather(b,{info,s,detail,rand},kit);return;}
+ if(info.appearance?.architecture==='redLycorisUmbels'){drawRedLycoris(b,{info,s,rand},kit);return;}
  if(info.appearance?.architecture==='bulbSetExamples'){drawBulbSets(b,{info,s,detail,rand},kit);return;}
  if(info.appearance?.architecture==='seasonalPetalBranches'){drawSeasonalPetalBranches(b,{info,s,detail,rand},kit);return;}
  if(info.appearance?.architecture==='openFlowerClusters'){drawOpenFlowerClusters(b,{info,s,detail,rand},kit);return;}

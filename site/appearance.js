@@ -845,3 +845,5 @@ Object.assign(TRAIT_VALUES,{borderSedumDarkRoundedReference:'暗いバーガン�
 Object.assign(TRAIT_VALUES,{misebayaRoundFleshyReference:'三枚ずつ輪生する丸い肉厚葉と中斑の写真参考',misebayaArchingWhorlReference:'三輪生の葉をつけて弓状に伸びる茎の参考',misebayaWinterBudReference:'枯れ枝を除いた冬芽の管理例（月境界・残葉率・回復量は未確認）',misebayaPinkStarReference:'種一般の桃色の星状花を参考にした枝先の小花とつぼみの描画例'});
 
 Object.assign(TRAIT_VALUES,{krakowSingleRosetteReference:'子株を増やさない一つの密なロゼットの配置参考',krakowPointedFleshyReference:'緑の葉元と暗赤紫の葉先・縁がある先のとがった葉の写真参考'});
+
+Object.assign(TRAIT_VALUES,{lycorisScapes:'葉のない直立した花茎に花が放射状に付く',lycorisLineLeaves:'花後に株元から伸びる線形の葉',lycorisRecurvedFlowers:'細長く反り返る赤い花被片と、長く突き出る雄しべ'});
