@@ -72,7 +72,10 @@ test('future planting has no invented earlier history',()=>{const p=makePlant('s
 test('replacement preserves place and planting date, not price, model or tasks',()=>{const p=makePlant('rose',1,2,3);p.start=24;p.price=900;p.tasks=[task('prune',2)];const q=replacePlant(p,'hosta');assert.equal(q.start,24);assert.equal(q.x,p.x);assert.equal(q.id,p.id);assert.equal(q.price,null);assert.deepEqual(q.tasks,[]);assert.equal(q.height,.35);p.locked=true;assert.throws(()=>replacePlant(p,'hosta'));});
 test('former catalog entries are unavailable for replacement but their saved placements remain readable',()=>{
   const d=fixture(),plant=d.plans.A.plants[0];
-  assert.equal(Object.keys(FORMER_CATALOG_ENTRIES).length,12);
+  assert.equal(Object.keys(FORMER_CATALOG_ENTRIES).length,15);
+  for(const kind of ['p-74a68de20da9','p-bb72b4625068','p-80b4b9ab93c4']){
+    assert.ok(Object.hasOwn(FORMER_CATALOG_ENTRIES,kind));
+  }
   for(const kind of Object.keys(FORMER_CATALOG_ENTRIES)){
     assert.equal(CATALOG[kind],undefined);
     assert.throws(()=>replacePlant(plant,kind),/旧登録/);
