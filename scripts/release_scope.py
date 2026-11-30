@@ -152,6 +152,33 @@ def strip_release_version(source, version):
     return re.sub(r'(\?v=|試作 |Garden Canvas )' + re.escape(version) + r'(?![\d.])', r'\g<1>VERSION', source)
 
 
+def appearance_label_copy(old, new):
+    """Recognize the profile-specific display table and its fixed presentation lookup."""
+    declaration = re.compile(
+        r'(?ms)^const PROFILE_TRAIT_LABELS = (\{.*?\});\n(?=export function appearanceSummary\(info\)\{)'
+    )
+    lookup = " const labels=PROFILE_TRAIT_LABELS[`${a.architecture}:${a.shootProfile}`];\n const value=k=>k==='flowerShape'&&a[k]==='none'?'今回の描画では花を表示しません':labels?.[k]??(TRAIT_VALUES[a[k]]||a[k]);"
+    default = " const value=k=>k==='flowerShape'&&a[k]==='none'?'今回の描画では花を表示しません':TRAIT_VALUES[a[k]]||a[k];"
+    display_fields = {'leafShape', 'leafPattern', 'persistence', 'flowerShape', 'habit', 'barkPattern'}
+
+    def normalize(source):
+        table = declaration.search(source)
+        if not table:
+            return source
+        labels = json.loads(table[1])
+        if not isinstance(labels, dict) or source.count(lookup) != 1:
+            return None
+        for profile, fields in labels.items():
+            if not re.fullmatch(r'\w+:\w+', profile) or not isinstance(fields, dict) or not fields.keys() <= display_fields:
+                return None
+            if any(not isinstance(label, str) or not label.strip() for label in fields.values()):
+                return None
+        return declaration.sub('', source, count=1).replace(lookup, default, 1)
+
+    before, after = normalize(old), normalize(new)
+    return before is not None and before == after
+
+
 def compatibility_copy(old, new, old_catalog):
     needle = ".includes(input?.catalogVersion)?{...input,catalogVersion:CATALOG_VERSION}:input;"
     old_lines = old.splitlines()
@@ -241,6 +268,8 @@ def scope(paths, read_old, read_new):
         elif path in {'site/index.html', 'site/404.html'} and html_copy(old, new):
             continue
         elif path == 'site/app.js' and UI_COPY.sub(r'\g<target>DISPLAY_TEXT', old) == UI_COPY.sub(r'\g<target>DISPLAY_TEXT', new):
+            continue
+        elif path == 'site/appearance.js' and appearance_label_copy(old, new):
             continue
         elif path in COPY_FIELDS:
             name = 'EXPANDED_CATALOG' if path == CATALOG else 'APPEARANCE_DATA'
