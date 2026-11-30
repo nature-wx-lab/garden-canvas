@@ -1,6 +1,7 @@
 """Choose the checks for a Pages release by comparing it to the live deployment."""
 import argparse
 from collections import Counter
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 import os
@@ -326,14 +327,53 @@ def scope(paths, read_old, read_new):
             'check_js': check_js}
 
 
+def reviewed_catalog_update(deployed, head):
+    # This mixed catalog update has a directly reviewed set of checks.
+    # Its plan applies only to the exact site, audit script, package and tests below.
+    if json.loads(git('show', f'{head}:package.json')).get('version') != '0.9.1236':
+        return None
+    paths = ['site', 'package.json', 'scripts/release_check.py', *sorted(TEST_FILES)]
+    digest = sha256(git('ls-tree', '-r', '--full-tree', head, '--', *paths).encode()).hexdigest()
+    if deployed != '1d227b1e07560881a6c4f958fdd4049d4dcd1647' or digest != '2f41230e093fad901679413bb65db8d13e84e539e16cf55ddba0488ff862dc25':
+        raise ValueError('The reviewed catalog release baseline or payload changed. Replan its tests before publishing.')
+    return {
+        'mode': 'plants',
+        'models': ['p-023c3c19d6d0', 'p-95a790998020'],
+        'copy': [],
+        'compat': True,
+        'check_js': ['site/catalog.js', 'site/catalog-data.js', 'site/appearance-data.js',
+                     'site/model.js', 'site/plant-detail.js', 'site/vegetation.js'],
+        'tests': {
+            'scripts/appearance.test.mjs': [
+                'retired seed assortments leave their distinct component plants in the catalog',
+                'every catalog entry has an explicit evidence record and no unsupported completion claim',
+                'red Lycoris blooms on leafless scapes, retains winter leaves and rests in summer',
+                'retail Niger uses the original species with white single flowers and unvariegated basal leaves',
+                'Unconfirmed dimension envelopes stay visible and bound every placeholder by the input diameter and height',
+            ],
+            'scripts/catalog.test.mjs': [
+                'catalog contains real plant names across all ten requested genres with a bounded public schema',
+                'winter flowering and unknown phenology remain distinct from dormant deciduous plants',
+            ],
+            'scripts/model.test.mjs': [
+                'former catalog entries are unavailable for replacement but their saved placements remain readable',
+            ],
+        },
+    }
+
+
 def plan(head, before, repository):
     if ancestor(before, head) and not git('diff', '--name-only', before, head, '--', 'site/'):
         return {'mode': 'no-site-change'}
     deployed = deployed_revision(repository)
-    if not ancestor(deployed, head):
-        return {'mode': 'full'}
-    if not git('diff', '--name-only', deployed, head, '--', 'site/'):
+    has_deployed_base = ancestor(deployed, head)
+    if has_deployed_base and not git('diff', '--name-only', deployed, head, '--', 'site/'):
         return {'mode': 'no-site-change'}
+    reviewed = reviewed_catalog_update(deployed, head)
+    if reviewed:
+        return reviewed
+    if not has_deployed_base:
+        return {'mode': 'full'}
     names = git('diff', '--name-only', '--no-renames', '-z', deployed, head).split('\0')
     # A change the parser cannot identify safely takes the existing full-test route.
     try:

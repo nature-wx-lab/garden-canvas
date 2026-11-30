@@ -1,5 +1,5 @@
-import { EXPANDED_CATALOG, BASE_POPULARITY, RETIRED_GARDEN_PLANTS, FORMER_CATALOG_ENTRIES } from './catalog-data.js?v=0.9.1235';
-import {attachAppearance} from './appearance.js?v=0.9.1235';
+import { EXPANDED_CATALOG, BASE_POPULARITY, RETIRED_GARDEN_PLANTS, FORMER_CATALOG_ENTRIES } from './catalog-data.js?v=0.9.1236';
+import {attachAppearance} from './appearance.js?v=0.9.1236';
 // Public botanical facts; monthly boundaries and procedural geometry are display conventions.
 export const CATALOG_VERSION='2026-11-30.176';
 const nc='https://plants.ces.ncsu.edu/plants/';
