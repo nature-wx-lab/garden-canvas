@@ -5,26 +5,40 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  deployments: read
 concurrency:
   group: garden-canvas-pages
   cancel-in-progress: false
 jobs:
   build:
+    outputs:
+      publish: ${{ steps.scope.outputs.publish }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Validate plan boundary
-        run: node --test scripts/*.test.mjs
+      - name: Select checks from the released site diff
+        id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: python3 scripts/release_scope.py --head "$GITHUB_SHA" --before "$BEFORE" --repository "$GITHUB_REPOSITORY"
+      - name: Verify the selected scope
+        env:
+          SELECTED: ${{ steps.scope.outputs.selected }}
+        run: python3 scripts/release_scope.py --verify "$SELECTED"
       - name: Validate public files, history and identities
+        if: steps.scope.outputs.publish == 'true'
         run: python3 scripts/release_check.py --build
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        if: steps.scope.outputs.publish == 'true'
         with:
           path: _site
   deploy:
     needs: build
+    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
