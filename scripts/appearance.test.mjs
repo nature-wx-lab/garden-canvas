@@ -5437,7 +5437,9 @@ test('Sun-facing leaves expose their upper surface instead of the pale underside
 });
 
 test('Southern shrubs retain distinct compound whorled and forked leaves and source specific flower months',()=>{
- const entries=Object.entries(CATALOG).filter(([,q])=>q.appearance?.architecture==='southernShrubs');assert.equal(entries.length,6);
+ const entries=Object.entries(CATALOG).filter(([,q])=>q.appearance?.architecture==='southernShrubs');
+ assert.equal(entries.length,9);
+ assert.equal(entries.filter(([,p])=>p.appearance.shootProfile==='westringia').length,4);
  for(const [i,[id,info]] of entries.entries()){
   const a=info.appearance,type=a.shootProfile;let skeleton,leaves;
   for(let month=1;month<=12;month++){
@@ -8098,6 +8100,7 @@ test('new leaf patterns and floral architectures produce finite geometry at both
 test('the annual comparison garden is editable and survives a save round trip',()=>{
  const d=annualGalleryDocument();assert.equal(d.plans.A.plants.length,6);assert.deepEqual(validateDocument(d),d);
  assert.equal(d.plans.A.plants[0].kind,'hosta');assert.ok(d.plans.A.plants.some(p=>CATALOG[p.kind].form==='heuchera'));
+ assert.equal(d.plans.A.plants[3].kind,'p-3feb6231e0bb');
 });
 
 test('small evergreen shrubs keep their fine wood, seasonal variegation and distinct flowers',()=>{
@@ -10232,7 +10235,7 @@ test('Aromatic Artemisia references separate evergreen divided Powis from uprigh
   }finally{dispose(g);}
  }
  assert.deepEqual(CATALOG[ids[0]].height,[.2,.4]);assert.deepEqual(CATALOG[ids[0]].spread,[.4,.6]);assert.deepEqual(CATALOG[ids[1]].height,[.8,1]);assert.deepEqual(CATALOG[ids[1]].spread,[.5,.8]);assert.match(CATALOG[ids[0]].appearance.sourceConflict,/稀/);for(const id of ids){assert.equal(CATALOG[id].bloomKnown,false);assert.equal(CATALOG[id].appearance.minFloweringYearsAfterPlanting,undefined);}
- const deferred=CATALOG['p-5929cdb41195'];assert.equal(deferred.latin,"Artemisia scoparia 'BLBP 01'");assert.equal(deferred.life,'unknown');assert.equal(deferred.appearance.status,'attributes');assert.equal(deferred.appearance.architecture,undefined);assert.match(deferred.appearance.sourceConflict,/多年草/);assert.match(deferred.appearance.sourceConflict,/一年草/);assert.ok(deferred.appearance.sources.some(x=>new URL(x.url).hostname==='www.jelitto.com'));assert.ok(deferred.appearance.sources.some(x=>new URL(x.url).hostname==='www.lfl.bayern.de'));for(const t of ['artPowisDivided','artLudoVariable'])assert.ok(TRAIT_VALUES[t]);
+ const deferred=CATALOG['p-5929cdb41195'];assert.equal(deferred.latin,"Artemisia scoparia 'BLBP 01'");assert.equal(deferred.life,'unknown');assert.equal(deferred.appearance.status,'partial');assert.equal(deferred.appearance.architecture,'threadleafArtemisia');assert.match(deferred.appearance.sourceConflict,/多年草/);assert.match(deferred.appearance.sourceConflict,/一年草/);assert.ok(deferred.appearance.sources.some(x=>new URL(x.url).hostname==='www.jelitto.com'));assert.ok(deferred.appearance.sources.some(x=>new URL(x.url).hostname==='www.lfl.bayern.de'));for(const t of ['artPowisDivided','artLudoVariable'])assert.ok(TRAIT_VALUES[t]);
 });
 test('Aromatic Artemisia independent tiny dimensions bound divided leaves narrow blades and drooping flower heads',()=>{
  for(const [ci,id]of ['p-460b0c060f8c','p-645beb9d2a19'].entries())for(const size of [[.8,.8,.6],[.2,.3,.12],[.005,.08,.005],[.12,.005,.005],[.7,.8,.005],[.005,.005,.005]]){

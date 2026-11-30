@@ -671,6 +671,6 @@ export function treeGalleryDocument(){
 }
 export function annualGalleryDocument(){
  const d=emptyDocument(5,4),entries=Object.entries(CATALOG),choose=predicate=>entries.find(([,p])=>predicate(p))?.[0];
- const ids=['hosta',choose(p=>p.form==='hosta'&&p.appearance?.leafPattern==='margin'),choose(p=>p.form==='heuchera'&&p.appearance?.leafColor),choose(p=>p.form==='hellebore'&&p.appearance?.flowerLayers===3),'salvia',choose(p=>p.form==='fivepetal'&&p.appearance?.leafPattern==='silverVeins')||'echinacea'];
+ const ids=['hosta',choose(p=>p.form==='hosta'&&p.appearance?.leafPattern==='margin'),choose(p=>p.form==='heuchera'&&p.appearance?.leafColor),'p-3feb6231e0bb','salvia',choose(p=>p.form==='fivepetal'&&p.appearance?.leafPattern==='silverVeins')||'echinacea'];
  d.plans.A.plants=ids.filter(Boolean).map((id,i)=>{const p=makePlant(id,i+1,1+(i%3)*1.5,1+Math.floor(i/3)*1.9);p.height=id==='salvia'?.55:.45;p.spread=.85;p.leafHeight=.3;p.role='reference';return p;});return d;
 }
